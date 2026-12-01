@@ -1,4 +1,5 @@
 """Read-only address lookup using the state indexes installed with offline maps."""
+import functools
 import math
 import re
 import sqlite3
@@ -223,14 +224,19 @@ def find_addresses(query, geo_directory, limit=8, near=None):
     A number-first query searches the US-normalized indexes; a German-order query ('Müllerstr. 12a') searches the
     indexes whose meta norm is de-1. Each index is only ever searched with its own normalization. A number-first
     query that no US index answers may still name a German house ('77 Unter den Linden'), so the de-1 indexes are
-    asked last, for that street in full."""
+    asked next, for that street in full, and the fr-1 indexes last ('12 rue Saint-Pierre 14000 Caen'). The order
+    keeps every US and German answer as it was: a French index only answers what they leave empty. The French
+    comma form ('12, rue Saint-Pierre') is not number-first; it is asked of the German indexes, then the French ones."""
+    geo_directory = Path(geo_directory)
     if is_address_query(query):
-        return (_find_us(query, Path(geo_directory), limit, near)
-                or _find_de_number_first(query, Path(geo_directory), limit, near))
+        return (_find_us(query, geo_directory, limit, near)
+                or _find_de_number_first(query, geo_directory, limit, near)
+                or _find_fr(query, geo_directory, limit, near))
     parts = _parts_de(query)
-    if parts is None:
-        return []
-    return _find_de(parts, Path(geo_directory), limit, near)
+    found = _find_de(parts, geo_directory, limit, near) if parts is not None else []
+    if found or not is_french_address_query(query):
+        return found
+    return _find_fr(query, geo_directory, limit, near)
 
 
 def _parts_de_number_first(query):
@@ -305,6 +311,208 @@ def _find_de(parts, geo_directory, limit, near, whole_street=False):
         results.append({
             'name': f'{name} {num}', 'kind': 'Street address',
             'detail': ' '.join(part for part in (zip_code, place) if part),
+            'lat': lat, 'lon': lon, 'source': source, 'onMap': True,
+        })
+        if len(results) == limit:
+            break
+    return results
+
+
+# French indexes, built by tools/build_addresses_ban.py from the Base Adresse Nationale, say norm = fr-1 in their meta.
+# Scheme fr-1 folds accents (é -> e, œ -> oe) where the US rule drops accented letters ('Église' -> 'glise'); the US
+# indexes were built with their rule, so the US side keeps it. tools/build_addresses_ban.py keeps an identical copy of
+# FR_WORDS, FR_DROP, FOLD, fold() and normalize_fr(), so the data half needs nothing from engine/;
+# app/tests/test_address_search_fr.py keeps the two equal.
+FR_NORM = 'fr-1'
+FR_WORDS = {
+    'r': 'rue', 'av': 'avenue', 'ave': 'avenue', 'bd': 'boulevard', 'bld': 'boulevard', 'blvd': 'boulevard',
+    'boul': 'boulevard', 'ch': 'chemin', 'che': 'chemin', 'chem': 'chemin', 'imp': 'impasse', 'rte': 'route',
+    'all': 'allee', 'pl': 'place', 'sq': 'square', 'res': 'residence', 'lot': 'lotissement', 'pas': 'passage',
+    'rpt': 'rond point', 'vlge': 'village', 'ham': 'hameau', 'ld': 'lieu dit', 'fg': 'faubourg', 'fbg': 'faubourg',
+    'crs': 'cours', 'sen': 'sentier', 'prom': 'promenade', 'mte': 'montee', 'st': 'saint', 'ste': 'sainte',
+    'gal': 'general', 'gen': 'general', 'mal': 'marechal', 'dr': 'docteur', 'pdt': 'president', 'cdt': 'commandant',
+    'mgr': 'monseigneur', 'nd': 'notre dame',
+}
+FR_DROP = {'de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'au', 'aux'}   # 'Place du Général de Gaulle' = 'place Général de Gaulle'
+FOLD = str.maketrans({'œ': 'oe', 'Œ': 'OE', 'æ': 'ae', 'Æ': 'AE', 'ß': 'ss'})
+
+
+def fold(text):
+    """'Bonnœil' -> 'bonnoeil', 'Église' -> 'eglise': letters lose their accents instead of being dropped."""
+    text = unicodedata.normalize('NFKD', text.translate(FOLD))
+    return ''.join(char for char in text if not unicodedata.combining(char)).lower()
+
+
+def normalize_fr(text):
+    """'Place du Général de Gaulle' and 'pl general de gaulle' -> 'place general gaulle'. Index and query share it."""
+    words = []
+    for word in re.sub(r'[^a-z0-9 ]+', ' ', fold(text)).split():
+        words += FR_WORDS.get(word, word).split()
+    return ' '.join(word for word in words if word not in FR_DROP)
+
+
+# The rest is how a query is read, not the stored scheme. A street made only of these words ('rue', 'saint') names
+# no street; a street that starts with one of them, saint and sainte aside, may be the start of a longer name.
+FR_TYPES = {'rue', 'avenue', 'boulevard', 'chemin', 'impasse', 'route', 'allee', 'place', 'square', 'residence',
+            'lotissement', 'passage', 'rond', 'point', 'village', 'hameau', 'lieu', 'dit', 'faubourg', 'cours', 'quai',
+            'sentier', 'promenade', 'montee', 'venelle', 'ruelle', 'saint', 'sainte'}
+FR_OPENERS = FR_TYPES - {'saint', 'sainte', 'point', 'dit'}
+FR_REPEATS = ('bis', 'ter', 'quater', 'quinquies')
+FR_COMMA = re.compile(r'\s*\d+\s*(?:(?:bis|ter|quater|quinquies|[a-z])\s*)?,\s*([a-z]+)')
+
+
+def is_french_address_query(query):
+    """'12, rue Saint-Pierre' or '24 bis, avenue de la Gare': the comma French writing puts after a house number, then
+    a French street word. Such a query is not number-first for is_address_query, and before French indexes it went to
+    the place search; callers still send it there when no house matches."""
+    match = FR_COMMA.match(fold(query))
+    return bool(match) and FR_WORDS.get(match[1], match[1]).split()[0] in FR_OPENERS
+
+
+def is_french_postcode_query(query, geo_directory):
+    """'14000 Caen', '50100 Cherbourg': a postcode and a commune that an installed French index knows together. That is
+    a place, as it is on an envelope, not house 14000; without a French index the answer is always False."""
+    match = re.fullmatch(r'\s*(\d{5})[\s,]+([^\d]+?)(?:\s+cedex(?:\s+\d+)?)?\s*', fold(query))
+    if not match:
+        return False
+    postcode, qualifier = match[1], normalize_fr(match[2])
+    if not qualifier:
+        return False
+    for path in _french_paths(geo_directory):
+        try:
+            connection = sqlite3.connect(ro_uri(path), uri=True)
+            try:
+                found = connection.execute('SELECT DISTINCT city FROM addr WHERE zip = ?', (postcode,)).fetchall()
+            finally:
+                connection.close()
+        except sqlite3.Error:
+            continue
+        if any(_french_place(city, qualifier) for city, in found):
+            return True
+    return False
+
+
+def _french_paths(geo_directory):
+    return [path for path in sorted((Path(geo_directory) / 'addresses').glob('*.sqlite')) if _index_info(path)[0] == FR_NORM]
+
+
+def _parts_fr(query):
+    """'1 bis, rue Écuyère 14000 Caen' -> ('1bis', ['rue', 'ecuyere'], ['caen'], '14000').
+
+    The postcode comes before the commune in French, and words after it can only be the place. 'bis', 'ter' or a
+    single letter before a street word belong to the number, as the index stores them ('24bis', '12b')."""
+    tokens = re.sub(r'[^a-z0-9 ]+', ' ', fold(query)).split()
+    if not tokens or not tokens[0][0].isdigit():   # digits of another script fold away: nothing a French index holds
+        return '', [], [], ''
+    number = tokens.pop(0)
+    if len(tokens) > 1 and number.isdigit():
+        word = tokens[0]
+        if word in FR_REPEATS or (len(word) == 1 and word.isalpha() and word not in FR_WORDS
+                                  and FR_WORDS.get(tokens[1], tokens[1]).split()[0] in FR_TYPES):
+            number += tokens.pop(0)
+    cut = next((index for index, token in enumerate(tokens) if re.fullmatch(r'\d{5}', token)), None)
+    postcode, before, after = '', tokens, []
+    if cut is not None:
+        postcode, before, after = tokens[cut], tokens[:cut], tokens[cut + 1:]
+        if 'cedex' in after:
+            after = after[:after.index('cedex')]
+    return number, normalize_fr(' '.join(before)).split(), normalize_fr(' '.join(after)).split(), postcode
+
+
+@functools.lru_cache(maxsize=4096)
+def _french_places(city):
+    """(commune, delegated commune, names a query may give). The index stores 'Cherbourg-en-Cotentin (Tourlaville)' for
+    an address in a delegated commune; a query may name either, or both in either order."""
+    match = re.fullmatch(r'(.*?) \((.*)\)', city or '')
+    commune, delegated = (match[1], match[2]) if match else (city or '', '')
+    names = [normalize_fr(commune)]
+    if delegated:
+        old = normalize_fr(delegated)
+        names += [old, f'{old} {names[0]}', f'{names[0]} {old}']
+    return commune, delegated, tuple(names)
+
+
+def _french_place(city, typed):
+    return any(name.startswith(typed) for name in _french_places(city)[2])
+
+
+def _french_number(num):
+    """'24bis' -> '24 bis', '12b' -> '12B', as French addresses write them."""
+    match = re.fullmatch(r'(\d+)([a-z]+)', num)
+    if not match:
+        return num
+    return f'{match[1]} {match[2]}' if match[2] in FR_REPEATS else match[1] + match[2].upper()
+
+
+def _find_fr(query, geo_directory, limit, near):
+    """The street is the longest run of words, after the number, that leaves the rest to name the commune. A street
+    that starts with a French street word may be the start of a stored one ('9 rue de la Mairie' for 'Rue de la
+    Mairie - Jurques'); any other must be one stored street or lieu-dit in full, so that '100 Main' or '12 Oak St',
+    US queries that no US index answered, do not become a French street that merely starts that way."""
+    paths = _french_paths(geo_directory)
+    if not paths:
+        return []
+    number, before, after, postcode = _parts_fr(query)
+    connections = []
+    try:
+        for path in paths:
+            try:
+                connection = sqlite3.connect(ro_uri(path), uri=True)
+            except sqlite3.Error:
+                continue
+            connection.create_function('fr_place', 2, _french_place, deterministic=True)
+            connections.append((connection, _index_info(path)[1] or 'Base Adresse Nationale'))
+        for count in range(len(before), 0, -1):
+            words = before[:count]
+            if all(word in FR_TYPES for word in words):
+                continue
+            street, city = ' '.join(words), ' '.join(before[count:] + after)
+            if words[0] in FR_OPENERS:
+                conditions, parameters = ['num IN (?, ?)', 'norm >= ?', 'norm < ?'], [number, number.upper(), street, street + '￿']
+            else:
+                conditions, parameters = ['num IN (?, ?)', 'norm = ?'], [number, number.upper(), street]
+            if postcode:
+                conditions.append('zip = ?')
+                parameters.append(postcode)
+            if city:
+                conditions.append('fr_place(city, ?)')
+                parameters.append(city)
+            sql = ('SELECT num,street,city,state,zip,lat,lon,norm FROM addr WHERE '
+                   + ' AND '.join(conditions) + ' ORDER BY length(norm),norm LIMIT ?')
+            rows = []
+            for connection, source in connections:
+                try:
+                    rows.extend((*row, source) for row in connection.execute(sql, [*parameters, limit * 3]))
+                except sqlite3.Error:
+                    continue
+            if rows:
+                return _french_results(rows, city, limit, near)
+        return []
+    finally:
+        for connection, _ in connections:
+            connection.close()
+
+
+def _french_results(rows, city, limit, near):
+    def rank(row):
+        distance = 0
+        if near:
+            distance = (row[5] - near[0]) ** 2 + ((row[6] - near[1]) * math.cos(math.radians(near[0]))) ** 2
+        # A row found through its lieu-dit (norm is not its street's) comes after rows found by their street, and a
+        # commune named in full before one the query only starts.
+        return (row[7] != normalize_fr(row[1]), bool(city) and city not in _french_places(row[2])[2],
+                len(row[7]), distance, row[2], row[1])
+    results, seen = [], set()
+    for num, name, city_name, _, zip_code, lat, lon, _, source in sorted(rows, key=rank):
+        key = (num, name, lat, lon)
+        if key in seen:
+            continue
+        seen.add(key)
+        commune, delegated, _ = _french_places(city_name)
+        place = ' '.join(part for part in (zip_code, commune) if part)
+        results.append({
+            'name': f'{_french_number(num)} {name}', 'kind': 'Street address',
+            'detail': ', '.join(part for part in (delegated, place) if part),
             'lat': lat, 'lon': lon, 'source': source, 'onMap': True,
         })
         if len(results) == limit:
