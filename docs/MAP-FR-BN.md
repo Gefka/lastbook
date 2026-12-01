@@ -9,11 +9,13 @@ of Basse-Normandie, three of the five départements of today's Normandie. The ma
 `FR-BN`, in the regional id shape discussed in #31, and the index names its spelling rule in its `meta` table
 (`norm = fr-1`), as Berlin's says `norm = de-1`.
 
-This is the data half, as for Berlin and Madeira: the builders in `tools/` and their checks, with nothing in
-`engine/`, `server.py`, `packaging/`, the release manifest or the setup flow, and in `web/` only the colours of the four
-French crops the map's click lookup must know (`CROP_RGB` in `web/map.js`). The builders import nothing from the app.
-Searching the address index the French way, and showing the region in its own words and in metric, is the app's half,
-in a follow-up pull request. Both halves share the query cases in `app/tests/fixtures/fr_bn_queries.json`.
+The builders in `tools/` and their checks are the data half, as for Berlin and Madeira; they import nothing from the
+app, and their only change in `web/` is the colours of the four French crops in the map's click lookup. The app reads
+the address index the French way: `engine/address_search.py` searches an index whose `meta` says `norm = fr-1` with the
+French rule, as it searches `norm = de-1` with the German one and every other index with the US rule, and `server.py`
+sends a postcode with its commune to the place finder. Both halves share the query cases in
+`app/tests/fixtures/fr_bn_queries.json`. Showing a region outside the US in its own words and in metric is not part of
+either half (see "Limits").
 
 ## Build it
 
@@ -82,8 +84,8 @@ The address index has the table and indexes of a US state index. In each row, `n
 index (`14bis`), `street` the name as published, `norm` the street key by rule `fr-1` (accents folded, French short
 forms expanded, articles dropped: `Place du Général de Gaulle` and `pl gal de gaulle` both give `place general
 gaulle`), `city` the commune, with the delegated commune in brackets where there is one (`Cherbourg-en-Cotentin
-(Tourlaville)`), `state` `FR-BN` and `zip` the postcode. The rule lives in `tools/build_addresses_ban.py`; the app's
-half keeps an identical copy, checked by a test there. The builder refuses a region named like a US state: index files are
+(Tourlaville)`), `state` `FR-BN` and `zip` the postcode. The rule lives in `tools/build_addresses_ban.py`;
+`engine/address_search.py` keeps an identical copy, checked by `app/tests/test_address_search_fr.py`. The builder refuses a region named like a US state: index files are
 named after their region, and `ME.sqlite` is Maine's, so the two would replace each other.
 
 The BD TOPO gives one postcode per commune, and the parent's for a delegated commune: Tourlaville, in
@@ -104,10 +106,24 @@ three départements offline with their layers (streets, buildings, water, terrai
 finder answers communes, hamlets and postcodes (`Caen`, `Granville`, `14000`). Go to Caen with
 `http://127.0.0.1:8890/#/map?lat=49.1833&lon=-0.37&z=14&layers=hospital,pharmacy`.
 
-The address index is built and checked but not searched yet: the app reads only US indexes and those whose `meta`
-says `norm = de-1`, so it leaves this one aside. A number-first query (`3 rue Arthur Le Duc 14000 Caen`) finds nothing,
-and so does a postcode with its commune (`14000 Caen`). Both arrive with the follow-up pull request, which answers the
-queries in `app/tests/fixtures/fr_bn_queries.json`.
+With only this map set installed:
+
+| Search | Result |
+|---|---|
+| `3 rue Arthur Le Duc 14000 Caen`, `45, rue de Bernières Caen`, `58 r st michel pont l'eveque` | the house, named the French way (`3 Rue Arthur le Duc`, `14000 Caen`) and credited to the Base Adresse Nationale |
+| `10 place napoleon cherbourg octeville`, `6 rue Amiral Touraille 50500 Carentan-les-Marais` | the house in its delegated commune (`Cherbourg-Octeville, 50100 Cherbourg-en-Cotentin`), by either name |
+| `24 bis rue Robert Fossorier Deauville`, `24bis …`, `24 BIS, …` | `24 bis Rue Robert Fossorier`; `24 ter` finds nothing, never 24 bis |
+| `2 La Mairie Biéville-Beuville` | the house that lieu-dit names, `2 Rue du Général de Gaulle` |
+| `1 place de la République Bellême`, `2 ruelle de Laleu Ri` | the French house, although `me` and `ri` read as Maine and Rhode Island once accents are dropped |
+| `14000 Caen`, `50100 Cherbourg`, `Caen`, `14000` | the place: a postcode with its commune is a place, as on an envelope, not house 14000 |
+| `12, rue Granville` (comma after the number, no such house) | the place finder, which answers the town of Granville, as before French search |
+| `99999 rue Arthur Le Duc 14000 Caen`, `12 rue Inconnue Caen` | nothing, as for an unknown US house |
+| `1 Main St`, `1 Park St`, `100 Main` | nothing: a street that does not start with a French street word must be a stored street or lieu-dit in full |
+
+A number-first query asks the US indexes first, then the German ones, then the French ones: a French index answers
+only what the US and German indexes leave empty, so every US and German answer stays as it was with this map set
+installed. A query written with the comma (`12, rue Saint-Pierre`) is not number-first; the German indexes, then the
+French ones, are asked, and with no house it goes on to the place finder.
 
 ## Checks
 
@@ -128,6 +144,13 @@ holds a path of the computer that built it; and:
   Tourlaville, `50460` Querqueville), a postcode with its commune as on an envelope (`50100 Cherbourg`, `14000 Caen`),
   and three place names.
 
+`app/tests/test_address_search_fr.py` runs every query of the fixture against the app's search, on an index built
+from the fixture's rows, with invented houses for what public buildings cannot show (the same house in two delegated
+communes of Cherbourg-en-Cotentin, a lieu-dit that is also a street, a number with a letter); it checks that
+`normalize_fr` is the builder's, and runs US and Berlin queries through the engine of `main` (`fb4a90a`, read from git)
+and through this one, with and without this index, requiring the same answers. Without git history that comparison is
+skipped.
+
 `app/tests/test_build_region_fr_bn.py` runs offline: the `fr-1` spellings, the address index built from a small BAN
 file written by the test, of public buildings and of invented rows on a street that does not exist (columns, indexes, `meta`, lieu-dit rows, the rows it rejects, and the refusal of a US state code),
 that the builders import nothing from the app, the consistency of the query fixture, `check` on a small synthetic map
@@ -144,14 +167,17 @@ delegated commune by either name (`10 place napoleon cherbourg octeville`), the 
 lieu-dit (`2 La Mairie Biéville-Beuville` is 2 Rue du Général de Gaulle, the town hall), and the town halls of the ten
 communes whose last word, without accents, is a US state code (`Bellême`, `Ri`, `Bonnœil`). No public building shares
 its number and street with one in another delegated commune of the same commune, so that case is left to synthetic
-rows in the app's half.
+rows in `app/tests/test_address_search_fr.py`.
 
 ## Limits
 
-- **Address search** comes with the follow-up pull request (see "Open it"). Until then the index is data only.
-- **The app's words and credits are American here.** The map says what was mapped by 25 Oct 2026 (a fixed line), the
-  credits under the map name US datasets, and distances read in feet beside metres. The region's own date, credits
-  and metric display come with the app's half.
+- **Address search** reads ranges (`12-14`), a street split in two or a number written after the street
+  (`rue Saint-Pierre 12`) as nothing. Without a French street word first, the street must be written in full:
+  `3 Le Rivage 50630 Quettehou` finds `Le Rivage`, not also `Le Rivage Morsalines`.
+- **The app's words and credits are American here, as for Berlin.** The map says what was mapped by 25 Oct 2026 (a
+  fixed line), the credits under the map and the panel beside it name US datasets, and distances read in miles and feet.
+  Every region outside the US needs its own date, credits and metric display from its `meta`; that is a change of its
+  own to `server.py` and `web/map.js`, not part of the address search.
 - **Setup**: the manifest and the upgrade carry-over accept two-letter address-index ids only
   (`engine/setup/manifest.py`, `engine/setup/install.py`), so the map set is opened with `--data`, not installed.
 - **The sea stops at the edge of the data to the east and south-west.** The coast of Haute-Normandie and Bretagne is in
