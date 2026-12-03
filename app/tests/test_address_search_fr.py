@@ -199,6 +199,23 @@ class FrenchAddressSearchTests(unittest.TestCase):
         found = self.find('5 Le Moncel Exempleville')
         self.assertEqual([hit['name'] for hit in found], ['5 Le Moncel', '5 Route des Exemples'])
 
+    def test_the_street_comes_first_in_a_crowded_index(self):
+        """25 houses found through the lieu-dit 'Moncel', written before the street 'Le Moncel' of the same key: at
+        the normal limit of 8, the street still comes first, ahead of the lieu-dit rows."""
+        aliases = [row(f'moncel-alias-{i}', '5', f'Route des Exemples {i}', 'Exempleville', '61190', 48.56 + i / 1000,
+                       0.66, norm='moncel') for i in range(25)]
+        street = row('moncel-street', '5', 'Le Moncel', 'Exempleville', '61190', 48.5701, 0.6701)
+        with tempfile.TemporaryDirectory() as tmp:
+            geo = Path(tmp)
+            (geo / 'addresses').mkdir()
+            write_french(geo / 'addresses' / FIXTURE['index_filename'], aliases + [street])
+            for query in ('5 Le Moncel', '5 Le Moncel Exempleville', '5 Le Moncel 61190'):
+                with self.subTest(query=query):
+                    found = find_addresses(query, geo)
+                    self.assertEqual(len(found), 8)
+                    self.assertEqual(found[0]['name'], '5 Le Moncel')
+                    self.assertEqual(where(found[:1]), where([street]))
+
     def test_number_suffixes(self):
         self.assertEqual(self.find("12 b rue de l'Exemple Exempleville")[0]['name'], "12B Rue de l'Exemple")
         self.assertEqual(self.find("12B, rue de l'Exemple Exempleville")[0]['name'], "12B Rue de l'Exemple")

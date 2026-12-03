@@ -1,5 +1,6 @@
 """Read-only address lookup using the state indexes installed with offline maps."""
 import functools
+import heapq
 import math
 import re
 import sqlite3
@@ -468,7 +469,7 @@ def _find_fr(query, geo_directory, limit, near):
                 continue
             street, city = ' '.join(words), ' '.join(before[count:] + after)
             if words[0] in FR_OPENERS:
-                conditions, parameters = ['num IN (?, ?)', 'norm >= ?', 'norm < ?'], [number, number.upper(), street, street + '￿']
+                conditions, parameters = ['num IN (?, ?)', 'norm >= ?', 'norm < ?'], [number, number.upper(), street, street + '\uffff']
             else:
                 conditions, parameters = ['num IN (?, ?)', 'norm = ?'], [number, number.upper(), street]
             if postcode:
@@ -477,23 +478,26 @@ def _find_fr(query, geo_directory, limit, near):
             if city:
                 conditions.append('fr_place(city, ?)')
                 parameters.append(city)
-            sql = ('SELECT num,street,city,state,zip,lat,lon,norm FROM addr WHERE '
-                   + ' AND '.join(conditions) + ' ORDER BY length(norm),norm LIMIT ?')
-            rows = []
+            sql = 'SELECT num,street,city,state,zip,lat,lon,norm FROM addr WHERE ' + ' AND '.join(conditions)
+            # Every matching row is ranked before any is cut: a cut made in SQL first could keep 24 rows found through
+            # a lieu-dit and drop the street of that name, which ranks first.
+            rank, rows = _french_rank(city, near), []
             for connection, source in connections:
                 try:
-                    rows.extend((*row, source) for row in connection.execute(sql, [*parameters, limit * 3]))
+                    found = ((*row, source) for row in connection.execute(sql, parameters))
+                    rows.extend(heapq.nsmallest(limit * 3, found, key=rank))
                 except sqlite3.Error:
                     continue
             if rows:
-                return _french_results(rows, city, limit, near)
+                return _french_results(rows, rank, limit)
         return []
     finally:
         for connection, _ in connections:
             connection.close()
 
 
-def _french_results(rows, city, limit, near):
+def _french_rank(city, near):
+    """The order of French rows (num, street, city, state, zip, lat, lon, norm, source)."""
     def rank(row):
         distance = 0
         if near:
@@ -501,7 +505,11 @@ def _french_results(rows, city, limit, near):
         # A row found through its lieu-dit (norm is not its street's) comes after rows found by their street, and a
         # commune named in full before one the query only starts.
         return (row[7] != normalize_fr(row[1]), bool(city) and city not in _french_places(row[2])[2],
-                len(row[7]), distance, row[2], row[1])
+                len(row[7]), distance, row[2], row[1], row[0])
+    return rank
+
+
+def _french_results(rows, rank, limit):
     results, seen = [], set()
     for num, name, city_name, _, zip_code, lat, lon, _, source in sorted(rows, key=rank):
         key = (num, name, lat, lon)
