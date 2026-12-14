@@ -393,9 +393,9 @@ def build():
     log('built', len(outputs), 'files,', sum(o['bytes'] for o in outputs.values()), 'bytes, in', round(time.time() - started), 's')
 
 
-# Checks. Seven public buildings, at the address the Annuaire de l'administration (service-public.fr) gives for each and
-# as the BAN writes it: (number, street, postcode, city as stored, latitude, longitude). The BAN names a Marseille
-# address by its arrondissement, and puts the prefecture of Alpes-de-Haute-Provence on an avenue, not a rue.
+# Checks. Seven public buildings, at their published address as the BAN writes it: (number, street, postcode, city as
+# stored, latitude, longitude). The BAN names a Marseille address by its arrondissement, and puts the prefecture of
+# Alpes-de-Haute-Provence on an avenue, not a rue.
 ADDRESSES = [
     ('8', 'Avenue du Docteur Romieu', '04000', 'Digne-les-Bains', 44.0921, 6.2379),     # prefecture of Alpes-de-Haute-Provence
     ('28', 'Rue Saint-Arey', '05000', 'Gap', 44.5576, 6.0762),                         # prefecture of Hautes-Alpes
