@@ -284,9 +284,13 @@ def add_readings(t, extra):
 
 def hide_readings(t, hidden):
     """Readings that only make sense where the guide was written (a county's planting chart, say) are left out in a
-    language edition made for another country. hidden: doc ids, or prefixes ending in *."""
+    language edition made for another country. hidden: doc ids, prefixes ending in *, or "topic:choice" for a whole
+    choice that does not happen there (volcanoes in mainland France, say)."""
     if not hidden:
         return t
+    gone = {h.split(':', 1)[1] for h in hidden if h.startswith(t.get('id', '') + ':')}   # "topic:choice" drops a choice
+    t['choices'] = [c for c in t.get('choices', []) if c.get('id') not in gone]
+    hidden = [h for h in hidden if ':' not in h]
     exact = {h for h in hidden if not h.endswith('*')}
     starts = tuple(h[:-1] for h in hidden if h.endswith('*'))
 
