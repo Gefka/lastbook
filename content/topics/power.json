@@ -69,6 +69,9 @@
    "id": "generator",
    "label": "I want to run a generator safely",
    "hint": "Portable generator, extension cords, refuelling with petrol, CO alarm",
+   "phrases": ["generators"],
+   "context": ["two", "three", "several", "my", "our", "the", "a", "run", "running", "use", "using", "safe", "safely", "how", "what", "where", "need", "buy", "many", "power", "portable", "petrol", "gasoline", "fuel", "cord", "cords", "outage"],
+   "unless": ["breathe", "breathing", "breath", "unresponsive", "choking", "choke", "cpr", "collapsed", "fainted", "unconscious", "gasping", "airway"],
    "read": [
     {
      "doc": "equipment-b463000c0e14b4ad",

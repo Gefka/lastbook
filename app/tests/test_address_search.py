@@ -610,6 +610,22 @@ class GermanAddressSearchTests(unittest.TestCase):
                     if 'expected_detail' in case:
                         self.assertEqual(hit['detail'], case['expected_detail'])
 
+    def test_german_town_and_district_are_checked_before_the_candidate_limit(self):
+        # A large state can have more than 500 matches for the same street and house number.
+        common = dict(BERLIN[0], street='Hauptstraße', norm='hauptstr', num='1',
+                      zip='11111', district='', city='Beispielort')
+        rows = [dict(common, city=f'Beispielort {i}', lat=48 + i / 1000) for i in range(501)]
+        rows.append(dict(common, city='Prüfstadt', district='Südviertel', zip='22222',
+                         lat=51.2, lon=9.4))
+        self.write_berlin(self.geo / 'addresses' / 'DE-Test.sqlite', rows)
+        for query in ('Hauptstraße 1, Prüfstadt', 'Hauptstraße 1, Südviertel',
+                      'Hauptstraße 1, Pruefstadt Suedviertel', '1 Hauptstraße Prüfstadt',
+                      'Hauptstr. 1, 22222 Prüfstadt'):
+            with self.subTest(query=query):
+                result = self.one(query)
+                self.assertEqual((result['lat'], result['lon']), (51.2, 9.4))
+        self.assertEqual(find_addresses('Hauptstraße 1, 11111 Prüfstadt', self.geo), [])
+
     def test_normalize_de_scheme(self):
         """Indexes store normalize_de(street) in their norm column. The builder keeps its own copy so the data half needs
         nothing from engine/; both must give the stored key, or a house would be in the index and never found."""
@@ -723,6 +739,34 @@ class GermanAddressSearchTests(unittest.TestCase):
             self.assertEqual(server.places('18003 nine mile'), [])
             hit, = server.places('Unter den Linden 77')
             self.assertEqual((hit['name'], hit['kind']), ('Unter den Linden 77', 'Street address'))
+
+    def test_notfalltreffpunkt_spelling_variants_find_the_same_places(self):
+        import server
+        path = self.geo / 'places.sqlite'
+        db = sqlite3.connect(path)
+        try:
+            db.executescript(
+                "CREATE TABLE place(id INTEGER PRIMARY KEY, name TEXT, kind TEXT, detail TEXT, lat REAL, lon REAL, rank INTEGER, source TEXT);"
+                "CREATE VIRTUAL TABLE place_fts USING fts5(name, detail, content='place', content_rowid='id', tokenize='unicode61');"
+                "INSERT INTO place(name,kind,detail,lat,lon,rank,source) VALUES "
+                "('Notfall Treffpunkt','assembly point','Berlin',52.5,13.4,4,'test'),"
+                "('Notfall-Treffpunkt','assembly point','Hamburg',53.5,10,4,'test'),"
+                "('Notfalltreffpunkt','assembly point','Bremen',53.1,8.8,4,'test'),"
+                "('Sampleville','town','Germany',51.5,9,2,'test'),"
+                "('Notfall und Treffpunkt','place','Other',52,8,4,'test');"
+                "INSERT INTO place_fts(place_fts) VALUES('rebuild');")
+            db.commit()
+        finally:
+            db.close()
+        names = ['Notfall Treffpunkt', 'Notfall-Treffpunkt', 'Notfalltreffpunkt']
+        with patch.object(server, 'PLACEDB', path), patch.object(server, 'WATERDB', self.geo / 'no-water.sqlite'), \
+                patch.object(server, 'home_area', return_value=None), patch.object(server, 'national_mapdb', return_value=None):
+            self.assertEqual([row['name'] for row in server.places('Sampleville')], ['Sampleville'])
+            for spelling in ('Notfalltreffpunkt', 'Notfall Treffpunkt', 'Notfall-Treffpunkt', 'NOTFALL‑TREFFPUNKT'):
+                with self.subTest(spelling=spelling):
+                    self.assertCountEqual([row['name'] for row in server.places(spelling)], names)
+                    self.assertEqual([row['name'] for row in server.places(f'{spelling} Hamburg')], ['Notfall-Treffpunkt'])
+                    self.assertEqual(server.places(f'{spelling} Sampleville'), [])
 
 
 if __name__ == '__main__':

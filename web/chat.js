@@ -561,7 +561,27 @@ const Chat = (() => {
     renderSide(); renderCtx(); renderLog(); setBusy(true); scrollEnd(true);
     const idx = c.messages.length - 1, ctl = new AbortController();
     live[c.id] = { running: true, abort: () => ctl.abort() };
-    const redraw = throttle(() => { if (cur === c) { updateBot(idx); scrollEnd() } }, 80);
+    // The view follows the end of the answer (see follow) until the reader moves it. Each redraw first reads where the
+    // page is now: moved up from where it was left, the reader went back to read; moved down, it keeps following only
+    // while the answer's end is still in view. A wheel or a key upward stops it at once, before the page has moved.
+    let stick = true, left = null;
+    const sc = document.scrollingElement;
+    sc.style.overflowAnchor = 'none';   // so the browser does not move the page itself as the answer grows
+    const up = e => { if (e.type === 'wheel' ? e.deltaY < 0 : /^(ArrowUp|PageUp|Home)$/.test(e.key) && !(e.target.closest && e.target.closest('textarea,input,select,[contenteditable]'))) stick = false };
+    const seen = ['wheel', 'keydown'];
+    seen.forEach(t => addEventListener(t, up, { passive: true }));
+    const look = () => {
+      const y = scrollY, shorter = y < left && y >= sc.scrollHeight - innerHeight - 1;   // the page got shorter, not the reader
+      if (left != null && y !== left && !shorter) stick = y > left && following(idx);
+      left = y;
+      return stick ? answerEnd(idx) : null;
+    };
+    // what is above the answer can get shorter (the progress goes away when it is done): the answer's end stays where it was
+    const keep = was => {
+      if (stick) { const b = answerEnd(idx); if (was != null && b != null && b < was) scrollBy(0, b - was); follow(idx) }
+      left = scrollY;
+    };
+    const redraw = throttle(() => { if (cur === c) { const was = look(); updateBot(idx); keep(was) } }, 80);
     try {
       const st = await getStatus();
       if (!st.online) throw Object.assign(new Error('offline'), { offline: true, why: st.local ? localLine(st.local)[1] : st.server && `The model server at ${st.server.address} is not answering. Check that it is running.` });
@@ -589,14 +609,16 @@ const Chat = (() => {
       else if (e.offline || /model_unavailable/.test(e.message)) { m.offline = true; m.error = e.why || 'The local assistant model isn’t running right now.'; await fallback(m, text) }
       else m.error = e instanceof TypeError ? 'The connection was lost before the answer finished.' : e.message || 'Something went wrong.';   // the browser's own words ("network error") say nothing to the person
     }
+    seen.forEach(t => removeEventListener(t, up, { passive: true }));
     m.running = false; delete m.state;
     if (m.stopped && m.content) m.content += '\n\n(Stopped.)';
     // Stopped or cut off by an error, the `done` event never arrives, so `cited` would be empty and the finished view
     // would say the answer is unverified. Keep the sources already received.
     if (m.content && m.cited == null && (m.sources || []).length) m.cited = m.sources;
     live[c.id].running = false;
+    if (!Object.values(live).some(l => l.running)) sc.style.overflowAnchor = '';   // another chat's answer may still be written
     c.updated = Date.now(); persist();
-    if (cur === c) { updateBot(idx); setBusy(false); scrollEnd(); const t = $('#chatIn'); if (t && matchMedia('(hover:hover)').matches) t.focus({ preventScroll: true }) }
+    if (cur === c) { const was = look(); updateBot(idx); setBusy(false); keep(was); const t = $('#chatIn'); if (t && matchMedia('(hover:hover)').matches) t.focus({ preventScroll: true }) }
   }
   function onEvent(m, ev) {
     if (ev.type === 'state') { m.state = ev.state; m.pct = ev.pct }
@@ -624,6 +646,13 @@ const Chat = (() => {
     b.setAttribute('aria-label', on ? 'Stop the answer' : 'Send');
     b.classList.toggle('stop', on);
   }
+  // While an answer is written, the view follows the end of the answer, not the end of the page: the sources come after
+  // the answer, and following the page's end scrolled the answer out of view once they were drawn.
+  function viewBottom() { const c = $('.composer'), t = c ? c.getBoundingClientRect().top : innerHeight; return t > 0 && t < innerHeight ? t : innerHeight }
+  function answerEnd(i) { const el = $('#m' + i); if (!el) return null; return ($('.answer', el) || $('.working', el) || el).getBoundingClientRect().bottom }
+  // the answer's end is in view, or just below the question box
+  function following(i) { const b = answerEnd(i); return b != null && b > 0 && b < viewBottom() + 40 }
+  function follow(i) { const b = answerEnd(i), v = viewBottom(); if (b != null && b > v) scrollTo(0, scrollY + b - v + 8) }
   function scrollEnd(force) {
     const near = innerHeight + scrollY > document.body.scrollHeight - 260;
     if (force || near) requestAnimationFrame(() => scrollTo(0, document.body.scrollHeight));

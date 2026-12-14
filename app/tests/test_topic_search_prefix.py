@@ -92,7 +92,38 @@ KEEP = [
     ('gen', ['power', 'generator'], 'a word half typed: gen / generator'),
 ]
 
-CASES = {'stop': QSTOP, 'topics': TOPICS, 'questions': [q for q, _, _, _ in FALSE_MATCHES] + [q for q, _, _ in KEEP]}
+#   The start-of-word rule in web/words.js (#333): a short word that only starts a longer, unrelated guide word
+#   counts half, so a whole word elsewhere wins; a compound the guide uses for the same thing (JOINED) still counts 1.
+#   (search, the first result that must hold, why). Measured on main e0cad33, where the first two went to the
+#   unrelated guide shown in the reason. Only results that are right on their own are pinned here; where the rule
+#   moves a search to a result a later routing fix may still improve (civil war, ice pack), it is left to the
+#   benchmark, so that fix stays free.
+RULE = [
+    ('ear pain', ['health', 'start'], 'ear / earthquake: was disaster/earthquake-now'),
+    ('the loo is blocked', ['sanitation', 'noflush'], 'loo / looks: was hurt/bone'),
+    ('volcanic ash', ['disaster', 'volcano'], 'ash / ashfall is JOINED, so it still counts 1'),
+    ('fires after an earthquake', ['disaster', 'earthquake-after'], 'after / aftershocks is JOINED'),
+]
+#   (search, the guide and choice-id prefix its first result must not be, why): searches where the rule must keep
+#   the unrelated guide away, but more than one guide can be right. "ear bleeding" can follow a head injury, so a
+#   later change may lead with head-injury guidance rather than hurt/bleeding; the benchmark tracks which one leads.
+AWAY = [
+    ('ear bleeding', ('disaster', 'earthquake'), 'ear / earthquake: was disaster/earthquake-now'),
+]
+#   (search, the first result that must hold, guide choices that must not be listed at all, why): the whole list
+#   the chooser shows, not only its first card. Choices are labelled "I want to ...", so "want" is a stop word
+#   (web/app.js QSTOP); without it the generator card joined a breathing emergency once die / diets counted half.
+#   The generator searches are the control: the stop word must not cost the generator guide its own searches.
+CARDS = [
+    ('not breathing want to die', ['hurt', 'breathing'], [['power', 'generator']],
+     'want matched "I want to run a generator safely"'),
+    ('run a generator', ['power', 'generator'], [], 'control: an ordinary generator search'),
+    ('i want to run a generator', ['power', 'generator'], [], 'control: the words of its label, with want dropped'),
+]
+
+CASES = {'stop': QSTOP, 'topics': TOPICS,
+         'questions': [q for q, _, _, _ in FALSE_MATCHES] + [q for q, _, _ in KEEP] + [q for q, _, _ in RULE]
+                      + [q for q, _, _ in AWAY] + [q for q, _, _, _ in CARDS]}
 
 
 def run():
@@ -121,7 +152,9 @@ def state(got, was, right):
 class TopicSearchPrefix(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.got = dict(zip(CASES['questions'], (first(r) for r in run())))
+        res = run()
+        cls.got = dict(zip(CASES['questions'], (first(r) for r in res)))
+        cls.cards = dict(zip(CASES['questions'], ([[g, c] for g, c, _ in r] for r in res)))
 
     def test_false_matches_only_shrink(self):
         still = {q for q, was, _, _ in FALSE_MATCHES if self.got[q] == was}
@@ -158,6 +191,42 @@ class TopicSearchPrefix(unittest.TestCase):
         for q, want, why in KEEP:
             with self.subTest(q=q, why=why):
                 self.assertEqual(self.got[q], want)
+
+    def test_start_of_word_rule(self):
+        for q, want, why in RULE:
+            with self.subTest(q=q, why=why):
+                self.assertEqual(self.got[q], want)
+
+    def test_start_of_word_rule_keeps_the_unrelated_guide_away(self):
+        for q, (guide, choice), why in AWAY:
+            with self.subTest(q=q, why=why):
+                got = self.got[q]
+                self.assertIsNotNone(got, 'no guide at all')
+                self.assertFalse(got[0] == guide and (got[1] or '').startswith(choice), f'{q!r} opens {got}')
+
+    def test_no_unrelated_card_joins_the_list(self):
+        for q, want, never, why in CARDS:
+            with self.subTest(q=q, why=why):
+                self.assertEqual(self.got[q], want)
+                for c in never:
+                    self.assertNotIn(c, self.cards[q], f'{q!r} lists {self.cards[q]}')
+
+
+class JoinedPairs(unittest.TestCase):
+    # Only the shape of web/words.js JOINED, never whether it is complete for today's guides: a guide word added
+    # later and not reviewed counts half, and a guide PR never has to touch this list.
+    def test_each_pair_is_a_short_word_and_a_longer_one_it_starts(self):
+        block = re.search(r'const JOINED = new Set\(\[(.*?)\]\);', WORDS.read_text(encoding='utf-8'), re.S)
+        self.assertIsNotNone(block, 'web/words.js has no JOINED set')
+        pairs = re.findall(r"'([^']*)'", block.group(1))
+        self.assertTrue(pairs)
+        self.assertEqual(len(pairs), len(set(pairs)), 'a pair is listed twice')
+        for p in pairs:
+            with self.subTest(p=p):
+                short, sep, long = p.partition('|')
+                self.assertEqual(sep, '|')
+                self.assertTrue(len(short) >= 3 and long.startswith(short) and len(long) > len(short))
+                self.assertEqual(p, p.lower())
 
 
 def report():

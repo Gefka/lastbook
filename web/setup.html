@@ -6,7 +6,7 @@
 <title data-i18n="setup.title">Set up Lastbook</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/ui/icon.svg" type="image/svg+xml">
-<script src="/ui/appearance.js?v=1"></script>
+<script src="/ui/appearance.js?v=2"></script>
 <script src="/ui/plat.js?v=2"></script>
 <link rel="stylesheet" href="/ui/app.css?v=33">
 <link rel="stylesheet" href="/ui/setup.css?v=7">
@@ -17,7 +17,7 @@
   <a class="s-back" id="sBack" href="/#/library" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg><span data-i18n="setup.back">Back to the library</span></a>
 </header>
 <div class="s-appearance">
-  <label class="appearance"><span data-i18n="appearance.label">Appearance</span><select data-appearance aria-label="Appearance" data-i18n-aria-label="appearance.label"><optgroup label="Appearance"><option value="system" data-i18n="appearance.system">System</option><option value="light" data-i18n="appearance.light">Light</option><option value="dark" data-i18n="appearance.dark">Dark</option></optgroup></select></label>
+  <label class="appearance"><span data-i18n="appearance.label">Appearance</span><select data-appearance aria-label="Appearance" data-i18n-aria-label="appearance.label" data-i18n-lang><optgroup label="Appearance" data-i18n-label="appearance.label" data-i18n-lang><option value="system" data-i18n="appearance.system">System</option><option value="light" data-i18n="appearance.light">Light</option><option value="dark" data-i18n="appearance.dark">Dark</option></optgroup></select></label>
 </div>
 <form id="languageSettings" class="s-language" hidden>
   <div class="s-language-controls">
@@ -29,6 +29,7 @@
       <option value="de" lang="de">Deutsch</option>
       <option value="nl" lang="nl">Nederlands</option>
       <option value="vi" lang="vi">Tiếng Việt</option>
+      <option value="fr" lang="fr">Français</option>
     </select>
     <button type="submit" class="btn plain" data-i18n="language.save">Save language</button>
   </div>
@@ -39,10 +40,10 @@
 <p class="sr" id="live" aria-live="polite"></p>
 <noscript><p class="noscript">Lastbook needs JavaScript.</p></noscript>
 <script src="/ui/i18n-core.js?v=3"></script>
-<script src="/ui/i18n-dom.js?v=3"></script>
-<script src="/ui/i18n-en.js?v=4"></script>
-<script src="/ui/i18n-locales.js?v=5"></script>
-<script src="/ui/i18n-app.js?v=4"></script>
+<script src="/ui/i18n-dom.js?v=4"></script>
+<script src="/ui/i18n-en.js?v=5"></script>
+<script src="/ui/i18n-locales.js?v=7"></script>
+<script src="/ui/i18n-app.js?v=5"></script>
 <script src="/ui/setup.js?v=17"></script>
 </body>
 </html>

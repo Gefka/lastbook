@@ -16,9 +16,13 @@ const Appearance = (() => {
       el.value = choice;
       const wrap = typeof el.closest === 'function' ? el.closest('.top-appearance') : null;
       if (wrap) {
+        const key = 'appearance.current.' + choice;
         wrap.title = full;
-        if (wrap.dataset) wrap.dataset.choice = choice;
-        if (typeof el.setAttribute === 'function') el.setAttribute('aria-label', full);
+        wrap.dataset.choice = choice;
+        wrap.dataset.i18nTitle = key;
+        el.setAttribute('aria-label', full);
+        el.setAttribute('data-i18n-aria-label', key);
+        globalThis.LastbookI18n?.apply(wrap);
       }
     });
   }

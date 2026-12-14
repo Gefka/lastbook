@@ -212,6 +212,71 @@ class Chat(ux_harness.LibraryTest):
         self.assert_chat_open_to_typing(page)
         expect(page.locator('#chatSide')).to_be_visible()
 
+    # 7. The view follows the end of the answer, not the end of the page, and stops when the reader scrolls away
+    def ends(self, page):
+        """Where the last answer ends, where the question box starts, and how far the page is scrolled."""
+        return page.evaluate("""() => {
+            const a = [...document.querySelectorAll('.msg.bot')].pop().querySelector('.answer');
+            return { top: a.getBoundingClientRect().top, end: a.getBoundingClientRect().bottom,
+                     box: document.querySelector('.composer').getBoundingClientRect().top, y: scrollY };
+        }""")
+
+    def finished(self, page):
+        expect(self.bot(page).locator('.ans-actions')).to_be_visible()
+        page.wait_for_timeout(200)   # a last redraw, if one was still waiting
+        return self.ends(page)
+
+    def test_short_answer_stays_in_view_when_it_finishes(self):
+        self.online(lines=4)
+        page = self.ask(height=560)
+        at = self.finished(page)
+        self.assertGreaterEqual(at['top'], 0)   # the whole answer is on the screen, the sources below it
+        self.assertLessEqual(at['end'], at['box'])
+        self.assertGreater(page.evaluate('document.body.scrollHeight - innerHeight - scrollY'), 100)
+
+    def test_long_answer_keeps_its_end_above_the_question_box(self):
+        self.online(lines=40, pause=0.03)
+        page = self.ask(height=700)
+        expect(self.bot(page).locator('.answer')).to_contain_text('Step 20')
+        at = self.ends(page)
+        self.assertLess(abs(at['box'] - at['end']), 60)   # while it is written
+        at = self.finished(page)
+        self.assertLess(abs(at['box'] - at['end']), 60)   # and when it is done
+
+    def scrolled_up_and_kept(self, move):
+        self.online(lines=40, pause=0.05)
+        page = self.ask(height=700)
+        expect(self.bot(page).locator('.answer')).to_contain_text('Step 15')
+        move(page)
+        y = page.evaluate('scrollY')
+        expect(self.bot(page).locator('.answer')).to_contain_text('Step 30')   # many redraws later
+        self.assertLessEqual(page.evaluate('scrollY'), y)
+        self.assertLessEqual(self.finished(page)['y'], y)
+
+    def test_wheel_up_is_not_pulled_back(self):
+        self.scrolled_up_and_kept(lambda page: (page.mouse.move(640, 300), page.mouse.wheel(0, -300)))
+
+    def test_wheel_up_stops_following_before_the_page_moves(self):
+        # the wheel event comes before the page scrolls: a redraw in between must not pull the view down
+        self.scrolled_up_and_kept(lambda page: page.evaluate("dispatchEvent(new WheelEvent('wheel', { deltaY: -100 }))"))
+
+    def test_scrollbar_drag_is_not_pulled_back(self):
+        # a scrollbar drag sends no wheel or key event, only moves the page (headless Chromium draws no scrollbar to drag)
+        self.scrolled_up_and_kept(lambda page: page.evaluate('scrollBy(0, -300)'))
+
+    def test_scrolling_back_down_to_the_end_follows_again(self):
+        self.online(lines=60, pause=0.05)
+        page = self.ask(height=700)
+        expect(self.bot(page).locator('.answer')).to_contain_text('Step 10')
+        page.mouse.move(640, 300)
+        page.mouse.wheel(0, -300)
+        page.wait_for_timeout(300)
+        page.evaluate("(() => { const a = [...document.querySelectorAll('.msg.bot')].pop().querySelector('.answer'), "
+                      "b = document.querySelector('.composer').getBoundingClientRect().top; "
+                      "scrollBy(0, a.getBoundingClientRect().bottom - b) })()")
+        at = self.finished(page)
+        self.assertLess(abs(at['box'] - at['end']), 60)
+
 
 if __name__ == '__main__':
     ux_harness.main()

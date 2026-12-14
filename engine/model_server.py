@@ -21,8 +21,8 @@ def loopback_base(value):
 
 def typed_base(text):
     """What the person typed in Setup, as loopback_base wants it: '127.0.0.1:11434', 'localhost:8080/v1', 'http://[::1]:8080/'."""
-    t = str(text or '').strip()
-    if not re.match(r'^[a-z]+://', t, re.I):
+    t = str(text or '').strip().lower()     # 'Localhost:11434' or 'HTTP://…' is the same address; only scheme, host, port and /v1 are kept
+    if not re.match(r'^[a-z]+://', t):
         t = 'http://' + t
     t = re.sub(r'/v1/?$', '', t.rstrip('/'))     # the address servers print for OpenAI clients ends in /v1
     base = loopback_base(t)

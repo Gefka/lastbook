@@ -101,6 +101,8 @@ function run(saved, dark, blocked = false, withFrame = false, withAppController 
   assert.equal(h.controls[1].getAttribute('aria-label'), 'Appearance: Dark');
   assert.equal(h.controls[1].wrap.title, 'Appearance: Dark');
   assert.equal(h.controls[1].wrap.dataset.choice, 'dark');
+  assert.equal(h.controls[1].getAttribute('data-i18n-aria-label'), 'appearance.current.dark');
+  assert.equal(h.controls[1].wrap.dataset.i18nTitle, 'appearance.current.dark');
   assert.equal(h.context.document.documentElement.dataset.theme, 'dark');
   assert.equal(h.metas[0].content, '#1e1e1f');
 }
@@ -210,7 +212,10 @@ assert.match(css, /\.top-appearance:has\(select:focus-visible\)/, 'mobile icon t
 for (const [entry, markup] of [['library', html], ['setup', setup], ['manage', setup]]) {
   assert(markup.indexOf('/ui/appearance.js') >= 0, entry + ' loads appearance');
   assert(markup.indexOf('/ui/appearance.js') < markup.indexOf('/ui/app.css'), entry + ' resolves before CSS');
-  assert.match(markup, /<select data-appearance[^>]*><optgroup label="Appearance"><option value="system"[^>]*>System<\/option><option value="light"[^>]*>Light<\/option><option value="dark"[^>]*>Dark<\/option><\/optgroup><\/select>/, entry + ' wraps options in Appearance optgroup');
+  assert.match(markup, /<select data-appearance[^>]*><optgroup label="Appearance" data-i18n-label="appearance.label"[^>]*>/, entry + ' wraps options in a translatable Appearance optgroup');
+  for (const [mode, name] of [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]) {
+    assert.ok(markup.includes(`<option value="${mode}" data-i18n="appearance.${mode}">${name}</option>`));
+  }
   for (const [saved, systemDark, expected] of [[null, true, 'dark'], [null, false, 'light'], ['light', true, 'light'], ['dark', false, 'dark']]) {
     assert.equal(run(saved, systemDark).firstPaint.theme, expected, entry + ' applies saved/system choice');
   }
@@ -221,6 +226,6 @@ const sw = fs.readFileSync(new URL('../../web/sw.js', import.meta.url), 'utf8');
 assert.match(sw, /FILES = \[[^\n]*'\/ui\/appearance.js'/, 'offline shell caches initializer');
 
 // Phone compact icon+chevron control lives in the shared banner with all three state icons and optgroup.
-assert.match(html, /<header[\s\S]*class="top-appearance"[\s\S]*app-ico-system[\s\S]*app-ico-light[\s\S]*app-ico-dark[\s\S]*app-chev[\s\S]*<select data-appearance aria-label="Appearance: System"><optgroup label="Appearance">[\s\S]*<\/header>/);
+assert.match(html, /<header[\s\S]*class="top-appearance"[\s\S]*app-ico-system[\s\S]*app-ico-light[\s\S]*app-ico-dark[\s\S]*app-chev[\s\S]*<select data-appearance aria-label="Appearance: System"[^>]*><optgroup label="Appearance"[^>]*>[\s\S]*<\/header>/);
 
 console.log('Appearance passed (first paint, persistence, OS changes, live iframe sync, compact mobile icons/optgroup, setup control, semantic cascade, chevron, invalid/blocked storage).');

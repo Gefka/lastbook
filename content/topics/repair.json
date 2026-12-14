@@ -113,6 +113,9 @@
    "id": "engine",
    "label": "My mower, tiller or generator won't start",
    "hint": "Small gasoline engines",
+   "phrases": ["generators"],
+   "context": ["two", "three", "several", "my", "our", "the", "a", "run", "running", "use", "using", "safe", "safely", "how", "what", "where", "need", "buy", "many", "fix", "fixing", "repair", "repairing", "engine", "engines", "small", "gasoline", "petrol", "wont", "start"],
+   "unless": ["breathe", "breathing", "breath", "unresponsive", "choking", "choke", "cpr", "collapsed", "fainted", "unconscious", "gasping", "airway"],
    "read": [
     {
      "doc": "equipment-be25c3a8d8c92c7d",

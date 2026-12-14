@@ -234,7 +234,7 @@ def rewrite_links(records):
  print(f'Linked {count} archived pages to local references',flush=True)
 
 def search(query,limit=25):
- terms=re.findall(r'[\w-]+',query,flags=re.UNICODE)
+ terms=[t for t in re.findall(r'[\w-]+',query,flags=re.UNICODE) if re.search(r'[^\W_]',t)]  # a lone - or _ is no word: as the phrase "-" it matched no page
  if not terms:return []
  expression=' AND '.join('"'+t.replace('"','""')+'"' for t in terms)
  con=sqlite3.connect(DB.resolve().as_uri()+'?mode=ro',uri=True);con.row_factory=sqlite3.Row

@@ -156,6 +156,16 @@ def vtt_windows(path, span=45):
     return [(t, norm_ws(x)) for t, x in out if len(x) > 40]
 
 
+SQLITE_IOERR = 10     # "disk I/O error": the primary code of every failure to open, lock or map the WAL's shared memory
+
+
+def no_shared_memory(error):
+    """Whether an error from switching to WAL or the first read after it means the folder cannot hold WAL's shared memory:
+    the file system refused it (the Flatpak document portal gives SQLITE_IOERR_LOCK). Not a busy or locked database
+    (SQLITE_BUSY, SQLITE_LOCKED: another connection holds the lock), which a fallback would only hide."""
+    return (getattr(error, 'sqlite_errorcode', None) or 0) & 0xff == SQLITE_IOERR
+
+
 class Index:
     def __init__(self, catalog_fn, trust_fn, fts_db):
         self.catalog_fn, self.trust_fn, self.fts_db = catalog_fn, trust_fn, fts_db
@@ -164,8 +174,7 @@ class Index:
         self.vec_path = IDX / 'vectors.f16'
         self._tls = threading.local()
         self._excl = {'mtime': None, 'ids': set()}
-        db = self._db()
-        db.execute('PRAGMA journal_mode=WAL')
+        db = self._journaled()
         db.executescript('''CREATE TABLE IF NOT EXISTS chunk(id INTEGER PRIMARY KEY, doc_id TEXT, page INTEGER, t REAL, text TEXT, active INTEGER DEFAULT 1);
           CREATE INDEX IF NOT EXISTS chunk_doc ON chunk(doc_id);
           CREATE TABLE IF NOT EXISTS docstate(doc_id TEXT PRIMARY KEY, sig TEXT, nchunks INTEGER, at REAL);
@@ -179,6 +188,36 @@ class Index:
         if not AVAILABLE:
             self.status['note'] = 'Meaning-based search is off: no model in this library. Keyword search still works.'
         self._load()
+
+    def _journaled(self):
+        """A writer connection, with the index in WAL where its folder can hold it. WAL needs shared memory beside the file, which
+        some file systems cannot give: the Flatpak document portal (a library the person chose outside the app's folder) and
+        network shares. There SQLite accepts the switch, then fails at the first read with an I/O error, so a read decides.
+        Only that error moves the index to SQLite's own rollback journal; any other (a busy or locked database) is raised as it
+        was. The switch is made in exclusive locking mode, the one way SQLite opens a WAL file (an index made before the library
+        moved) without shared memory, and the mode SQLite reports is checked, so a refused switch stops here instead of later."""
+        db = self._db()
+        try:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.execute('SELECT count(*) FROM sqlite_master').fetchone()
+            return db           # WAL, or the mode SQLite kept where WAL is not offered (an in-memory or read-only database)
+        except sqlite3.OperationalError as e:
+            db.close()
+            if not no_shared_memory(e):
+                raise
+            print(f'index: WAL is not possible in this folder ({e.sqlite_errorname}); using the rollback journal', flush=True)
+        except BaseException:
+            db.close()
+            raise
+        db = self._db()
+        try:
+            db.execute('PRAGMA locking_mode=EXCLUSIVE')
+            mode = db.execute('PRAGMA journal_mode=DELETE').fetchone()[0]
+        finally:
+            db.close()
+        if mode != 'delete':
+            raise sqlite3.OperationalError(f'{self.db_path}: WAL is not possible in this folder and SQLite kept the {mode} journal')
+        return self._db()
 
     def _db(self):
         """Writer connection: autocommit, so no transaction is ever left open by accident; writes use tx()."""

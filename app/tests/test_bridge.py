@@ -263,6 +263,12 @@ class Both:
         self.assertEqual(json.loads(file.read_bytes()), {'language': 'nl'})
         self.assertEqual(json.loads(call(b, 'GET', B.ui_language.ROUTE, key).body), {'language': 'nl'})
 
+    def test_french_can_be_saved(self):
+        file, b, key = self.language_bridge()
+        self.assertEqual(call(b, 'POST', B.ui_language.ROUTE, key, b'{"language":"fr"}').status, 200)
+        self.assertEqual(json.loads(file.read_bytes()), {'language': 'fr'})
+        self.assertEqual(json.loads(call(b, 'GET', B.ui_language.ROUTE, key).body), {'language': 'fr'})
+
     def test_vietnamese_can_be_saved(self):
         file, b, key = self.language_bridge()
         self.assertEqual(call(b, 'POST', B.ui_language.ROUTE, key, b'{"language":"vi"}').status, 200)
@@ -1038,6 +1044,16 @@ class AssistantStaysHere(unittest.TestCase):
                     'http://localhost.example.org:1', 'http://0.0.0.0:1', 'http://127.0.0.1:1\n', 'ftp://127.0.0.1:1', ''):
             with self.assertRaises(ValueError, msg=bad):
                 assistant.loopback_base(bad)
+
+    def test_an_address_typed_in_capitals(self):
+        # Setup refused 'Localhost:11434' and 'HTTP://127.0.0.1:11434' as "not on this computer"; the same address in lower case was accepted.
+        from engine import model_server
+        for typed, out in (('Localhost:11434', 'http://127.0.0.1:11434'), ('LOCALHOST:8080/V1', 'http://127.0.0.1:8080'),
+                           ('HTTP://127.0.0.1:11434', 'http://127.0.0.1:11434'), ('localhost:11434', 'http://127.0.0.1:11434')):
+            self.assertEqual(model_server.typed_base(typed), out, typed)
+        for bad in ('LOCALHOST.example.org:1', 'Example.org:80', 'HTTPS://127.0.0.1:1'):
+            with self.assertRaises(ValueError, msg=bad):
+                model_server.typed_base(bad)
 
     def test_no_request_leaves_this_computer(self):
         import urllib.error, urllib.request

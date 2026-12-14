@@ -143,7 +143,8 @@ ALREADY_COVERED = {
     'bruise': ['hurt', 'bone'], 'sling': ['hurt', 'bone'], 'stretcher': ['hurt', 'nohelp'], 'stinger': ['hurt', 'sting'],
     'graze': ['hurt', 'closing'], 'spoilage': ['preserve', 'jarcheck'], 'distillation': ['water', 'chemical'],
     'honing': ['repair', 'dull'],
-    'fermentation': ['preserve', None], 'kombucha': ['preserve', None], 'radiological': ['disaster', None],
+    'fermentation': ['preserve', 'nopower'],   # was ['preserve', None] until the plural fix below
+    'kombucha': ['preserve', None], 'radiological': ['disaster', None],
 }
 # An emergency that happens to mention a new word still opens the urgent choice first, not the routine one the word was added to.
 URGENT_FIRST = {
@@ -530,6 +531,100 @@ NOT_LANDSLIDE = ['bulging can', 'bulging cans', 'can is bulging', 'bulging disc'
                  'cracks in the wall', 'cracked wall', 'cracks', 'cracks in the foundation']
 TOPS = sorted({*TOPS, *BULGING, *NOT_LANDSLIDE})
 
+# A plural reached the guide and then no choice, because a search word has to START a hay word: "generator" is in
+# three choices' labels, but "generators" starts none of them, so the plural lost all three. Same for "seeds"
+# against "seed" and, one letter further out, "fermentation" against the hint's "fermenting" and "distilling"
+# against "distillation". Each plural is in the hint of every choice its singular already reaches, so the two
+# forms answer alike -- for "generators" that is the carbon monoxide choice as well as the two about running one.
+PLURALS_REACH_THEIR_CHOICE = {
+    'generators': ['power', 'generator'], 'generator': ['power', 'generator'],
+    'seeds': ['grow', 'save-seed'], 'seed': ['grow', 'save-seed'],
+    'save seeds': ['grow', 'save-seed'], 'saving seeds': ['grow', 'save-seed'],
+    'fermentation': ['preserve', 'nopower'], 'fermenting': ['preserve', 'nopower'],
+    'distilling': ['water', 'chemical'], 'distillation': ['water', 'chemical'],
+    'generators indoors': ['shelter', 'co'],
+}
+# The plural must reach every choice the singular does, not just the best-scoring one. "generator" offers all
+# three; so must "generators", or someone asking about two of them loses the carbon monoxide page.
+GENERATORS_REACH_ALL_THREE = ['generators', 'two generators']
+# Urgent controls, in BOTH wordings. "not breathing" scores 2.5 on the breathing choice and "unable to breathe"
+# only 1.5. The first revision of this PR put every plural in a hint, and a hint word scores 1.5 -- enough to tie
+# the weak wording and win the tie, while the strong wording still looked right. All three of these returned the
+# plural's own choice then, "generators and unable to breathe" worst of all: that is exactly the search where a
+# person running a generator indoors needs the breathing choice. They are gated phrases with an "unless" list
+# now, so naming any breathing word switches them off entirely. A plural is NOT safe in a hint just because its
+# singular is already there -- the singular was never gated either, but the plural is the one being added. #591.
+PLURALS_YIELD_TO_BREATHING = {
+    'generators and not breathing': ['hurt', 'breathing'],
+    'generators and unable to breathe': ['hurt', 'breathing'],
+    'seeds and unable to breathe': ['hurt', 'breathing'],
+    'fermentation and unable to breathe': ['hurt', 'breathing'],
+    'distilling and unable to breathe': ['hurt', 'breathing'],
+}
+# Whole result lists, not just the first row. Asked for on review, after "open pollinated seeds" picked up an
+# unrelated sanitation:latrine row that an assertion on top[q][:1] could not see. The cause is worth writing down:
+# "open" and "pollinated" come from this choice's own hint, so they FIT the phrase but are not CONSUMED by it, and
+# a word a phrase does not consume is left over for every other guide to match -- the latrine hint says "open
+# ground". Naming them in "context" makes the phrase consume them. Each plural below must return exactly what its
+# singular returns, which is what this PR claims in its title.
+PLURAL_SAME_AS_SINGULAR = {
+    'generators': 'generator', 'seeds': 'seed', 'fermentation': 'fermenting', 'distilling': 'distillation',
+}
+PLURAL_WHOLE_LIST = {
+    'open pollinated seeds': [['grow', 'save-seed']],
+    'generators': [['power', 'generator'], ['repair', 'engine'], ['shelter', 'co']],
+    'two generators': [['power', 'generator'], ['repair', 'engine'], ['shelter', 'co']],
+    'seeds': [['grow', 'save-seed']],
+    'fermentation': [['preserve', 'nopower']],
+    'distilling': [['water', 'chemical']],
+}
+TOPS = sorted({*TOPS, *PLURALS_REACH_THEIR_CHOICE, *GENERATORS_REACH_ALL_THREE, *PLURALS_YIELD_TO_BREATHING, *PLURAL_WHOLE_LIST, *PLURAL_SAME_AS_SINGULAR, *PLURAL_SAME_AS_SINGULAR.values()})
+
+# #507: the can opener, and the CO alarm. The cooking choice cites a reading on "removing the label, cleaning and
+# opening a can before heating", and the carbon monoxide choice cites "install CO alarms", "CO detectors" and a
+# reading titled "If your CO alarm sounds or you smell gas". Neither set of words was matched: "open a can without
+# a can opener" reached seed saving, because "open" starts "open-pollinated", and "CO alarm" reached the house fire
+# choice, which is about smoke alarms. All of these are phrases, gated by context -- they name the thing asked
+# about rather than being bare nouns several guides share. [guide, choice] that must come first.
+CAN_AND_CO = {
+    'can opener': ['food', 'cook'], 'no can opener': ['food', 'cook'],
+    'lost my can opener': ['food', 'cook'], 'tin opener': ['food', 'cook'],
+    'open a can without a can opener': ['food', 'cook'], 'how do i open a can': ['food', 'cook'],
+    'opening cans': ['food', 'cook'],
+    'CO alarm': ['shelter', 'co'], 'CO alarms': ['shelter', 'co'], 'CO detector': ['shelter', 'co'],
+}
+# What the phrases must leave alone. "carbon monoxide alarm" already worked and keeps the generator guide beside
+# it, which it would lose if the phrase list grew to cover it too. A smoke alarm is still the house fire choice,
+# and "alarm" on its own still belongs to whichever guides already claimed it.
+# The gas-leak check, asked for on review. "smell" and "gas" were in this choice's "context" list, so the phrase
+# swallowed a gas-smell search whole: "gas smell and co alarm" scored 7.5 here, the leftover word list was empty so
+# nothing was kept alongside it, and the 60% cut then dropped the Gas leak choice entirely. A gas smell is a
+# different emergency from carbon monoxide and has to stay offered. Both words are out of "context" now, and these
+# rows are whole visible lists so a row that falls off the end fails here.
+GAS_STAYS_OFFERED = {
+    'gas smell and co alarm': [['power', 'gas'], ['shelter', 'damaged'], ['disaster', 'earthquake-after']],
+    'gas smell and carbon monoxide alarm': [['power', 'gas'], ['shelter', 'co']],
+    'gas smell': [['power', 'gas'], ['shelter', 'damaged']],
+    'smell gas': [['power', 'gas'], ['shelter', 'damaged']],
+    'gas leak': [['power', 'gas'], ['shelter', 'damaged']],
+}
+CAN_AND_CO_UNDISTURBED = {
+    # Urgent controls, in both wordings. "not breathing" scores 2.5 on the breathing choice and "unable to
+    # breathe" only 1.5, so a word added anywhere else can tie the weak one and win the tie while the strong
+    # one still looks right. Nothing in this PR is a hint word, so neither moves; these rows say so.
+    'co alarm and not breathing': ['hurt', 'breathing'],
+    'no can opener and unable to breathe': ['hurt', 'breathing'],
+    'carbon monoxide alarm': ['shelter', 'co'], 'smoke alarm': ['disaster', 'home-fire'],
+    'fire alarm': ['disaster', 'home-fire'], 'alarm': ['disaster', 'home-fire'],
+    'charcoal grill': ['food', 'cook'], 'charcoal filter': ['water', 'filter'],
+    'activated charcoal water filter': ['water', 'unsafe'], 'give activated charcoal': ['hurt', 'poison'],
+}
+# "charcoal" is in no hint, and this is why. It is shared between the carbon monoxide readings ("charcoal grills"),
+# water filtering and the poison choice, and nothing else matches "activated charcoal" on its own -- so a hint word
+# on the CO choice would make carbon monoxide the only answer to a poisoning question. Left as main has it.
+CHARCOAL_LEFT_ALONE = ['charcoal', 'activated charcoal', 'briquettes', 'fumes']
+TOPS = sorted({*TOPS, *CAN_AND_CO, *CAN_AND_CO_UNDISTURBED, *CHARCOAL_LEFT_ALONE, *GAS_STAYS_OFFERED})
+
 # Two more searches that reached a guide and then did not say which choice, the same shape as the sanitation ones.
 # "whistle" is named twice by the signal choice's own readings ("Trapped after an earthquake: text, bang, whistle"
 # and the CERT one on signalling rescuers), and "splint" by "Make a splint and a sling" on the bone choice, whose
@@ -600,6 +695,23 @@ DRANK_NOT_POISON = ['kill myself', 'i want to kill myself', 'she wants to kill h
                     'my dog drank bleach', 'my cat drank antifreeze', 'the dog drank antifreeze',
                     'activated charcoal', 'activated charcoal water filter']
 TOPS = sorted({*TOPS, *DRANK_AND_VOMIT, *DRANK_UNDISTURBED, *DRANK_NOT_POISON})
+
+# PR #549 regression guards (maintainer ask, 2026-11-29): the radio-frequencies choice must not
+# poach non-radio queries. Added round 4: 'rubber band' → Wounds, 'drainage channel' → empty.
+FREQ_REGRESSION = {
+    'radio frequencies': ['comms', 'frequencies'],
+    'frequency of earthquakes': ['disaster', 'earthquake-now'],
+    'urination frequency': (),   # no match — label form-matched "frequency"; dropped poaching word from label
+    'rubber band': ['hurt', None],   # not radio — bare 'band' in old label/hint/context matched incorrectly
+    'drainage channel': (),          # no match — bare 'channel' in old label/hint/context matched incorrectly
+    'side effects': (),           # no match — main returns no guide for this query
+    'type': (),                   # no match — main returns no guide for this query
+    'printer privileges': (),     # no match — poaching word removed from comms frequencies label/hint
+    'rules for chess': (),        # no match — 'rules' replaced with 'operating' on comms frequencies choice
+    'operating system': (),       # no match — 'operating' replaced with radio-specific wording (round 9)
+    'gmrs channel': ['comms', 'frequencies'],  # radio — must still open frequencies choice
+}
+TOPS = sorted({*TOPS, *FREQ_REGRESSION})
 
 CASES = {
     'stop': QSTOP, 'fold': list(FOLD), 'match': [m[:2] for m in MATCH], 'rank': ENGLISH, 'topics': TOPICS,
@@ -682,6 +794,16 @@ class TopicSearch(unittest.TestCase):
     def test_match(self):
         for r in self.modes:
             self.assertEqual([ok(e) for e in r['match']], [m[2] for m in MATCH])
+
+    def test_frequency_queries_route_correctly(self):
+        for r in self.modes:
+            top = dict(zip(TOPS, (ok(e) for e in r['tops'])))
+            for q, first in FREQ_REGRESSION.items():
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    if not first:
+                        self.assertEqual(top[q], [])   # no match expected
+                    else:
+                        self.assertEqual(top[q][:1], [first])
 
     def test_emergency_words_open_first_aid(self):
         for r in self.modes:
@@ -919,6 +1041,44 @@ class TopicSearch(unittest.TestCase):
             for q in DRANK_NOT_POISON:
                 with self.subTest(q=q, segmenter=r['segmenter']):
                     self.assertNotIn(['hurt', 'poison'], top[q])
+
+    def test_a_plural_reaches_the_same_choices_as_its_singular(self):
+        for r in self.modes:
+            top = dict(zip(TOPS, (ok(e) for e in r['tops'])))
+            for q, first in {**PLURALS_REACH_THEIR_CHOICE, **PLURALS_YIELD_TO_BREATHING}.items():
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    self.assertEqual(top[q][:1], [first])   # an empty result fails, not errors
+            for q in GENERATORS_REACH_ALL_THREE:
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    for want in (['power', 'generator'], ['repair', 'engine'], ['shelter', 'co']):
+                        self.assertIn(want, top[q])
+
+    def test_a_plural_returns_the_whole_list_its_singular_returns(self):
+        for r in self.modes:
+            top = dict(zip(TOPS, (ok(e) for e in r['tops'])))
+            for q, rows in PLURAL_WHOLE_LIST.items():
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    self.assertEqual(top[q], rows)       # the whole list, so a stray row fails here
+            for plural, singular in PLURAL_SAME_AS_SINGULAR.items():
+                with self.subTest(q=plural, segmenter=r['segmenter']):
+                    self.assertEqual(top[plural], top[singular])
+
+    def test_a_gas_smell_still_offers_the_gas_leak_choice(self):
+        for r in self.modes:
+            top = dict(zip(TOPS, (ok(e) for e in r['tops'])))
+            for q, rows in GAS_STAYS_OFFERED.items():
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    self.assertEqual(top[q], rows)   # the whole visible list, not just the first row
+
+    def test_the_can_opener_and_the_co_alarm(self):
+        for r in self.modes:
+            top = dict(zip(TOPS, (ok(e) for e in r['tops'])))
+            for q, first in {**CAN_AND_CO, **CAN_AND_CO_UNDISTURBED}.items():
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    self.assertEqual(top[q][:1], [first])   # an empty result fails, not errors
+            for q in CHARCOAL_LEFT_ALONE:
+                with self.subTest(q=q, segmenter=r['segmenter']):
+                    self.assertNotIn(['shelter', 'co'], top[q])
 
     def test_the_whistle_and_the_splint_say_which_choice(self):
         for r in self.modes:

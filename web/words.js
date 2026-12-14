@@ -90,6 +90,109 @@
     return (w, stop) => !NO_SPACES.test(w) && forms(w).some(f => have.has(f) && !(stop && stop.has(f)));
   }
 
+  // How much one search word counts in one piece of text (#333). A search word still matches the start of a guide
+  // word, as before, but how much that counts depends on what follows it:
+  //   - nothing, or only an ending (ENDINGS: burn/burns, cook/cooking, dry/drying, broke/broken, electric/electricity): 1;
+  //   - a longer word the guide uses as a compound of it (JOINED: ash/ashfall, after/aftershocks, snake/snakebite): 1;
+  //   - anything else (pain/paint, fall/fallout, rat/rattlesnake): half. A whole word elsewhere now outranks it, and
+  //     a half-typed word ("freez", "gen", "shel") still finds its guide.
+  // JOINED is the guide's prefix pairs reviewed by hand as "same" (#333). A guide word added later and not yet
+  // reviewed counts half, as "anything else", until someone reviews it and adds it here; no test fails meanwhile.
+  // PART is that half for the last word of the search (the one still being typed), PART_ANY for the others; the
+  // prototype measured 0 to 1 for each and kept 0.5 for both (#333 benchmark). Two search words written as one guide
+  // word count 1 each ("load shedding": loadshedding). Scripts without spaces match anywhere, as before. STEMS (off)
+  // would also let a longer search word find a shorter guide word ("waters": water) on the first pass; off, that
+  // stays with the second pass (word forms), as before.
+  const PART = 0.5, PART_ANY = 0.5, STEMS = false, JOIN = true;
+  const ENDINGS = new Set(['s', 'es', 'd', 'ed', 'n', 'en', 'ing', 'er', 'ers', 'y', 'ies', 'ion', 'ions', 'al', 'ity', 'ness']);
+  // JOINED begin
+  const JOINED = new Set([
+    'access|accessible', 'accident|accidentally', 'after|aftershock', 'after|aftershocks', 'after|afterward',
+    'after|afterwards', 'air|aircon', 'air|airtight', 'along|alongside', 'amp|ampere', 'anti|antibiotic',
+    'anti|antibiotics', 'anti|antifreeze', 'any|anyone', 'any|anything', 'any|anywhere', 'appear|appearance',
+    'ash|ashfall', 'assist|assistance', 'bad|badly', 'bag|bagged', 'bag|bagging', 'bath|bathroom', 'bed|bedbound',
+    'bed|bedrooms', 'before|beforehand', 'bench|benchwork', 'bit|bite', 'bit|bitten', 'book|booklet',
+    'breath|breathe', 'brok|broke', 'build|buildings', 'burn|burnt', 'care|carefully', 'care|caregiver',
+    'care|caregivers', 'catch|catchments', 'cell|cellphone', 'charge|charger', 'charge|chargers',
+    'check|checklist', 'check|checklists', 'child|childbirth', 'child|children', 'clinic|clinicians',
+    'close|closest', 'cloud|cloudburst', 'colour|colourless', 'comfort|comfortable', 'common|commonly',
+    'complete|completely', 'control|controller', 'control|controllers', 'crawl|crawlspace', 'cup|cupping',
+    'cut|cutting', 'dangerous|dangerously', 'danger|dangerous', 'danger|dangerously', 'data|databases',
+    'data|datasets', 'dead|deadly', 'demo|demonstrates', 'demo|demonstration', 'depend|dependent',
+    'differ|difference', 'differ|differently', 'dig|digging', 'direct|directly', 'disinfect|disinfectant',
+    'distill|distillation', 'door|doorway', 'doubt|doubtful', 'down|downhill', 'down|downstream', 'down|downwind',
+    'drain|drainage', 'drive|driveway', 'electrical|electrically', 'electric|electrically', 'electric|electrician',
+    'every|everyday', 'every|everyone', 'every|everything', 'fail|failure', 'fatal|fatalities',
+    'fire|firefighters', 'fire|fireplace', 'firm|firmly', 'flood|floodwater', 'flood|floodwaters',
+    'food|foodborne', 'free|freebirth', 'front|frontline', 'gas|gasoline', 'get|getting', 'girl|girlfriend',
+    'girl|girlfriends', 'great|greatest', 'green|greenhouse', 'ground|groundwater', 'guide|guidebook',
+    'guide|guideline', 'guide|guidelines', 'hail|hailstorms', 'hands|handsaw', 'hands|handsaws', 'hand|handbook',
+    'hand|handsaw', 'hand|handsaws', 'hand|handtools', 'hand|handwashing', 'harm|harmful', 'harm|harmless',
+    'hazard|hazardous', 'head|headache', 'health|healthily', 'heal|health', 'heal|healthily', 'heal|healthy',
+    'heat|heatstroke', 'heat|heatwave', 'high|highly', 'hill|hillside', 'hill|hillsides', 'hot|hotlines',
+    'hot|hotter', 'house|household', 'human|humanitarian', 'immediate|immediately', 'inspect|inspector',
+    'isn|isnt', 'its|itself', 'lab|laboratory', 'land|landfall', 'land|landline', 'land|landmark',
+    'land|landslide', 'land|landslides', 'large|larger', 'left|leftover', 'left|leftovers', 'let|letting',
+    'life|lifespans', 'local|locally', 'low|lowered', 'low|lowering', 'low|lowest', 'machine|machinery',
+    'main|mainly', 'makes|makeshift', 'make|maker', 'manage|management', 'manage|manager', 'manage|managers',
+    'mean|meant', 'mesh|meshtastic', 'metal|metalwork', 'micro|microbes', 'micro|microhydropower',
+    'micro|microwaves', 'midwife|midwifery', 'min|minute', 'min|minutes', 'mix|mixture', 'most|mostly',
+    'mouth|mouthful', 'move|movement', 'mud|mudflow', 'mud|mudflows', 'mud|mudslide', 'near|nearby', 'near|nearly',
+    'neighbor|neighborhood', 'neighbor|neighborhoods', 'news|newspapers', 'new|newborn', 'non|nonperishable',
+    'normal|normally', 'north|northeast', 'north|northern', 'off|offline', 'open|openings', 'opt|optional',
+    'other|otherwise', 'out|outage', 'out|outages', 'out|outbreak', 'out|outdated', 'out|outdoor', 'out|outdoors',
+    'out|outflow', 'out|output', 'out|outrun', 'out|outside', 'over|overdose', 'over|overflows', 'over|overhead',
+    'over|overheat', 'over|overheated', 'over|overloaded', 'over|overnight', 'over|overpass', 'over|overview',
+    'over|overwhelm', 'over|overwhelmed', 'pack|package', 'pack|packages', 'pack|packaging', 'pack|packet',
+    'pack|packets', 'panic|panicking', 'part|particle', 'part|particles', 'part|partly', 'person|personnel',
+    'pest|pesticide', 'pest|pesticides', 'place|placement', 'plant|plantings', 'plan|planners', 'poison|poisonous',
+    'post|postnatal', 'post|postpartum', 'power|powerbank', 'prepare|preparedness', 'prevent|preventive',
+    'pre|precautions', 'pre|preeclampsia', 'pre|premature', 'pre|prenatal', 'pre|preparation', 'pre|prepare',
+    'pre|prepared', 'pre|preparedness', 'pre|preparing', 'pre|prepper', 'pre|preterm', 'print|printable',
+    'program|programme', 'protect|protective', 'provide|providers', 'pull|pulley', 'put|putting', 'quick|quickly',
+    'quick|quicksand', 'quick|quickstart', 'radio|radiological', 'rain|rainwater', 'read|readings', 'real|really',
+    'regular|regularly', 'repair|repairman', 'rescue|rescuers', 'resist|resistance', 'resist|resistant',
+    'risk|riskier', 'rock|rockfall', 'roof|rooftop', 'roof|rooftops', 'room|roommate', 'room|roommates',
+    'rub|rubbing', 'run|runaway', 'run|running', 'run|runoff', 'run|runout', 'safe|safely', 'safe|safest',
+    'safe|safety', 'seal|sealable', 'search|searchable', 'second|secondary', 'serious|seriously', 'set|setting',
+    'set|settings', 'set|setups', 'sharp|sharpening', 'sharp|sharpens', 'shore|shoreline', 'short|shortens',
+    'shut|shutoff', 'shut|shutoffs', 'side|sideways', 'sign|signaling', 'sign|signalling', 'slid|slide',
+    'slight|slightly', 'slow|slowly', 'snake|snakebite', 'snow|snowstorm', 'some|somebody', 'some|someone',
+    'some|something', 'south|southern', 'special|specialist', 'stand|standby', 'stop|stopper', 'stove|stovetop',
+    'strength|strengthening', 'sudden|suddenly', 'suit|suitable', 'sun|sunlight', 'sun|sunny', 'sun|sunstroke',
+    'them|themselves', 'the|their', 'the|them', 'the|themselves', 'the|these', 'threat|threatening',
+    'threat|threatens', 'thunder|thunderstorm', 'thunder|thunderstorms', 'tight|tightening', 'tool|toolkit',
+    'tool|toolrooms', 'tooth|toothache', 'tooth|toothbrush', 'tooth|toothpaste', 'topo|topographic',
+    'transport|transportation', 'trauma|traumatic', 'treat|treatment', 'trouble|troubleshooting',
+    'typical|typically', 'unusual|unusually', 'use|useful', 'use|user', 'usual|usually', 'utilities|utilitiesman',
+    'venom|venomous', 'walk|walkie', 'warm|warmth', 'wash|washroom', 'water|waterbeds', 'water|waterproof',
+    'water|watersheds', 'water|waterways', 'when|whenever', 'wide|widely', 'wiki|wikibooks', 'wiki|wikipedia',
+    'wild|wilderness', 'wild|wildfire', 'wild|wildfires', 'window|windowless', 'winds|windshield', 'wind|windlass',
+    'wind|windshield', 'with|without', 'won|wont', 'wood|woodworking', 'works|workshop', 'works|workspace',
+    'work|workbench', 'work|workshop', 'work|workspace', 'worse|worsening', 'your|yourself', 'you|your',
+    'you|yourself'
+  ]);
+  // JOINED end
+  function scorer(text) {
+    const words = splitWords(text), whole = fold(text), have = new Set(words), stems = new Set(words.flatMap(forms));
+    return (w, last, stop) => {
+      if (NO_SPACES.test(w)) return whole.includes(w) ? 1 : 0;
+      if (have.has(w) || (STEMS && forms(w).some(f => stems.has(f) && !(stop && stop.has(f))))) return 1;
+      let part = 0;
+      for (const h of words) if (h.startsWith(w)) {
+        if (ENDINGS.has(h.slice(w.length)) || forms(h).includes(w) || JOINED.has(w + '|' + h)) return 1;
+        part = last ? PART : PART_ANY;
+      }
+      return part;
+    };
+  }
+  // Each search word's weight in one piece of text: words is the search's words, last the index of the one being
+  // typed (-1 when the search ends in a word that was dropped).
+  function weights(score, words, last, stop) {
+    const one = (i, j) => JOIN && j >= 0 && j < words.length && score(words[Math.min(i, j)] + words[Math.max(i, j)], false, stop) === 1;
+    return words.map((w, i) => Math.max(score(w, i === last, stop), one(i, i - 1) || one(i, i + 1) ? 1 : 0));
+  }
+
   // Topic search, scored as before: a word found in a topic's title, short line or keywords counts 1,
   // a word found in one of its choices counts 1.5; topics within 60% of the best score, top 3.
   // A choice's "urgent" phrases ("not breathing") pick that choice for its topic whenever the search names one,
@@ -103,8 +206,8 @@
     if (!m) {
       const shown = (t.choices || []).filter(c => !c.goto);
       const hay = [t.title, t.short, ...(t.keywords || [])].join(' '), text = c => c.label + ' ' + (c.hint || '');
-      m = { hay: matcher(hay), hayForm: formMatcher(hay),
-            choices: shown.map(c => ({ c, has: matcher(text(c)), hasForm: formMatcher(text(c)) })),
+      m = { hay: scorer(hay), hayForm: formMatcher(hay),
+            choices: shown.map(c => ({ c, has: scorer(text(c)), hasForm: formMatcher(text(c)) })),
             urgent: shown.filter(c => c.urgent).map(c => ({ c, phrases: c.urgent.map(splitWords).filter(p => p.length) })),
             phrases: shown.filter(c => c.phrases || c.weak).map(c => ({ c,
               phrases: wordLists(c.phrases), weak: wordLists(c.weak), who: wordLists(c.who),
@@ -175,10 +278,14 @@
     const words = queryWords(q, stop);
     if (!words.length || !topics) return [];
     const all = splitWords(q);
+    const last = all.length && all[all.length - 1] === words[words.length - 1] ? words.length - 1 : -1;
+    const sum = ws => ws.reduce((a, b) => a + b, 0);
     const score = byForm => {
       const out = [], also = new Set(), found = new Map(), phrased = new Set();
+      // Weights of the search's words in a text: 1 or 0 by word form on the second pass, else as scorer says.
+      const wt = (byForm ? f => words.map(w => f(w, stop) ? 1 : 0) : f => weights(f, words, last, stop));
       for (const t of topics) {
-        const m = topicMatchers(t), hay = byForm ? w => m.hayForm(w, stop) : m.hay;
+        const m = topicMatchers(t);
         const named = byForm ? new Map() : new Map(m.phrases.map(x => {
           const { hit, also: more } = namedWords(all, words, x, stop);
           more.forEach(w => also.add(w));
@@ -186,12 +293,13 @@
           return [x.c, hit];
         }));
         const inNamed = w => [...named.values()].some(ws => ws.includes(w));
-        const s = words.filter(w => hay(w) || inNamed(w)).length;
+        const hw = wt(byForm ? m.hayForm : m.hay);
+        const s = sum(words.map((w, i) => inNamed(w) ? 1 : hw[i]));
         let best = null, bs = 0, bf = [];
         for (const { c, has, hasForm } of m.choices) {
-          const match = byForm ? w => hasForm(w, stop) : has;
-          const ws = named.get(c) || [], f = words.filter(w => match(w) || ws.includes(w));
-          if (f.length > bs || (ws.length && f.length === bs)) { bs = f.length; best = c; bf = f }
+          const ws = named.get(c) || [], cw = wt(byForm ? hasForm : has).map((x, i) => ws.includes(words[i]) ? 1 : x);
+          const fs = sum(cw), f = words.filter((_, i) => cw[i] > 0);
+          if (fs > bs || (ws.length && fs === bs)) { bs = fs; best = c; bf = f }
         }
         found.set(t, bf);
         const u = m.urgent.find(x => x.phrases.some(p => names(all, p)));

@@ -210,6 +210,14 @@ class SearchAndRead(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             encyclopedias.search('cholera', archives=[(ZIM, Broken())], search_paths=lambda *a: ['Cholera'])
 
+    def test_an_unreadable_article_keeps_the_hits_already_read(self):
+        # The only file's index lists an article it cannot read: the file was dropped and the search raised
+        # 'no collection could be searched', so Chat got nothing and the Encyclopedias page an error.
+        for paths in (['Cholera', 'Removed_article'], ['Removed_article', 'Cholera']):
+            with self.subTest(paths=paths):
+                hits = encyclopedias.search('cholera', archives=[(ZIM, mdwiki())], search_paths=lambda *a: paths)
+                self.assertEqual([h['title'] for h in hits], ['Cholera'])
+
     def test_search_skips_a_file_without_an_index(self):
         empty = Archive({'Cholera': Entry('Cholera', CHOLERA)}, has_index=False)
         # Default search_paths respects has_fulltext_index; do not pass a custom one here.

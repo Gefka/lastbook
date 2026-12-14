@@ -34,6 +34,11 @@ from engine.setup.manifest import Manifest
 ROUTE = bridge.ui_language.ROUTE
 
 
+class BrowserHTTPServer(ThreadingHTTPServer):
+    # Chromium can open more than the stock five connections while loading the shell.
+    request_queue_size = max(32, ThreadingHTTPServer.request_queue_size)
+
+
 class Relay(BaseHTTPRequestHandler):
     def do_GET(self):
         b = self.server.bridge
@@ -89,7 +94,7 @@ class Relay(BaseHTTPRequestHandler):
 @contextlib.contextmanager
 def serve(module=None, language_file=None):
     handler = Relay if module else server.Handler
-    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as http:
+    with BrowserHTTPServer(('127.0.0.1', 0), handler) as http:
         host = 'lastbook.invalid' if module else '127.0.0.1'
         origin = f'http://{host}:{http.server_port}'
         http.holds = {}
@@ -302,6 +307,90 @@ class Browser(unittest.TestCase):
             self.assertEqual(json.loads(self.language_file.read_bytes()), {'language': 'en'})
             page.get_by_role('link', name='Back to the library').click()
             expect(page.locator('.side').get_by_role('link', name='Guides')).to_be_visible()
+
+    def test_appearance_labels_follow_desktop_language(self):
+        labels = {
+            'es-419': ('Apariencia', 'Sistema', 'Claro', 'Oscuro', ': '),
+            'zh-Hans': ('外观', '系统', '浅色', '深色', '：'),
+            'de': ('Erscheinungsbild', 'System', 'Hell', 'Dunkel', ': '),
+            'nl': ('Weergave', 'Systeem', 'Licht', 'Donker', ': '),
+            'vi': ('Giao diện', 'Theo hệ thống', 'Sáng', 'Tối', ': '),
+            'en': ('Appearance', 'System', 'Light', 'Dark', ': '),
+        }
+
+        def picker(control, locale, title, choices):
+            expect(control).to_have_attribute('lang', locale)
+            expect(control.locator('optgroup')).to_have_attribute('label', title)
+            expect(control.locator('option')).to_have_text(list(choices))
+            self.assertEqual(control.locator('option').evaluate_all('(options) => options.map(o => o.value)'),
+                             ['system', 'light', 'dark'])
+
+        self.configure_setup()
+        with serve(server.setup_api.SetupServer, self.language_file) as (origin, http), self.page(origin, http) as page:
+            page.set_viewport_size({'width': 420, 'height': 850})
+            page.goto(origin)
+            settings = page.locator('#languageSettings')
+            choose = settings.locator('select')
+            control = page.locator('.s-appearance select')
+            control.select_option('dark')
+            for locale, (title, system, light, dark, _) in labels.items():
+                with self.subTest(locale=locale, location='Setup'):
+                    choose.select_option(locale)
+                    settings.get_by_role('button').click()
+                    expect(choose).to_have_value(locale)
+                    expect(control).to_have_accessible_name(title)
+                    expect(page.locator('.s-appearance label > span')).to_have_text(title)
+                    picker(control, locale, title, (system, light, dark))
+                    expect(control).to_have_value('dark')
+                    expect(page.locator('html')).to_have_attribute('data-theme', 'dark')
+
+        self.configure_setup(current=DATA)
+        with serve(server, self.language_file) as (origin, http):
+            for locale, (title, system, light, dark, separator) in labels.items():
+                with self.subTest(locale=locale, location='Library'), self.page(origin, http) as page:
+                    self.language_file.write_text(json.dumps({'language': locale}), encoding='utf-8')
+                    page.goto(origin + '/#/guides')
+                    desktop = page.locator('#side .appearance select')
+                    expect(desktop).to_have_accessible_name(title)
+                    expect(page.locator('#side label.appearance > span')).to_have_text(title)
+                    picker(desktop, locale, title, (system, light, dark))
+                    page.set_viewport_size({'width': 390, 'height': 845})
+                    phone = page.locator('.top-appearance select')
+                    expect(phone).to_have_accessible_name(title + separator + system)
+                    picker(phone, locale, title, (system, light, dark))
+                    for mode, text in [('dark', dark), ('light', light), ('system', system)]:
+                        phone.select_option(mode)
+                        expect(phone).to_have_accessible_name(title + separator + text)
+                        expect(page.locator('.top-appearance')).to_have_attribute('title', title + separator + text)
+                    phone.select_option('dark')
+                    page.reload()
+                    expect(phone).to_have_value('dark')
+                    expect(phone).to_have_accessible_name(title + separator + dark)
+
+    def test_appearance_stays_dark_when_switching_from_spanish_to_english(self):
+        self.configure_setup(current=DATA)
+        self.language_file.write_text('{"language":"es-419"}', encoding='utf-8')
+        with serve(server, self.language_file) as (origin, http), self.page(origin, http) as page:
+            page.set_viewport_size({'width': 390, 'height': 780})
+            page.goto(origin + '/#/guides')
+            phone = page.locator('.top-appearance select')
+            expect(phone).to_have_accessible_name('Apariencia: Sistema')
+            phone.select_option('dark')
+            expect(phone).to_have_accessible_name('Apariencia: Oscuro')
+
+            page.goto(origin + '/ui/setup.html#manage')
+            setup = page.locator('.s-appearance select')
+            expect(setup).to_have_accessible_name('Apariencia')
+            expect(setup).to_have_value('dark')
+            page.get_by_label('Idioma de la interfaz').select_option('en')
+            page.get_by_role('button', name='Guardar idioma').click()
+            expect(setup).to_have_accessible_name('Appearance')
+            expect(setup).to_have_value('dark')
+            page.get_by_role('link', name='Back to the library').click()
+            expect(phone).to_have_accessible_name('Appearance: Dark')
+            page.reload()
+            expect(phone).to_have_value('dark')
+            expect(phone).to_have_accessible_name('Appearance: Dark')
 
     def test_setup_polling_and_a_completed_action_preserve_the_selector(self):
         setup = self.configure_setup()

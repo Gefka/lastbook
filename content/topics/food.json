@@ -112,6 +112,8 @@
    "id": "cook",
    "label": "Cooking without power or gas",
    "hint": "Camp stove, grill, fireplace, no cooker or hob, canned or tinned food",
+   "phrases": ["can opener", "can openers", "tin opener", "tin openers", "open a can", "opening a can", "open the can", "open cans", "opening cans"],
+   "context": ["no", "without", "lost", "broken", "bent", "how", "use", "using", "my", "food", "label", "heat", "heating", "beans", "soup", "safely"],
    "read": [
     {
      "doc": "18bf4604bf28c4",

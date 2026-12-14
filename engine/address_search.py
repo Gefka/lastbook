@@ -286,6 +286,10 @@ def _find_de(parts, geo_directory, limit, near, whole_street=False):
     if postcode:
         conditions.append('zip = ?')
         parameters.append(postcode)
+    if qualifier:
+        # Apply the town or district before the candidate limit on common addresses.
+        conditions.append('de_place_matches(?, city, district)')
+        parameters.append(qualifier)
     sql = ('SELECT num,street,city,state,zip,lat,lon,norm,district FROM addr WHERE '
            + ' AND '.join(conditions) + ' ORDER BY length(norm),norm LIMIT 500')
     rows = []
@@ -296,12 +300,14 @@ def _find_de(parts, geo_directory, limit, near, whole_street=False):
         except sqlite3.Error:
             continue
         try:
+            if qualifier:
+                connection.create_function('de_place_matches', 3, _place_matches, deterministic=True)
             found = connection.execute(sql, parameters).fetchall()
         except sqlite3.Error:
             continue
         finally:
             connection.close()
-        rows.extend((*row, source) for row in found if not qualifier or _place_matches(qualifier, row[2], row[8]))
+        rows.extend((*row, source) for row in found)
     results, seen = [], set()
     for num, name, city, state, zip_code, lat, lon, normalized, district, source in sorted(rows, key=_rank(near)):
         key = (num, normalized, lat, lon)

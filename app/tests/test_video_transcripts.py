@@ -557,6 +557,15 @@ class VideoSearch(unittest.TestCase):
                 self.assertEqual(r['mode'], 'all words')          # was 'some words': no page has the empty term
                 self.assertEqual(r['results'], plain['results'])
 
+    def test_library_search_skips_a_lone_dash_or_underscore(self):
+        # Search manuals (/api/search) kept "-" and "_" as words: the phrase "-" matches no page, and with AND nothing was found.
+        plain = [r['doc_id'] for r in server.library.search('water storage')]
+        self.assertTrue(plain)
+        for q in ('water - storage', 'water _ storage', 'water -- storage'):
+            with self.subTest(q=q):
+                self.assertEqual([r['doc_id'] for r in server.library.search(q)], plain)
+        self.assertEqual(server.library.search('- _'), [])
+
     def test_transcript_without_a_video(self):
         # Today Videos lists a transcript that has no video of its own, and the AI's search leaves it out.
         self.assertIn('tx-alone', [r['id'] for r in server.find('rain barrel', 'video')['results']])

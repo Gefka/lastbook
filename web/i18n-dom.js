@@ -9,6 +9,7 @@
   const bindings = [
     ["data-i18n", null],
     ["data-i18n-aria-label", "aria-label"],
+    ["data-i18n-label", "label"],
     ["data-i18n-placeholder", "placeholder"],
     ["data-i18n-title", "title"],
     ["data-i18n-alt", "alt"],
