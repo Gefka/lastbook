@@ -227,8 +227,43 @@ def resolve_item(i):
     return i
 
 
-def topics_resolved():
+TOPIC_TEXT = ('title', 'short', 'intro', 'label', 'hint', 'note', 'text', 'goal')
+TOPIC_LANGUAGES = ('fr',)
+
+
+def topic_strings(lang):
+    """content/topics/i18n/<lang>.json: the guides' own words in another language, keyed by the English text, plus
+    words a reader may type in that language for each guide. Readings and their pages stay as they are."""
+    if lang not in TOPIC_LANGUAGES:
+        return None
+    try:
+        return json.loads((APP / 'content' / 'topics' / 'i18n' / f'{lang}.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def translate_topic(t, table):
+    words = table.get('strings', {})
+
+    def walk(x):
+        if isinstance(x, dict):
+            return {k: (words.get(v, v) if k in TOPIC_TEXT and isinstance(v, str) else walk(v)) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        return x
+    out = walk(t)
+    extra = table.get('keywords', {}).get(t.get('id'), [])
+    if extra:
+        out['keywords'] = list(t.get('keywords', [])) + [w for w in extra if w not in t.get('keywords', [])]
+    gaps = out.get('gaps')
+    if isinstance(gaps, dict):
+        out['gaps'] = {k: ([words.get(v, v) for v in g] if isinstance(g, list) else g) for k, g in gaps.items()}
+    return out
+
+
+def topics_resolved(lang=None):
     res = []
+    table = topic_strings(lang)
     try:
         gaps = json.loads((APP / 'content' / 'gaps.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
@@ -251,7 +286,7 @@ def topics_resolved():
         for k in ('choices', 'route'):
             steps = [dict(c, read=here(c.get('read', [])), had=bool(c.get('read'))) for c in t.get(k, [])]
             t[k] = [{a: b for a, b in c.items() if a != 'had'} for c in steps if still_useful(c)]
-        res.append(t)
+        res.append(translate_topic(t, table) if table else t)
     return res
 
 
@@ -2039,7 +2074,7 @@ class Handler(library.Handler):
             if path == '/sw.js':
                 return self.send_static(WEB / 'sw.js')
             if path == '/api/topics':
-                return self.send_json(topics_resolved())
+                return self.send_json(topics_resolved(qs.get('lang')))
             if path == '/api/find':
                 return self.send_json(find(qs.get('q', '')[:200], qs.get('kind', 'all')))
             if path.startswith('/api/doc/'):

@@ -147,9 +147,15 @@ async function api(u, opts) {
 let LIB = null;
 const libInfo = () => LIB || (LIB = api('/api/library').catch(() => { LIB = null; return {} }));   // what this library holds; a failed ask is asked again. An older server leaves out zims, pins and sources: then everything stays offered.
 let TOPICS = null;
+// Guides written in the interface's language where content/topics/i18n/ has it; the readings stay as they are.
+const TOPIC_LANGS = ['fr'];
+function topicsLang() {
+  let l = null; try { l = localStorage.getItem('lastbook.ui-language') } catch { /* storage is optional */ }
+  return TOPIC_LANGS.includes(l) ? '?lang=' + l : '';
+}
 async function topics() {
   if (TOPICS) return TOPICS;
-  try { TOPICS = await api('/api/topics'); store.set('topicsCache', TOPICS) }
+  try { TOPICS = await api('/api/topics' + topicsLang()); store.set('topicsCache', TOPICS) }
   catch (e) { TOPICS = store.get('topicsCache', null); if (!TOPICS) throw e }
   return TOPICS;
 }
@@ -438,7 +444,7 @@ function searchPlaceholder() {
   } else q.placeholder = short ? 'Search' : 'Search the library';
 }
 new ResizeObserver(searchPlaceholder).observe($('#topQ'));
-document.addEventListener('lastbook:languagechange', () => { railTitles(); searchPlaceholder() });
+document.addEventListener('lastbook:languagechange', () => { railTitles(); searchPlaceholder(); TOPICS = null; route() });
 // At 900 and wider a page's .dock controls (view switch, Save, Ask) sit in the toolbar; narrower they stay in the page.
 const docks = () => wide.matches || (!MAC && innerWidth >= 640);
 function dock() {
