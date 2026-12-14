@@ -153,103 +153,10 @@ function topicsLang() {
   let l = null; try { l = localStorage.getItem('lastbook.ui-language') } catch { /* storage is optional */ }
   return TOPIC_LANGS.includes(l) ? '?lang=' + l : '';
 }
-// French text for the guide pages, used while the guides themselves are shown in French (content/topics/i18n/fr.json).
-const GUIDE_UI = { fr: {
-  'Injury & illness': 'Blessure et malaise', 'Drinking water': 'Eau potable', 'Power is out': 'Coupure de courant', 'Food & cooking': 'Manger et cuisiner',
-  'Too hot or cold': 'Trop chaud ou trop froid', 'Toilets & hygiene': 'Toilettes et hygiène', 'Quake, fire, flood': 'Séisme, feu, inondation',
-  'Contact & find way': 'Communiquer, s’orienter', 'Grow food': 'Cultiver', 'Preserve food': 'Conserver les aliments', 'Health care': 'Soins',
-  'Repair & build': 'Réparer et construire', 'Power systems': 'Produire de l’énergie', 'Land & resources': 'Terre et ressources',
-  'What do you need?': 'De quoi avez-vous besoin ?', 'Pick what’s happening, search in your own words, or ask the library a question.': 'Choisissez ce qui se passe, cherchez avec vos propres mots ou posez une question à la bibliothèque.',
-  'e.g. boil water': 'ex. faire bouillir l’eau', 'e.g. boil water, deep cut, no power': 'ex. faire bouillir l’eau, plaie profonde, plus de courant',
-  'boil water': 'faire bouillir l’eau', 'cut won’t stop bleeding': 'une coupure qui saigne encore', 'fridge after power cut': 'frigo après une coupure',
-  'burn': 'brûlure', 'toilet not working': 'toilettes en panne', 'smell gas': 'odeur de gaz',
-  'Need help now': 'Besoin d’aide maintenant', 'Learn a skill': 'Apprendre un savoir-faire', 'Step-by-step routes for the weeks and months ahead': 'Des parcours pas à pas pour les semaines et les mois à venir',
-  'Step-by-step routes that start simple': 'Des parcours pas à pas qui commencent simplement', 'All skills': 'Tous les savoir-faire',
-  'Ask the library': 'Interroger la bibliothèque', 'Get an answer built from the manuals, with the exact pages and video moments it came from': 'Une réponse tirée des manuels, avec les pages et passages vidéo exacts d’où elle vient',
-  'Find help nearby': 'Trouver de l’aide à proximité', 'Hospitals, pharmacies, water taps and fire stations on an offline map': 'Hôpitaux, pharmacies, points d’eau et casernes de pompiers sur une carte hors ligne',
-  'Find a place': 'Trouver un lieu', 'Main roads, towns and water on an offline map': 'Grandes routes, villes et cours d’eau sur une carte hors ligne',
-  'Pick up where you left off': 'Reprendre là où vous en étiez', 'Get ready before it happens': 'Se préparer avant que ça arrive',
-  'Store water and food, plan for outages, pack kits': 'Stocker eau et nourriture, prévoir les coupures, préparer des kits',
-  'Watch how it’s done': 'Voir comment faire', 'Videos picked for the guides': 'Vidéos choisies pour les guides', 'All videos': 'Toutes les vidéos',
-  'steps': 'étapes', 'Guides': 'Guides', 'Learning route': 'Parcours d’apprentissage', 'Guide': 'Guide', 'Ask a question about this': 'Poser une question à ce sujet',
-  'Where do you want to start?': 'Par où voulez-vous commencer ?', 'What’s happening?': 'Que se passe-t-il ?',
-  'Nothing picked for this yet — try searching.': 'Rien de choisi pour l’instant, essayez la recherche.',
-  'Stop and get help when…': 'Arrêtez-vous et demandez de l’aide quand…', 'Show all': 'Voir les', 'warnings': 'avertissements', 'encyclopedia': 'encyclopédie',
-  'Sources disagree': 'Les sources ne sont pas d’accord', 'Your learning route': 'Votre parcours',
-  'Ticks are your own notes on this device. Reading or watching is not the same as practising safely.': 'Les coches sont vos notes sur cet appareil. Lire ou regarder ne remplace pas une pratique en sécurité.',
-  'I’ve read this': 'J’ai lu', 'I’ve practised it with someone who knows': 'Je l’ai pratiqué avec quelqu’un qui sait faire',
-  'Videos for this': 'Vidéos sur ce sujet', 'picked video': 'vidéo choisie', 'picked videos': 'vidéos choisies',
-  'Go deeper: full manuals & articles': 'Aller plus loin : manuels et articles complets', 'Not in this library': 'Absent de cette bibliothèque',
-  'Looked for but not found when this guide was put together (October 2026):': 'Cherché mais pas trouvé lors de la préparation de ce guide (octobre 2026) :',
-  'Related guides': 'Guides liés',
-} };
+const GUIDE_UI = { fr: LB_UI_FR };
 const gt = s => { const l = topicsLang().slice(6); return (GUIDE_UI[l] && GUIDE_UI[l][s]) || s };
 const shortName = t => gt(SHORT[t.id] || '') || t.title;
-// Pages written as English templates (the chat) get their French from this table: once drawn, a text or label that
-// matches an entry exactly is swapped. Only while the guides are shown in French.
-Object.assign(GUIDE_UI.fr, {
-  'Chat': 'Discussion', 'Chats': 'Discussions', 'New chat': 'Nouvelle discussion', 'New': 'Nouvelle', 'Show chats': 'Voir les discussions', 'Close chat list': 'Fermer la liste',
-  'Keep chat history on this device': 'Garder l’historique sur cet appareil', 'Delete all chats': 'Supprimer toutes les discussions', 'No chats yet.': 'Aucune discussion pour l’instant.',
-  'Chats stay on this device. Nothing is sent anywhere except this computer’s own assistant.': 'Les discussions restent sur cet appareil. Rien n’est envoyé ailleurs qu’à l’assistant de cet ordinateur.',
-  'Your question': 'Votre question', 'Ask a question…': 'Posez une question…', 'Send': 'Envoyer', 'Stop the answer': 'Arrêter la réponse', 'Conversation': 'Conversation', 'Conversations': 'Discussions',
-  'Answers come from the library on this computer and can be wrong. Check the linked pages; get trained help for anything serious.': 'Les réponses viennent de la bibliothèque de cet ordinateur et peuvent être fausses. Vérifiez les pages liées et faites appel à une personne formée pour tout ce qui est grave.',
-  'What do you need to know?': 'Que voulez-vous savoir ?',
-  'Answers from the guides, manuals and videos on this computer, with the page or video moment for each point.': 'Des réponses tirées des guides, manuels et vidéos de cet ordinateur, avec la page ou le moment de la vidéo pour chaque point.',
-  'Runs on this computer. Nothing you ask leaves it.': 'Fonctionne sur cet ordinateur. Rien de ce que vous demandez n’en sort.',
-  'Start with what matters': 'Commencez par l’essentiel', 'Keep learning': 'Continuer à apprendre', 'Step-by-step guide': 'Guide pas à pas',
-  'The tap water is off. How do I make water safe to drink?': 'Il n’y a plus d’eau au robinet. Comment rendre l’eau potable ?',
-  'Someone has a deep cut that won’t stop bleeding. What do I do?': 'Quelqu’un a une coupure profonde qui saigne encore. Que faire ?',
-  'How do I run a generator safely during a power outage?': 'Comment utiliser un groupe électrogène sans danger pendant une coupure ?',
-  'The fridge has been off for 6 hours. What food is still safe?': 'Le frigo est coupé depuis 6 heures. Quels aliments sont encore sûrs ?',
-  'The toilets don’t work. How do we make an emergency toilet?': 'Les toilettes ne marchent plus. Comment faire des toilettes de secours ?',
-  'Phones are down. How can our household stay in contact?': 'Les téléphones ne passent plus. Comment rester en contact en famille ?',
-  'What vegetables can I plant this month?': 'Quels légumes planter ce mois-ci ?',
-  'Explain this page in simple words': 'Expliquez cette page simplement', 'What are the warnings on this page?': 'Quelles sont les mises en garde de cette page ?',
-  'Is there a video that shows this?': 'Y a-t-il une vidéo qui montre ça ?', 'Summarise what this video shows': 'Résumez ce que montre cette vidéo',
-  'What safety points does this video make?': 'Quels points de sécurité cette vidéo donne-t-elle ?', 'Find a manual page that covers the same thing': 'Trouvez une page de manuel sur le même sujet',
-  'What should I do first?': 'Que dois-je faire en premier ?', 'What are the most important warnings?': 'Quelles sont les mises en garde les plus importantes ?', 'Which video should I watch first?': 'Quelle vidéo regarder en premier ?',
-  'Answers are built only from the manuals, guides and video transcripts on this computer — with the exact page or video moment for each point.': 'Les réponses viennent uniquement des manuels, guides et transcriptions vidéo de cet ordinateur, avec la page ou le moment exact pour chaque point.',
-  'It reads text only: it can’t see inside videos without captions, scanned pages without text, or raw map files. It tells you when the library has nothing on a question.': 'Il ne lit que du texte : il ne voit pas l’intérieur des vidéos sans sous-titres, des pages scannées sans texte ni des fichiers de carte bruts. Il vous dit quand la bibliothèque n’a rien sur une question.',
-  'Asking about:': 'Question sur :', 'Don’t use this as context': 'Ne pas utiliser comme contexte', 'Page': 'Page', 'Video': 'Vidéo',
-  'Local AI ready': 'IA locale prête', 'Local AI available · your first question loads it and may take a while': 'IA locale disponible · votre première question la charge et peut prendre un moment',
-  'Checking this computer’s memory…': 'Vérification de la mémoire de cet ordinateur…', 'No local AI added': 'Aucune IA locale ajoutée', 'Local AI is off': 'IA locale désactivée',
-  'Local AI unavailable': 'IA locale indisponible', 'Assistant offline': 'Assistant hors ligne', 'Local assistant ready': 'Assistant local prêt',
-  ' — search and browsing still work': ' (la recherche et la navigation marchent toujours)',
-  'The assistant is offline; you will get matching pages instead': 'L’assistant est hors ligne, vous aurez les pages correspondantes à la place',
-  'The local AI is turned off.': 'L’IA locale est désactivée.', 'Turn on': 'Activer', 'Look again': 'Chercher à nouveau', 'The local AI could not start.': 'L’IA locale n’a pas pu démarrer.',
-  'Add the local AI to get written answers.': 'Ajoutez l’IA locale pour obtenir des réponses rédigées.', ' It is about 17 GB, and runs on this computer only.': ' Elle fait environ 17 Go et fonctionne uniquement sur cet ordinateur.',
-  'Add the local AI': 'Ajouter l’IA locale', 'Already downloaded ': 'Déjà téléchargée ', '? Move it into the ': ' ? Placez-la dans le dossier ', ' folder inside your ': ' de votre dossier ',
-  ' folder, then Look again. Or open ': ', puis cliquez sur Chercher à nouveau. Ou ouvrez ', ' and pick the file you already have.': ' et choisissez le fichier que vous avez déjà.',
-  'Starting the local AI…': 'Démarrage de l’IA locale…', 'Thinking…': 'Réflexion…', 'Searching the library…': 'Recherche dans la bibliothèque…', 'Reading the pages it found…': 'Lecture des pages trouvées…',
-  'Writing the answer…': 'Rédaction de la réponse…', 'Working…': 'En cours…', 'Search': 'Rechercher', 'Read': 'Lire', 'Write': 'Rédiger',
-  'Pages found so far — you can open them while the answer is written:': 'Pages trouvées jusqu’ici, vous pouvez les ouvrir pendant la rédaction :',
-  'You can keep browsing and searching. Here are the pages that best match your question:': 'Vous pouvez continuer à naviguer et chercher. Voici les pages les plus proches de votre question :',
-  'This answer has no linked sources. Treat it as unverified.': 'Cette réponse n’a pas de source liée. Considérez-la comme non vérifiée.',
-  'Copy': 'Copier', 'Save answer': 'Enregistrer la réponse', 'Copied': 'Copié', 'Couldn’t copy': 'Copie impossible', 'Saved as a file on this device': 'Enregistré dans un fichier sur cet appareil',
-  'Not found in the library': 'Absent de la bibliothèque', 'The model’s own reasoning — not from the library': 'Raisonnement propre du modèle, pas tiré de la bibliothèque',
-  'Pages': 'Pages', 'Videos': 'Vidéos', 'Encyclopedias': 'Encyclopédies', 'Places': 'Lieux', 'Stopped.': 'Arrêté.',
-  'The local assistant model isn’t running right now.': 'Le modèle de l’assistant local ne tourne pas pour l’instant.',
-  'The answer stopped unexpectedly.': 'La réponse s’est arrêtée de façon inattendue.', 'The connection was lost before the answer finished.': 'La connexion a été perdue avant la fin de la réponse.',
-  'Something went wrong.': 'Un problème est survenu.',
-});
-const TR_ATTRS = ['placeholder', 'aria-label', 'title'];
-function translateTree(root) {
-  const tab = GUIDE_UI[topicsLang().slice(6)]; if (!tab || !root) return;
-  const swap = v => { const k = v.trim(); const f = k && tab[k] !== undefined ? tab[k] : tab[v]; return f === undefined ? null : (tab[v] !== undefined ? f : v.replace(k, f)) };
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let n = w.nextNode(); n; n = w.nextNode()) { const f = swap(n.nodeValue); if (f !== null && f !== n.nodeValue) n.nodeValue = f }
-  if (root.querySelectorAll) for (const el of [root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')]) for (const a of TR_ATTRS) {
-    const v = el.getAttribute && el.getAttribute(a); if (v) { const f = swap(v); if (f !== null && f !== v) el.setAttribute(a, f) }
-  }
-}
-new MutationObserver(list => {
-  if (!topicsLang() || !location.hash.startsWith('#/ask')) return;
-  for (const m of list) {
-    if (m.type === 'characterData') translateTree(m.target.parentNode);
-    else if (m.type === 'attributes') translateTree(m.target);
-    else m.addedNodes.forEach(n => n.nodeType === 1 ? translateTree(n) : n.nodeType === 3 && translateTree(n.parentNode));
-  }
-}).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
+
 async function topics() {
   if (TOPICS) return TOPICS;
   try { TOPICS = await api('/api/topics' + topicsLang()); store.set('topicsCache', TOPICS) }

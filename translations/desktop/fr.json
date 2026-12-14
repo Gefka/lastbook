@@ -59,7 +59,7 @@
   "setup.tryAgain": "Réessayer",
   "setup.copyTitle": "Copier pour quelqu’un d’autre",
   "language.label": "Langue de l’interface",
-  "language.preview": "La traduction couvre la navigation et une partie de Configuration et Paramètres. Le reste de l’interface reste en anglais.",
+  "language.preview": "L’interface est en français. Certains manuels, vidéos et encyclopédies restent dans leur langue d’origine.",
   "language.save": "Enregistrer la langue",
   "language.saving": "Enregistrement de la langue…",
   "language.saved": "Langue enregistrée.",

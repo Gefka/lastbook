@@ -245,7 +245,7 @@ class FrenchWording(unittest.TestCase):
     def test_setup_and_settings_are_different_words(self):
         self.assertEqual(self.fr['setup.title'], 'Configurer Lastbook')
         self.assertEqual(self.fr['nav.settings'], 'Paramètres')
-        self.assertIn('Configuration et Paramètres', self.fr['language.preview'])
+        self.assertIn('L’interface est en français', self.fr['language.preview'])
 
     def test_everyday_words_and_formatting(self):
         self.assertIn('cet ordinateur', self.fr['setup.loading'])
