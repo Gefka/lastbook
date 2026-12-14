@@ -603,6 +603,7 @@ const LB_UI_FR_PATTERNS = [
   [/^See all (\d+)$/, 'Tout voir ($1)'], [/^(\d+) videos?$/, '$1 vidéo(s)'], [/^(\d+) steps?$/, '$1 étape(s)'],
   [/^Search: (.+)$/, 'Recherche : $1'], [/^Results for “(.+)”$/, 'Résultats pour « $1 »'], [/^No results for “(.+)”$/, 'Aucun résultat pour « $1 »'],
   [/^Videos: “(.+)”$/, 'Vidéos : « $1 »'], [/^Resume at (.+)$/, 'Reprendre à $1'], [/^Video at (.+)$/, 'Vidéo à $1'],
+  [/^From “(.+)” ·$/, 'Extrait de « $1 » ·'], [/^(.*)page (\d+) of (\d+)$/, '$1page $2 sur $3'],
   [/^Show all (\d+) warnings$/, 'Voir les $1 avertissements'], [/^Sources \((\d+)\)$/, 'Sources ($1)'],
   [/^Also looked at \((\d+), not used\)$/, 'Aussi consultés ($1, non utilisés)'],
   [/^(\d+) saved items?$/, '$1 élément(s) enregistré(s)'], [/^(\d+) saved conversations?$/, '$1 discussion(s) enregistrée(s)'],

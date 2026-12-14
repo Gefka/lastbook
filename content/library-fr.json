@@ -11,42 +11,48 @@
     "topic": "hurt",
     "find": "vérifier victime consciente respiration appeler secours",
     "label": "Vérifier la personne et appeler les secours",
-    "choice": "check"
+    "choice": "check",
+    "page": 29
    },
    {
     "lang": "fr",
     "topic": "hurt",
     "find": "saignement grave pression directe pansement garrot",
     "label": "Arrêter un saignement grave",
-    "choice": "bleeding"
+    "choice": "bleeding",
+    "page": 59
    },
    {
     "lang": "fr",
     "topic": "hurt",
     "find": "brûlures thermiques refroidir eau",
     "label": "Soigner une brûlure",
-    "choice": "burn"
+    "choice": "burn",
+    "page": 96
    },
    {
     "lang": "fr",
     "topic": "hurt",
     "find": "fracture immobiliser attelle",
     "label": "Immobiliser un os ou une articulation blessés",
-    "choice": "bone"
+    "choice": "bone",
+    "page": 123
    },
    {
     "lang": "fr",
     "topic": "hurt",
     "find": "étouffement obstruction voies respiratoires poussées abdominales",
     "label": "Étouffement et difficultés respiratoires",
-    "choice": "breathing"
+    "choice": "breathing",
+    "page": 48
    },
    {
     "lang": "fr",
     "topic": "hurt",
     "find": "état de choc signes",
     "label": "Reconnaître et prendre en charge l’état de choc",
-    "choice": "shock"
+    "choice": "shock",
+    "page": 40
    },
    {
     "lang": "fr",
@@ -81,7 +87,8 @@
     "topic": "hurt",
     "find": "arrêt cardiaque RCR compressions défibrillateur",
     "label": "Arrêt cardiaque, RCR et défibrillateur",
-    "choice": "sudden"
+    "choice": "sudden",
+    "page": 65
    },
    {
     "lang": "fr",
@@ -95,7 +102,8 @@
     "topic": "hurt",
     "find": "piqûres insectes abeilles tiques",
     "label": "Piqûres d’insectes et tiques",
-    "choice": "sting"
+    "choice": "sting",
+    "page": 172
    },
    {
     "lang": "fr",
@@ -128,7 +136,8 @@
     "topic": "water",
     "find": "eau potable traitement urgence",
     "label": "Rendre l’eau buvable en situation d’urgence",
-    "choice": "unsafe"
+    "choice": "unsafe",
+    "page": 19
    },
    {
     "lang": "fr",
@@ -142,7 +151,8 @@
     "topic": "water",
     "find": "filtration sable décantation",
     "label": "Décanter et filtrer l’eau",
-    "choice": "filter"
+    "choice": "filter",
+    "page": 20
    },
    {
     "lang": "fr",
@@ -156,14 +166,16 @@
     "topic": "water",
     "find": "eau potable urgence",
     "label": "Fiches OMS sur l’eau en situation d’urgence",
-    "in": "learn"
+    "in": "learn",
+    "page": 1
    },
    {
     "lang": "fr",
     "topic": "sanitation",
     "find": "latrines fosse construction",
     "label": "Construire des latrines",
-    "choice": "latrine"
+    "choice": "latrine",
+    "page": 57
    },
    {
     "lang": "fr",
@@ -176,8 +188,9 @@
     "lang": "fr",
     "topic": "sanitation",
     "find": "lavage mains savon",
-    "label": "Se laver les mains sans eau courante",
-    "choice": "hands"
+    "label": "Promouvoir l’hygiène et le lavage des mains",
+    "choice": "hands",
+    "page": 40
    },
    {
     "lang": "fr",
@@ -298,7 +311,8 @@
     "topic": "disaster",
     "find": "kit urgence réserves",
     "label": "Préparer son kit d’urgence",
-    "choice": "pack"
+    "choice": "pack",
+    "page": 5
    },
    {
     "lang": "fr",
@@ -413,7 +427,8 @@
     "topic": "health",
     "find": "utiliser livre",
     "label": "Là où il n’y a pas de docteur, en français",
-    "step": 0
+    "step": 0,
+    "page": 1
    }
   ],
   "language": "fr"
