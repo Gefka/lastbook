@@ -153,6 +153,38 @@ function topicsLang() {
   let l = null; try { l = localStorage.getItem('lastbook.ui-language') } catch { /* storage is optional */ }
   return TOPIC_LANGS.includes(l) ? '?lang=' + l : '';
 }
+// French text for the guide pages, used while the guides themselves are shown in French (content/topics/i18n/fr.json).
+const GUIDE_UI = { fr: {
+  'Injury & illness': 'Blessure et malaise', 'Drinking water': 'Eau potable', 'Power is out': 'Coupure de courant', 'Food & cooking': 'Manger et cuisiner',
+  'Too hot or cold': 'Trop chaud ou trop froid', 'Toilets & hygiene': 'Toilettes et hygiène', 'Quake, fire, flood': 'Séisme, feu, inondation',
+  'Contact & find way': 'Communiquer, s’orienter', 'Grow food': 'Cultiver', 'Preserve food': 'Conserver les aliments', 'Health care': 'Soins',
+  'Repair & build': 'Réparer et construire', 'Power systems': 'Produire de l’énergie', 'Land & resources': 'Terre et ressources',
+  'What do you need?': 'De quoi avez-vous besoin ?', 'Pick what’s happening, search in your own words, or ask the library a question.': 'Choisissez ce qui se passe, cherchez avec vos propres mots ou posez une question à la bibliothèque.',
+  'e.g. boil water': 'ex. faire bouillir l’eau', 'e.g. boil water, deep cut, no power': 'ex. faire bouillir l’eau, plaie profonde, plus de courant',
+  'boil water': 'faire bouillir l’eau', 'cut won’t stop bleeding': 'une coupure qui saigne encore', 'fridge after power cut': 'frigo après une coupure',
+  'burn': 'brûlure', 'toilet not working': 'toilettes en panne', 'smell gas': 'odeur de gaz',
+  'Need help now': 'Besoin d’aide maintenant', 'Learn a skill': 'Apprendre un savoir-faire', 'Step-by-step routes for the weeks and months ahead': 'Des parcours pas à pas pour les semaines et les mois à venir',
+  'Step-by-step routes that start simple': 'Des parcours pas à pas qui commencent simplement', 'All skills': 'Tous les savoir-faire',
+  'Ask the library': 'Interroger la bibliothèque', 'Get an answer built from the manuals, with the exact pages and video moments it came from': 'Une réponse tirée des manuels, avec les pages et passages vidéo exacts d’où elle vient',
+  'Find help nearby': 'Trouver de l’aide à proximité', 'Hospitals, pharmacies, water taps and fire stations on an offline map': 'Hôpitaux, pharmacies, points d’eau et casernes de pompiers sur une carte hors ligne',
+  'Find a place': 'Trouver un lieu', 'Main roads, towns and water on an offline map': 'Grandes routes, villes et cours d’eau sur une carte hors ligne',
+  'Pick up where you left off': 'Reprendre là où vous en étiez', 'Get ready before it happens': 'Se préparer avant que ça arrive',
+  'Store water and food, plan for outages, pack kits': 'Stocker eau et nourriture, prévoir les coupures, préparer des kits',
+  'Watch how it’s done': 'Voir comment faire', 'Videos picked for the guides': 'Vidéos choisies pour les guides', 'All videos': 'Toutes les vidéos',
+  'steps': 'étapes', 'Guides': 'Guides', 'Learning route': 'Parcours d’apprentissage', 'Guide': 'Guide', 'Ask a question about this': 'Poser une question à ce sujet',
+  'Where do you want to start?': 'Par où voulez-vous commencer ?', 'What’s happening?': 'Que se passe-t-il ?',
+  'Nothing picked for this yet — try searching.': 'Rien de choisi pour l’instant, essayez la recherche.',
+  'Stop and get help when…': 'Arrêtez-vous et demandez de l’aide quand…', 'Show all': 'Voir les', 'warnings': 'avertissements', 'encyclopedia': 'encyclopédie',
+  'Sources disagree': 'Les sources ne sont pas d’accord', 'Your learning route': 'Votre parcours',
+  'Ticks are your own notes on this device. Reading or watching is not the same as practising safely.': 'Les coches sont vos notes sur cet appareil. Lire ou regarder ne remplace pas une pratique en sécurité.',
+  'I’ve read this': 'J’ai lu', 'I’ve practised it with someone who knows': 'Je l’ai pratiqué avec quelqu’un qui sait faire',
+  'Videos for this': 'Vidéos sur ce sujet', 'picked video': 'vidéo choisie', 'picked videos': 'vidéos choisies',
+  'Go deeper: full manuals & articles': 'Aller plus loin : manuels et articles complets', 'Not in this library': 'Absent de cette bibliothèque',
+  'Looked for but not found when this guide was put together (October 2026):': 'Cherché mais pas trouvé lors de la préparation de ce guide (octobre 2026) :',
+  'Related guides': 'Guides liés',
+} };
+const gt = s => { const l = topicsLang().slice(6); return (GUIDE_UI[l] && GUIDE_UI[l][s]) || s };
+const shortName = t => gt(SHORT[t.id] || '') || t.title;
 async function topics() {
   if (TOPICS) return TOPICS;
   try { TOPICS = await api('/api/topics' + topicsLang()); store.set('topicsCache', TOPICS) }
@@ -246,7 +278,7 @@ function backButton(from, fallback) {
   let [key, label] = labelPair(fallback, ['nav.back', 'Back']);
   const href = from?.startsWith('#') ? from : '#/';
   const m = /^#\/t\/([\w-]+)/.exec(href);
-  if (m && topicById(m[1])) [key, label] = [null, SHORT[m[1]] || topicById(m[1]).title];
+  if (m && topicById(m[1])) [key, label] = [null, shortName(topicById(m[1]))];
   else if (href.startsWith('#/search')) [key, label] = ['search.results', 'Search results'];
   else if (href.startsWith('#/ask')) [key, label] = ['nav.backToChat', 'Back to chat'];
   else if (href.startsWith('#/saved')) [key, label] = ['nav.saved', 'Saved'];
@@ -516,33 +548,33 @@ function searchBox(id, value, placeholder, buttonLabel) {
 /* --------------------------------------------------------------- home -- */
 async function home() {
   setTitle('');
-  const tile = t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')}</small></a>`;
+  const tile = t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(shortName(t))}</b><small>${esc(t.short || '')}</small></a>`;
   const me = routeSeq, cont = await continueItems();
   const pins = (await libInfo()).pins !== false;
   if (stale(me)) return;
   main.innerHTML = `
   <section class="hero">
-    <h1>What do you need?</h1>
-    <p class="lead">Pick what’s happening, search in your own words, or ask the library a question.</p>
-    ${searchBox('bigQ', '', innerWidth < 500 ? 'e.g. boil water' : 'e.g. boil water, deep cut, no power')}
-    <div class="chips examples" aria-label="Example searches">${['boil water', 'cut won’t stop bleeding', 'fridge after power cut', 'burn', 'toilet not working', 'smell gas'].map(x => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>
+    <h1>${gt('What do you need?')}</h1>
+    <p class="lead">${gt('Pick what’s happening, search in your own words, or ask the library a question.')}</p>
+    ${searchBox('bigQ', '', gt(innerWidth < 500 ? 'e.g. boil water' : 'e.g. boil water, deep cut, no power'))}
+    <div class="chips examples" aria-label="Example searches">${['boil water', 'cut won’t stop bleeding', 'fridge after power cut', 'burn', 'toilet not working', 'smell gas'].map(x => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(gt(x))}</a>`).join('')}</div>
   </section>
-  ${secHead('Need help now')}
+  ${secHead(gt('Need help now'))}
   <div class="needs">${nowTopics().map(tile).join('')}</div>
-  <div class="banners"><a class="banner chatb" href="#/ask"><span class="ico">${ico('ask')}</span><span><b>Ask the library</b><small>Get an answer built from the manuals, with the exact pages and video moments it came from</small></span><span class="go">${ico('right')}</span></a>
-  <a class="banner map" href="#/map"><span class="ico">${ico('pin')}</span><span>${pins ? '<b>Find help nearby</b><small>Hospitals, pharmacies, water taps and fire stations on an offline map</small>' : '<b>Find a place</b><small>Main roads, towns and water on an offline map</small>'}</span><span class="go">${ico('right')}</span></a></div>
-  ${cont.length ? secHead('Pick up where you left off') + rail(cont.join('')) : ''}
+  <div class="banners"><a class="banner chatb" href="#/ask"><span class="ico">${ico('ask')}</span><span><b>${gt('Ask the library')}</b><small>${gt('Get an answer built from the manuals, with the exact pages and video moments it came from')}</small></span><span class="go">${ico('right')}</span></a>
+  <a class="banner map" href="#/map"><span class="ico">${ico('pin')}</span><span>${pins ? `<b>${gt('Find help nearby')}</b><small>${gt('Hospitals, pharmacies, water taps and fire stations on an offline map')}</small>` : `<b>${gt('Find a place')}</b><small>${gt('Main roads, towns and water on an offline map')}</small>`}</span><span class="go">${ico('right')}</span></a></div>
+  ${cont.length ? secHead(gt('Pick up where you left off')) + rail(cont.join('')) : ''}
   <div id="homeVideos"></div>
-  ${secHead('Learn a skill', 'Step-by-step routes for the weeks and months ahead', '<a href="#/library">All skills</a>')}
-  ${rail(learnTopics().map(t => `<a class="skill" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')}</small><span class="steps">${(t.route || []).length} steps</span></a>`).join(''), 'skills')}
-  <a class="banner prep" href="#/prepare"><span class="ico">${ico('prep')}</span><span><b>Get ready before it happens</b><small>Store water and food, plan for outages, pack kits</small></span><span class="go">${ico('right')}</span></a>`;
+  ${secHead(gt('Learn a skill'), gt('Step-by-step routes for the weeks and months ahead'), `<a href="#/library">${gt('All skills')}</a>`)}
+  ${rail(learnTopics().map(t => `<a class="skill" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(shortName(t))}</b><small>${esc(t.short || '')}</small><span class="steps">${(t.route || []).length} ${gt('steps')}</span></a>`).join(''), 'skills')}
+  <a class="banner prep" href="#/prepare"><span class="ico">${ico('prep')}</span><span><b>${gt('Get ready before it happens')}</b><small>${gt('Store water and food, plan for outages, pack kits')}</small></span><span class="go">${ico('right')}</span></a>`;
   $('#bigQF').addEventListener('submit', e => { e.preventDefault(); location.hash = '#/search?q=' + encodeURIComponent($('#bigQ').value.trim()) });
   const ex = $('.examples', main), exEnd = () => { ex.classList.toggle('at-end', ex.scrollLeft + ex.clientWidth >= ex.scrollWidth - 4); ex.classList.toggle('at-start', ex.scrollLeft < 4) };
   ex.addEventListener('scroll', exEnd, { passive: true }); exEnd(); window.onresize = exEnd;
   try {
     const rows = await api('/api/videos');
     const g = rows.find(r => r.id === 'guides');
-    if (g && $('#homeVideos')) { $('#homeVideos').innerHTML = secHead('Watch how it’s done', 'Videos picked for the guides', '<a href="#/videos">All videos</a>') + rail(g.items.slice(0, 14).map(v => vcard(v, { style: tcStyle(v.guide) })).join('')); translateRendered($('#homeVideos')); wireRails($('#homeVideos')) }
+    if (g && $('#homeVideos')) { $('#homeVideos').innerHTML = secHead(gt('Watch how it’s done'), gt('Videos picked for the guides'), `<a href="#/videos">${gt('All videos')}</a>`) + rail(g.items.slice(0, 14).map(v => vcard(v, { style: tcStyle(v.guide) })).join('')); translateRendered($('#homeVideos')); wireRails($('#homeVideos')) }
   } catch { }
 }
 async function continueItems() {
@@ -563,37 +595,37 @@ async function topicPage(id, open, y) {
   const t = topicById(id);
   if (!t) return notFound();
   setTitle(t.title);
-  remember({ key: 't:' + id, title: t.title, href: '#/t/' + id, sub: t.mode === 'learn' ? 'Learning route' : 'Guide' });
+  remember({ key: 't:' + id, title: t.title, href: '#/t/' + id, sub: gt(t.mode === 'learn' ? 'Learning route' : 'Guide') });
   const learn = t.mode === 'learn';
   const progress = store.get('progress', {});
   const sits = (t.choices || []).map(c => c.goto
     ? `<div class="sit"><a href="#/t/${esc(c.goto)}"><span class="dot"></span><span class="tx"><b>${esc(c.label)}</b>${c.hint ? `<span>${esc(c.hint)}</span>` : ''}</span><span class="chev">${ico('right')}</span></a></div>`
     : `<div class="sit${open === c.id ? ' open' : ''}" id="c-${esc(c.id)}">
       <button aria-expanded="${open === c.id}" aria-controls="cb-${esc(c.id)}" data-choice="${esc(c.id)}"><span class="dot"></span><span class="tx"><b>${esc(c.label)}</b>${c.hint ? `<span>${esc(c.hint)}</span>` : ''}</span><span class="chev">${ico('down')}</span></button>
-      <div class="body" id="cb-${esc(c.id)}"><div class="rcards">${(c.read || []).map(rcard).join('') || '<p class="muted">Nothing picked for this yet — try searching.</p>'}</div></div></div>`).join('');
-  const limLi = l => `<li>${esc(l.text)}${l.src ? ` <span class="lim-src">— <a href="${hrefFor(l)}">${esc(l.src.publisher || l.src.title)}${l.page ? ', p. ' + l.page : ''}</a></span>` : l.zim ? ` <span class="lim-src">— <a href="${hrefFor(l)}">encyclopedia</a></span>` : ''}</li>`;
+      <div class="body" id="cb-${esc(c.id)}"><div class="rcards">${(c.read || []).map(rcard).join('') || `<p class="muted">${gt('Nothing picked for this yet — try searching.')}</p>`}</div></div></div>`).join('');
+  const limLi = l => `<li>${esc(l.text)}${l.src ? ` <span class="lim-src">— <a href="${hrefFor(l)}">${esc(l.src.publisher || l.src.title)}${l.page ? ', p. ' + l.page : ''}</a></span>` : l.zim ? ` <span class="lim-src">— <a href="${hrefFor(l)}">${gt('encyclopedia')}</a></span>` : ''}</li>`;
   const LIM = 4, lims = t.limits || [];
-  const limits = lims.length ? `<section class="limits" aria-labelledby="lim"><h2 id="lim">${ico('warn')}Stop and get help when…</h2><ul>${lims.slice(0, LIM).map(limLi).join('')}</ul>${lims.length > LIM ? `<details><summary>Show all ${lims.length} warnings</summary><ul>${lims.slice(LIM).map(limLi).join('')}</ul></details>` : ''}</section>` : '';
-  const disagree = (t.gaps?.disagree || []).length ? `<div class="disagree"><b>Sources disagree</b><ul>${t.gaps.disagree.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-  const route = (t.route || []).length ? `<h2>Your learning route</h2><p class="muted small">Ticks are your own notes on this device. Reading or watching is not the same as practising safely.</p>
+  const limits = lims.length ? `<section class="limits" aria-labelledby="lim"><h2 id="lim">${ico('warn')}${gt('Stop and get help when…')}</h2><ul>${lims.slice(0, LIM).map(limLi).join('')}</ul>${lims.length > LIM ? `<details><summary>${gt('Show all')} ${lims.length} ${gt('warnings')}</summary><ul>${lims.slice(LIM).map(limLi).join('')}</ul></details>` : ''}</section>` : '';
+  const disagree = (t.gaps?.disagree || []).length ? `<div class="disagree"><b>${gt('Sources disagree')}</b><ul>${t.gaps.disagree.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  const route = (t.route || []).length ? `<h2>${gt('Your learning route')}</h2><p class="muted small">${gt('Ticks are your own notes on this device. Reading or watching is not the same as practising safely.')}</p>
     <ol class="route">${t.route.map((s, i) => { const k = id + ':' + i, p = progress[k] || {}; return `<li class="step${p.practised ? ' done' : ''}"><h3>${esc(s.title.replace(/^Step \d+:\s*/i, ''))}</h3>${s.goal ? `<p class="goal">${esc(s.goal)}</p>` : ''}
       <div class="rcards">${(s.read || []).map(rcard).join('')}</div>
-      <div class="mark"><label><input type="checkbox" data-prog="${k}" data-f="read" ${p.read ? 'checked' : ''}> I’ve read this</label><label><input type="checkbox" data-prog="${k}" data-f="practised" ${p.practised ? 'checked' : ''}> I’ve practised it with someone who knows</label></div></li>` }).join('')}</ol>` : '';
+      <div class="mark"><label><input type="checkbox" data-prog="${k}" data-f="read" ${p.read ? 'checked' : ''}> ${gt('I’ve read this')}</label><label><input type="checkbox" data-prog="${k}" data-f="practised" ${p.practised ? 'checked' : ''}> ${gt('I’ve practised it with someone who knows')}</label></div></li>` }).join('')}</ol>` : '';
   const sec = (icon, title, items) => items && items.length ? `<details class="more"><summary>${ico(icon)}<span>${title} <span class="n">· ${items.length}</span></span></summary><div class="body"><ul class="list">${items.map(i => rowItem({ ...i, preview: true })).join('')}</ul></div></details>` : '';
   const vids = topicVideos(t);
   const related = (t.related || []).map(topicById).filter(Boolean);
-  main.innerHTML = `<div class="ghero" ${tcStyle(id)}><div class="ghero-in">${crumbs([['Guides', '#/guides'], [learn ? 'Learn a skill' : 'Need help now', learn ? '#/library' : '#/guides'], [SHORT[id] || t.title]])}
+  main.innerHTML = `<div class="ghero" ${tcStyle(id)}><div class="ghero-in">${crumbs([[gt('Guides'), '#/guides'], [gt(learn ? 'Learn a skill' : 'Need help now'), learn ? '#/library' : '#/guides'], [shortName(t)]])}
       <div class="row1"><span class="ico">${ico(t.id)}</span><h1>${esc(t.title)}</h1></div><p class="lead">${esc(t.intro || '')}</p>
-      <div class="vactions" style="margin-bottom:0">${askLink('topic:' + id, 'Ask a question about this')}</div></div></div>
+      <div class="vactions" style="margin-bottom:0">${askLink('topic:' + id, gt('Ask a question about this'))}</div></div></div>
     <div class="gcols" ${tcStyle(id)}><div>
-      ${(t.choices || []).length ? `<p class="ask" id="askh">${learn ? 'Where do you want to start?' : 'What’s happening?'}</p><div class="situations" aria-labelledby="askh">${sits}</div>` : ''}
+      ${(t.choices || []).length ? `<p class="ask" id="askh">${gt(learn ? 'Where do you want to start?' : 'What’s happening?')}</p><div class="situations" aria-labelledby="askh">${sits}</div>` : ''}
       <div class="gnarrow">${limits}${disagree}</div>
       ${route}
-      ${vids.length ? secHead('Videos for this', `${vids.length} picked video${vids.length > 1 ? 's' : ''}`) + rail(vids.map(v => vcard(v)).join('')) : ''}
-      ${sec('prep', 'Get ready before it happens', t.prepare)}
-      ${sec('book', 'Go deeper: full manuals & articles', t.learn)}
-      ${(t.gaps?.missing || []).length ? `<details class="more"><summary>${ico('warn')}<span>Not in this library</span></summary><div class="body"><p class="muted small" style="margin-top:0">Looked for but not found when this guide was put together (October 2026):</p><ul>${t.gaps.missing.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : ''}
-      ${related.length ? `<h2>Related guides</h2><div class="related">${related.map(r => `<a class="chip" href="#/t/${r.id}" ${tcStyle(r.id)}><span style="color:var(--tc)">${ico(r.id)}</span>${esc(SHORT[r.id] || r.title)}</a>`).join('')}</div>` : ''}
+      ${vids.length ? secHead(gt('Videos for this'), `${vids.length} ${gt(vids.length > 1 ? 'picked videos' : 'picked video')}`) + rail(vids.map(v => vcard(v)).join('')) : ''}
+      ${sec('prep', gt('Get ready before it happens'), t.prepare)}
+      ${sec('book', gt('Go deeper: full manuals & articles'), t.learn)}
+      ${(t.gaps?.missing || []).length ? `<details class="more"><summary>${ico('warn')}<span>${gt('Not in this library')}</span></summary><div class="body"><p class="muted small" style="margin-top:0">${gt('Looked for but not found when this guide was put together (October 2026):')}</p><ul>${t.gaps.missing.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : ''}
+      ${related.length ? `<h2>${gt('Related guides')}</h2><div class="related">${related.map(r => `<a class="chip" href="#/t/${r.id}" ${tcStyle(r.id)}><span style="color:var(--tc)">${ico(r.id)}</span>${esc(shortName(r))}</a>`).join('')}</div>` : ''}
     </div><aside class="gside" aria-label="Safety"></aside></div>`;
   // On wide screens the safety box sits beside the choices so it stays visible.
   const side = $('.gside', main), nar = $('.gnarrow', main);
@@ -1307,7 +1339,7 @@ async function results(q, kind) {
     return;
   }
   const g = kind === 'all' ? topicMatches(q) : [];
-  out.innerHTML = `${g.length ? `<h2>Start with a guide</h2>${g.map(({ t, c }) => `<a class="ghit" href="#/t/${t.id}${c ? '/' + c.id : ''}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><span><b>${esc(SHORT[t.id] || t.title)}${c ? ' — ' + esc(c.label) : ''}</b><small>Picked pages with exact page numbers and safety limits</small></span></a>`).join('')}` : ''}
+  out.innerHTML = `${g.length ? `<h2>Start with a guide</h2>${g.map(({ t, c }) => `<a class="ghit" href="#/t/${t.id}${c ? '/' + c.id : ''}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><span><b>${esc(shortName(t))}${c ? ' — ' + esc(c.label) : ''}</b><small>Picked pages with exact page numbers and safety limits</small></span></a>`).join('')}` : ''}
     <div id="spass"></div><div id="svid"></div><div id="sres"></div><div id="szim"></div>`;
   const said = (any, broke) => { if (seq === searchSeq) $('#sstat').textContent = (any ? 'Results for “' : broke ? 'Search isn’t responding for “' : 'No results for “') + q + '”' };
   if (kind === 'wiki') return said(await zimResults(q, $('#szim'), 40));
@@ -1367,7 +1399,7 @@ async function offerNote(q) {
   const el = $('#noteOffer'); if (!el || !q) return;
   const guide = guideBefore(), t = guide && topicById(guide);
   el.innerHTML = `<p class="e-act"><button class="btn plain" id="keepNote">Keep a note of this</button></p>
-    <p class="small muted">Saves “${esc(q)}”${t ? ` and the ${esc(SHORT[t.id] || t.title)} guide` : ''} on this computer only, under Library → <a href="#/not-found">Things I couldn’t find</a>. Nothing is sent anywhere.</p>`;
+    <p class="small muted">Saves “${esc(q)}”${t ? ` and the ${esc(shortName(t))} guide` : ''} on this computer only, under Library → <a href="#/not-found">Things I couldn’t find</a>. Nothing is sent anywhere.</p>`;
   $('#keepNote').onclick = async () => {
     const b = $('#keepNote'); b.disabled = true;
     try {
@@ -1396,8 +1428,8 @@ async function library() {
     <a class="card" href="#/prepare"><span class="ico">${ico('prep')}</span><b>Prepare your household</b><small>Getting-ready readings from every guide</small></a>
     <a class="card" href="#/not-found" id="nfCard" hidden><span class="ico">${ico('search')}</span><b>Things I couldn’t find</b><small id="nfCount">Notes you kept when a search found nothing</small></a>
   </div>
-  ${secHead('Learn a skill', 'Step-by-step routes that start simple')}
-  <div class="needs">${learnTopics().map(t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(SHORT[t.id] || t.title)}</b><small>${esc(t.short || '')} · ${(t.route || []).length} steps</small></a>`).join('')}</div>
+  ${secHead(gt('Learn a skill'), gt('Step-by-step routes that start simple'))}
+  <div class="needs">${learnTopics().map(t => `<a class="need" href="#/t/${t.id}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><b>${esc(shortName(t))}</b><small>${esc(t.short || '')} · ${(t.route || []).length} ${gt('steps')}</small></a>`).join('')}</div>
   ${zims.length ? secHead('Encyclopedias', 'Complete offline copies', '<a href="#/encyclopedias">Search them</a>') + `<div class="cards2">${zims.map(z => `<a class="card" href="#/wiki/${z[0]}/?from=${encodeURIComponent('#/library')}"><span class="ico">${ico(z[3])}</span><b>${esc(z[1])}</b><small>${esc(z[2])}</small></a>`).join('')}</div>` : ''}
   ${secHead('Browse by subject', 'Every manual, saved web page and video')}<div id="shelves"><p class="loading">Loading…</p></div>
   <p style="margin-top:20px"><a href="#/about">About this library and its sources</a>${IN_WINDOW ? ' · <a href="/ui/setup.html#manage">Library and local AI</a>' : ''}</p>`;
@@ -1418,7 +1450,7 @@ async function prepareHub() {
   main.innerHTML = `<h1>Prepare your household</h1>
   <p class="lead">Readings for getting ready before water, power or services stop — gathered from each guide. One area at a time.</p>
   <div class="notice">A shopping list or cart isn’t the same as supplies you own, and reading isn’t the same as a practised plan.</div>
-  ${list.map(t => `<details class="more" ${tcStyle(t.id)}><summary><span class="prep-ico">${ico(t.id)}</span><span>${esc(SHORT[t.id] || t.title)} <span class="n">· ${t.prepare.length}</span></span></summary><div class="body"><ul class="list">${t.prepare.map(i => rowItem({ ...i, preview: true })).join('')}</ul><p><a href="#/t/${t.id}">Open the full guide</a></p></div></details>`).join('')}`;
+  ${list.map(t => `<details class="more" ${tcStyle(t.id)}><summary><span class="prep-ico">${ico(t.id)}</span><span>${esc(shortName(t))} <span class="n">· ${t.prepare.length}</span></span></summary><div class="body"><ul class="list">${t.prepare.map(i => rowItem({ ...i, preview: true })).join('')}</ul><p><a href="#/t/${t.id}">Open the full guide</a></p></div></details>`).join('')}`;
 }
 async function shelfPage(id, kind, q) {
   const me = routeSeq, sh = (await api('/api/shelves')).find(s => s.id === id);
@@ -1486,7 +1518,7 @@ async function notFoundPage(confirmAll) {
   if (stale(me)) return;   // the person has gone to another page
   const day = s => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) };
   const li = n => { const t = n.guide && topicById(n.guide);
-    return `<li class="row nf"><span class="k">${ico('search')}</span><span><b>“${esc(n.words)}”</b><small>${t ? `From the ${esc(SHORT[t.id] || t.title)} guide · ` : ''}${esc(day(n.at))}</small></span><button class="btn plain" data-del="${esc(n.id)}" aria-label="Delete the note “${esc(n.words)}”">Delete</button></li>` };
+    return `<li class="row nf"><span class="k">${ico('search')}</span><span><b>“${esc(n.words)}”</b><small>${t ? `From the ${esc(shortName(t))} guide · ` : ''}${esc(day(n.at))}</small></span><button class="btn plain" data-del="${esc(n.id)}" aria-label="Delete the note “${esc(n.words)}”">Delete</button></li>` };
   main.innerHTML = `<h1>Things I couldn’t find</h1><p class="lead">Notes you chose to keep when a search found nothing. They stay on this computer, and nothing is sent anywhere.</p>
     ${notes.length ? `<div class="collection" style="margin-top:18px"><ul class="list">${notes.slice().reverse().map(li).join('')}</ul></div>
       <p>${confirmAll ? `<span>${notes.length === 1 ? 'Delete this note?' : `Delete all ${notes.length} notes?`}</span> <button class="btn danger" id="nfYes">Delete all</button> <button class="btn plain" id="nfNo">Keep them</button>` : '<button class="btn plain" id="nfAll">Delete all</button>'}</p>`
