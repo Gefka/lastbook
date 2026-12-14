@@ -280,6 +280,15 @@ def add_readings(t, extra):
     return t
 
 
+def library_links(lang):
+    """library-data/topic-links.json, written by tools/add_documents.py: readings in this language that were added to
+    the library afterwards, each tied to the page of the document that matched its search words. Same shape as "add"."""
+    try:
+        return json.loads((LIB / 'topic-links.json').read_text(encoding='utf-8')).get(lang) or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def topics_resolved(lang=None):
     res = []
     table = topic_strings(lang)
@@ -295,8 +304,13 @@ def topics_resolved(lang=None):
     def still_useful(step):  # one that had things to open and has none left
         return step.get('goto') or step['read'] or not step['had']
 
+    linked = library_links(lang) if table else {}
     for t in topics():
-        t = add_readings(dict(t), table.get('add', {}).get(t['id'])) if table else dict(t)
+        if table:
+            t = add_readings(dict(t), table.get('add', {}).get(t['id']))
+            t = add_readings(t, linked.get(t['id']))
+        else:
+            t = dict(t)
         t['gaps'] = gaps.get(t['id'], {})
         for k in ('prepare', 'learn'):
             t[k] = here(t.get(k, []))

@@ -8,7 +8,13 @@ checked (it must exist and be a PDF, HTML or text file), its text is read the wa
 record goes into catalog.json and its pages into search.sqlite. A document already there (same path) is replaced.
 Nothing else in the library changes, and catalog.json is copied to catalog.before-add.json first.
 Doc ids are the same as a full rebuild gives: the first 16 hex digits of the SHA-256 of the path.
+
+A record may also carry "links": where the document belongs in the guides, for example
+  {"lang": "fr", "topic": "hurt", "choice": "bleeding", "find": "saignement compression", "label": "...", "note": "..."}
+("step": n for a route step, "in": "learn" or "prepare" for those lists). "find" picks the page: the page of this
+document that best matches those words. The links go to library-data/topic-links.json, which the server reads.
 """
+import re
 import argparse, hashlib, json, os, shutil, sqlite3, sys
 from pathlib import Path
 
@@ -32,7 +38,7 @@ def main():
     shutil.copy2(lib / 'catalog.json', lib / 'catalog.before-add.json')
     by_path = {r['path']: i for i, r in enumerate(catalog)}
     con = sqlite3.connect(lib / 'search.sqlite')
-    added, skipped = [], []
+    added, skipped, links = [], [], []
     for w in wanted:
         f = lib / w['path']
         kind = KINDS.get(f.suffix.lower())
@@ -43,7 +49,7 @@ def main():
         if kind == 'pdf' and not data.startswith(b'%PDF'):
             skipped.append((w['path'], 'not a PDF'))
             continue
-        r = dict(w)
+        r = {k: v for k, v in w.items() if k != 'links'}
         r.update(kind=kind, id=hashlib.sha256(w['path'].encode()).hexdigest()[:16], sha256=hashlib.sha256(data).hexdigest(),
                  bytes=len(data))
         r.setdefault('category', 'reference'); r.setdefault('collection', 'Documents en français')
@@ -61,12 +67,68 @@ def main():
         else:
             by_path[r['path']] = len(catalog); catalog.append(r)
         added.append((r['id'], r['path'], r.get('pages')))
-    con.commit(); con.close()
+        for ln in w.get('links', []):
+            links.append((r['id'], ln))
+    con.commit()
+    tied = write_links(lib, con, links)
+    con.close()
     library.atomic_write(lib / 'catalog.json', json.dumps(catalog, indent=2))
     for x in added:
         print('added  ', *x)
     for x in skipped:
         print('skipped', *x)
+    for x in tied:
+        print('linked ', *x)
+
+
+def best_page(con, doc, words):
+    terms = [t for t in re.findall(r'\w+', words or '') if len(t) > 2]
+    if terms:
+        q = ' OR '.join('"%s"' % t for t in terms)
+        rows = [int(p) for p, in con.execute('SELECT page FROM pages WHERE pages MATCH ? AND doc_id = ? ORDER BY bm25(pages) '
+                                              'LIMIT 8', (q, doc))]
+        # In a long manual the contents pages name everything: take the best page past them when there is one.
+        n = con.execute('SELECT max(page) FROM pages WHERE doc_id = ?', (doc,)).fetchone()[0] or 0
+        past = [p for p in rows if n < 20 or p > n // 20]
+        if past or rows:
+            return (past or rows)[0]
+    return 1
+
+
+def write_links(lib, con, links):
+    """Tie each link to its best page and merge it into topic-links.json, replacing earlier links to the same document."""
+    f = lib / 'topic-links.json'
+    try:
+        out = json.loads(f.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        out = {}
+    docs = {d for d, _ in links}
+
+    def drop(items):
+        return [i for i in items if i.get('doc') not in docs]
+    for lang in out.values():
+        for extra in lang.values():
+            for k in ('choices', 'route'):
+                extra[k] = {c: drop(v) for c, v in (extra.get(k) or {}).items()}
+            for k in ('learn', 'prepare'):
+                extra[k] = drop(extra.get(k) or [])
+    tied = []
+    for doc, ln in links:
+        page = int(ln['page']) if ln.get('page') else best_page(con, doc, ln.get('find'))
+        item = {'doc': doc, 'page': page}
+        for k in ('label', 'note'):
+            if ln.get(k):
+                item[k] = ln[k]
+        extra = out.setdefault(ln.get('lang', 'fr'), {}).setdefault(ln['topic'], {})
+        if ln.get('choice'):
+            extra.setdefault('choices', {}).setdefault(ln['choice'], []).append(item)
+        elif 'step' in ln:
+            extra.setdefault('route', {}).setdefault(str(ln['step']), []).append(item)
+        else:
+            extra.setdefault(ln.get('in', 'learn'), []).append(item)
+        tied.append((doc, page, ln['topic'], ln.get('choice') or ln.get('step') or ln.get('in', 'learn')))
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    return tied
 
 
 if __name__ == '__main__':

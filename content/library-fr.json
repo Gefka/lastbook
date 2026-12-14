@@ -1,0 +1,475 @@
+[
+ {
+  "path": "documents/fr/croix-rouge-canadienne-guide-secourisme.pdf",
+  "title": "Guide complet de secourisme et de RCR",
+  "publisher": "Croix-Rouge canadienne",
+  "source_url": "https://cdn.redcross.ca/prodmedia/crc/documentsfr/Comprehensive-Guide_FR_FINAL.pdf",
+  "category": "medical",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "vérifier victime consciente respiration appeler secours",
+    "label": "Vérifier la personne et appeler les secours",
+    "choice": "check"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "saignement grave pression directe pansement garrot",
+    "label": "Arrêter un saignement grave",
+    "choice": "bleeding"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "brûlures thermiques refroidir eau",
+    "label": "Soigner une brûlure",
+    "choice": "burn"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "fracture immobiliser attelle",
+    "label": "Immobiliser un os ou une articulation blessés",
+    "choice": "bone"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "étouffement obstruction voies respiratoires poussées abdominales",
+    "label": "Étouffement et difficultés respiratoires",
+    "choice": "breathing"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "état de choc signes",
+    "label": "Reconnaître et prendre en charge l’état de choc",
+    "choice": "shock"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "blessures tête cou colonne commotion",
+    "label": "Blessures à la tête, au cou et au dos",
+    "choice": "head"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "hypothermie gelure coup de chaleur",
+    "label": "Urgences liées au froid et à la chaleur",
+    "choice": "heatcold"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "anaphylaxie auto-injecteur épinéphrine",
+    "label": "Réaction allergique grave (anaphylaxie)",
+    "choice": "allergy"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "empoisonnement intoxication centre antipoison",
+    "label": "Empoisonnement",
+    "choice": "poison"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "arrêt cardiaque RCR compressions défibrillateur",
+    "label": "Arrêt cardiaque, RCR et défibrillateur",
+    "choice": "sudden"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "morsure serpent",
+    "label": "Morsures de serpent",
+    "choice": "snakebite"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "piqûres insectes abeilles tiques",
+    "label": "Piqûres d’insectes et tiques",
+    "choice": "sting"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "morsure animal rage",
+    "label": "Morsures d’animaux",
+    "choice": "animal-bite"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "secourisme premiers soins",
+    "label": "Guide complet de secourisme de la Croix-Rouge canadienne",
+    "in": "learn",
+    "note": "Le manuel de secourisme entier, en français, pour apprendre au calme."
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/oms-fiches-eau-hygiene-urgence.pdf",
+  "title": "Fiches techniques eau, hygiène et assainissement en situation d’urgence",
+  "publisher": "Organisation mondiale de la santé (OMS) et WEDC",
+  "source_url": "https://wedc-knowledge.lboro.ac.uk/resources/who_notes/WHO_TNEF_ALL.pdf",
+  "category": "water",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "water",
+    "find": "eau potable traitement urgence",
+    "label": "Rendre l’eau buvable en situation d’urgence",
+    "choice": "unsafe"
+   },
+   {
+    "lang": "fr",
+    "topic": "water",
+    "find": "chloration chlore résiduel dose",
+    "label": "Désinfecter l’eau au chlore",
+    "choice": "bleach"
+   },
+   {
+    "lang": "fr",
+    "topic": "water",
+    "find": "filtration sable décantation",
+    "label": "Décanter et filtrer l’eau",
+    "choice": "filter"
+   },
+   {
+    "lang": "fr",
+    "topic": "water",
+    "find": "stockage récipients propres transport",
+    "label": "Garder l’eau propre après traitement",
+    "choice": "keepclean"
+   },
+   {
+    "lang": "fr",
+    "topic": "water",
+    "find": "eau potable urgence",
+    "label": "Fiches OMS sur l’eau en situation d’urgence",
+    "in": "learn"
+   },
+   {
+    "lang": "fr",
+    "topic": "sanitation",
+    "find": "latrines fosse construction",
+    "label": "Construire des latrines",
+    "choice": "latrine"
+   },
+   {
+    "lang": "fr",
+    "topic": "sanitation",
+    "find": "défécation zones urgence excréta",
+    "label": "Gérer les excréments quand rien ne fonctionne",
+    "choice": "noflush"
+   },
+   {
+    "lang": "fr",
+    "topic": "sanitation",
+    "find": "lavage mains savon",
+    "label": "Se laver les mains sans eau courante",
+    "choice": "hands"
+   },
+   {
+    "lang": "fr",
+    "topic": "sanitation",
+    "find": "déchets solides élimination",
+    "label": "Se débarrasser des déchets",
+    "choice": "garbage"
+   },
+   {
+    "lang": "fr",
+    "topic": "sanitation",
+    "find": "vecteurs mouches moustiques lutte",
+    "label": "Lutter contre les mouches et les moustiques",
+    "choice": "spread"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/spf-monoxyde-de-carbone.pdf",
+  "title": "Les dangers du monoxyde de carbone",
+  "publisher": "Santé publique France",
+  "source_url": "https://www.santepubliquefrance.fr/determinants-de-sante/exposition-a-des-substances-chimiques/monoxyde-de-carbone/documents/brochure/les-dangers-du-monoxyde-de-carbone.-pour-comprendre",
+  "category": "shelter",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "shelter",
+    "find": "intoxication symptômes maux tête",
+    "label": "Reconnaître une intoxication au monoxyde de carbone",
+    "choice": "co"
+   },
+   {
+    "lang": "fr",
+    "topic": "power",
+    "find": "groupe électrogène",
+    "label": "Groupe électrogène et monoxyde de carbone",
+    "choice": "generator"
+   },
+   {
+    "lang": "fr",
+    "topic": "power",
+    "find": "chauffage appareils combustion aération",
+    "label": "Chauffage d’appoint et aération",
+    "choice": "gas"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/croix-rouge-panne-de-courant.pdf",
+  "title": "Liste de contrôle sécurité en cas de panne de courant",
+  "publisher": "Croix-Rouge américaine",
+  "source_url": "https://www.redcross.org/content/dam/redcross/get-help/power-outage/FR_Power-Outage-Safety-Checklist.pdf",
+  "category": "power",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "power",
+    "find": "panne courant",
+    "label": "Que faire pendant une panne de courant",
+    "choice": "first-hours"
+   },
+   {
+    "lang": "fr",
+    "topic": "food",
+    "find": "réfrigérateur congélateur aliments",
+    "label": "Aliments du réfrigérateur pendant une panne",
+    "choice": "outage"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/spf-canicule.pdf",
+  "title": "Canicule, fortes chaleurs : protégez-vous",
+  "publisher": "Santé publique France",
+  "source_url": "https://www.santepubliquefrance.fr/climat/fortes-chaleurs-canicule/depliantflyer/canicule-fortes-chaleurs-protegez-vous-avant-les-premiers-effets-depliant-tous-public-et-accessible",
+  "category": "shelter",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "shelter",
+    "find": "fortes chaleurs protéger",
+    "label": "Se protéger des fortes chaleurs",
+    "choice": "heat"
+   },
+   {
+    "lang": "fr",
+    "topic": "shelter",
+    "find": "logement frais volets",
+    "label": "Garder son logement au frais",
+    "choice": "heat-city"
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "coup de chaleur signes",
+    "label": "Signes d’alerte de la chaleur",
+    "choice": "heatcold"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/sgdsn-tous-responsables.pdf",
+  "title": "Tous responsables : guide de préparation aux situations d’urgence",
+  "publisher": "SGDSN, Gouvernement",
+  "source_url": "https://www.ecologie.gouv.fr/sites/default/files/documents/SGDSN_Guide_Tous%20responsables.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "kit urgence réserves",
+    "label": "Préparer son kit d’urgence",
+    "choice": "pack"
+   },
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "confinement mise à l’abri",
+    "label": "Se mettre à l’abri chez soi",
+    "choice": "shelter-in-place"
+   },
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "préparer famille plan",
+    "label": "Guide officiel de préparation des familles",
+    "in": "prepare"
+   },
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "alerte radio FR-Alert sirène",
+    "label": "Être alerté : sirènes, radio, FR-Alert",
+    "choice": "alerts-radio"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/kit-72h-georisques.pdf",
+  "title": "Le kit d’urgence 72 heures",
+  "publisher": "Géorisques, Ministère de la Transition écologique",
+  "source_url": "https://www.georisques.gouv.fr/sites/default/files/2022-08/KIT%2072H_A4-HD.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "kit",
+    "label": "Liste du kit 72 heures",
+    "choice": "pack"
+   },
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "kit",
+    "label": "Le kit d’urgence 72 heures en une page",
+    "in": "prepare"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/pims-securite-civile-2026.pdf",
+  "title": "Plan individuel de mise en sûreté",
+  "publisher": "Sécurité civile, Ministère de l’Intérieur",
+  "source_url": "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-06/maquette-PIMS-Fr-net.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "plan mise sûreté",
+    "label": "Remplir son plan individuel de mise en sûreté",
+    "in": "prepare"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/mapaq-conserves-aliments-peu-acides.pdf",
+  "title": "Conserves maison d’aliments peu acides",
+  "publisher": "MAPAQ, Gouvernement du Québec",
+  "source_url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/agriculture-pecheries-alimentation/alimentation/risques-aliments/PD_conserve_aliments_peu_acides_MAPAQ.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "preserve",
+    "find": "botulisme autoclave peu acides",
+    "label": "Aliments peu acides : l’autoclave obligatoire",
+    "choice": "lowacid"
+   },
+   {
+    "lang": "fr",
+    "topic": "preserve",
+    "find": "couvercle bombé jeter",
+    "label": "Quand jeter un bocal",
+    "choice": "jarcheck"
+   },
+   {
+    "lang": "fr",
+    "topic": "preserve",
+    "find": "botulisme",
+    "label": "Le botulisme expliqué",
+    "step": 1
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_fm.pdf",
+  "title": "Là où il n’y a pas de docteur, pages d’introduction",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_fm.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "health",
+    "find": "utiliser livre",
+    "label": "Là où il n’y a pas de docteur, en français",
+    "step": 0
+   }
+  ],
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_15.pdf",
+  "title": "Là où il n’y a pas de docteur, chapitre 15",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_15.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_26.pdf",
+  "title": "Là où il n’y a pas de docteur, chapitre 26",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_26.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_27.pdf",
+  "title": "Là où il n’y a pas de docteur, chapitre 27",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_27.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_28.pdf",
+  "title": "Là où il n’y a pas de docteur, chapitre 28",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_28.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_31.pdf",
+  "title": "Là où il n’y a pas de docteur, chapitre 31",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_31.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/hesperian-nwtnd/fr_nwtnd_2014_32.pdf",
+  "title": "Là où il n’y a pas de docteur, chapitre 32",
+  "publisher": "Hesperian",
+  "source_url": "https://www.hesperian.org/wp-content/uploads/pdf/fr_nwtnd_2014/fr_nwtnd_2014_32.pdf",
+  "category": "medical",
+  "collection": "Documents en français",
+  "language": "fr"
+ }
+]
