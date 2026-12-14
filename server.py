@@ -107,7 +107,7 @@ def catalog():
 
 
 TRUST = [  # (pattern on publisher+collection, label shown to people, ranking weight)
-    (r'^Traduction IA', 'Machine translation (AI): check the original', 1.0),
+    (r'^Traduction IA', 'Traduction automatique (IA) : vérifiez l’original', 1.0),
     (r'World Health|WHO\b|ICRC|IFRC|Red Cross|Médecins|MSF|UNICEF|Sphere|St John Ambulance|CAWST', 'International health & humanitarian guidance', 1.5),
     (r'Hesperian|Where There Is No|Where Women|Book for Midwives|Community Guide to Environmental|Health Actions|Workers\' Guide', 'Hesperian community health guide', 1.45),
     (r'FEMA|Ready\.gov|CDC|Centers for Disease|EPA|Environmental Protection|NOAA|National Weather|USDA|Food Safety|National Park|USGS|Department|Agency|U\.S\.|US Army|Army|Navy|Census|NIOSH|OSHA|NASA|FAA|Cal OES|California|County of|City of', 'Government guidance', 1.4),

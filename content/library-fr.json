@@ -542,7 +542,7 @@
   "path": "documents/fr/paca/ecolotheque-semis-et-rempotage.pdf",
   "title": "Points clés : semis et rempotage",
   "publisher": "Écolothèque, Montpellier Méditerranée Métropole",
-  "source_url": "https://ecolotheque.montpellier3m.fr/sites/ecolotheque/files/telechargement/fichier/Fiche%20points%20cl%C3%A9s-%20semis%20et%20rempotage.pdf",
+  "source_url": "https://old-ecolotheque.montpellier3m.fr/sites/ecolotheque/files/telechargement/fichier/Fiche%20points%20cl%C3%A9s-%20semis%20et%20rempotage.pdf",
   "category": "food",
   "links": [
    {
@@ -567,15 +567,17 @@
     "lang": "fr",
     "topic": "grow",
     "find": "pot bac balcon contenant",
-    "label": "Cultiver en pots et en bacs sur un balcon",
-    "choice": "small-space"
+    "label": "Le jardin de poche : un carré potager de 90 cm",
+    "choice": "small-space",
+    "page": 5
    },
    {
     "lang": "fr",
     "topic": "grow",
     "find": "pot bac contenant",
     "label": "Commencer par quelques pots ou un petit bac",
-    "step": 0
+    "step": 0,
+    "page": 1
    }
   ],
   "collection": "Documents en français",
@@ -628,7 +630,7 @@
   "path": "documents/fr/paca/ademe-reussir-son-compost.pdf",
   "title": "Réussir son compost",
   "publisher": "ADEME",
-  "source_url": "https://librairie.ademe.fr/ged/6991/guide-reussir-compost.pdf",
+  "source_url": "https://librairie.ademe.fr/index.php?controller=attachment&id_attachment=10678",
   "category": "food",
   "links": [
    {
@@ -636,24 +638,27 @@
     "topic": "grow",
     "find": "compost composteur",
     "label": "Faire son compost",
-    "step": 2
+    "step": 2,
+    "page": 11
    },
    {
     "lang": "fr",
     "topic": "grow",
     "find": "composteur installer",
     "label": "Installer un composteur",
-    "in": "prepare"
+    "in": "prepare",
+    "page": 4
    }
   ],
   "collection": "Documents en français",
-  "language": "fr"
+  "language": "fr",
+  "edition": "07/2026"
  },
  {
   "path": "documents/fr/paca/ademe-jardiner-au-naturel.pdf",
   "title": "Jardiner au naturel",
   "publisher": "ADEME",
-  "source_url": "https://librairie.ademe.fr/ged/9058/guide-jardiner-naturel.pdf",
+  "source_url": "https://librairie.ademe.fr/index.php?controller=attachment&id_attachment=10680",
   "category": "food",
   "links": [
    {
@@ -661,11 +666,13 @@
     "topic": "grow",
     "find": "jardiner naturel",
     "label": "Le guide de l’ADEME pour jardiner au naturel",
-    "in": "learn"
+    "in": "learn",
+    "page": 3
    }
   ],
   "collection": "Documents en français",
-  "language": "fr"
+  "language": "fr",
+  "edition": "04/2025"
  },
  {
   "path": "documents/fr/paca/rsp-guide-semences-potageres-2022.pdf",
@@ -678,15 +685,9 @@
     "lang": "fr",
     "topic": "grow",
     "find": "facilité production semences autogame allogame",
-    "label": "Quels légumes sont faciles à reproduire",
-    "choice": "save-seed"
-   },
-   {
-    "lang": "fr",
-    "topic": "grow",
-    "find": "récolte tri conservation semences",
-    "label": "Récolter, trier et conserver ses semences",
-    "step": 6
+    "label": "Variétés population, lignées et hybrides",
+    "choice": "save-seed",
+    "page": 5
    }
   ],
   "collection": "Documents en français",
@@ -711,7 +712,8 @@
     "topic": "grow",
     "find": "pollution sol analyse",
     "label": "Vérifier son sol avant de cultiver",
-    "step": 2
+    "step": 2,
+    "page": 2
    }
   ],
   "collection": "Documents en français",
@@ -747,7 +749,8 @@
     "topic": "disaster",
     "find": "débroussaillement obligation 50 mètres",
     "label": "Le débroussaillement obligatoire autour de la maison",
-    "choice": "wildfire"
+    "choice": "wildfire",
+    "page": 5
    },
    {
     "lang": "fr",
@@ -851,14 +854,16 @@
     "topic": "disaster",
     "find": "consignes pendant séisme abriter",
     "label": "Pendant un séisme : les consignes",
-    "choice": "earthquake-now"
+    "choice": "earthquake-now",
+    "page": 6
    },
    {
     "lang": "fr",
     "topic": "land",
     "find": "séisme sismicité zone",
     "label": "Le risque sismique sur la Côte d’Azur",
-    "choice": "quake"
+    "choice": "quake",
+    "page": 7
    }
   ],
   "collection": "Documents en français",
@@ -876,7 +881,8 @@
     "topic": "land",
     "find": "faille séisme Ligure Nice",
     "label": "Failles et séismes historiques de la Côte d’Azur",
-    "choice": "quake"
+    "choice": "quake",
+    "page": 2
    }
   ],
   "collection": "Documents en français",

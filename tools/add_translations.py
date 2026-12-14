@@ -49,7 +49,9 @@ def main():
         (lib / rel).parent.mkdir(parents=True, exist_ok=True)
         orig = f"page {w['page']} de « {src.get('title', '')} », {src.get('publisher') or src.get('collection', '')}"
         url = src.get('source_url') or ''
-        paras = ''.join(f'<p>{html.escape(p.strip())}</p>\n' for p in body.split('\n\n') if p.strip())
+        # A paragraph keeps its own line breaks: lists of doses or steps stay one per line.
+        paras = ''.join('<p>' + '<br>\n'.join(html.escape(x.strip()) for x in p.strip().split('\n')) + '</p>\n'
+                        for p in body.split('\n\n') if p.strip())
         (lib / rel).write_text(
             f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(title)}</title></head><body>\n'
             f'<div class="notice"><p><strong>Traduction automatique par IA.</strong> Ce texte traduit la {html.escape(orig)}'
