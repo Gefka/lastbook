@@ -1,0 +1,324 @@
+{
+  "country": "France",
+  "code": "FR",
+  "calling_code": "+33",
+  "languages": [
+    "fr"
+  ],
+  "general": "112",
+  "services": [
+    {
+      "kind": "general",
+      "name": "Numéro d'urgence européen",
+      "number": "112",
+      "how": [
+        "call"
+      ],
+      "works_from": [
+        "mobile",
+        "landline"
+      ],
+      "works_from_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "urgence",
+          "numéro d'urgence",
+          "secours",
+          "112"
+        ],
+        "en": [
+          "emergency",
+          "ambulance",
+          "fire",
+          "police"
+        ]
+      },
+      "when": "The European emergency number, usable in every country of the European Union, from a landline or a mobile phone. Emergency calls work from a phone with a SIM card even when its plan has run out. The emergency services may call back from 0 800 112 112.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "ambulance",
+      "name": "Samu",
+      "number": "15",
+      "how": [
+        "call"
+      ],
+      "works_from": [
+        "mobile",
+        "landline"
+      ],
+      "works_from_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "samu",
+          "urgence médicale",
+          "ambulance",
+          "malaise",
+          "médecin",
+          "empoisonnement"
+        ],
+        "en": [
+          "ambulance",
+          "medical emergency",
+          "poisoning"
+        ]
+      },
+      "when": "A medical emergency. For a poisoning with a person who is not breathing or not conscious, the national page also says to call 15.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "fire",
+      "name": "Pompiers",
+      "number": "18",
+      "how": [
+        "call"
+      ],
+      "works_from": [
+        "mobile",
+        "landline"
+      ],
+      "works_from_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "pompiers",
+          "incendie",
+          "feu",
+          "accident",
+          "noyade"
+        ],
+        "en": [
+          "fire",
+          "firefighters",
+          "drowning",
+          "accident"
+        ]
+      },
+      "when": "A fire, an accident, a danger to people or property, a drowning.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "police",
+      "name": "Police secours",
+      "number": "17",
+      "how": [
+        "call"
+      ],
+      "works_from": [
+        "mobile",
+        "landline"
+      ],
+      "works_from_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "police",
+          "gendarmerie",
+          "agression",
+          "vol",
+          "accident de la route"
+        ],
+        "en": [
+          "police",
+          "crime",
+          "road accident"
+        ]
+      },
+      "when": "An offence, a road accident or a disturbance of public order.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "general",
+      "name": "Urgence 114",
+      "number": "114",
+      "how": [
+        "sms",
+        "app",
+        "chat"
+      ],
+      "works_from": [],
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "114",
+          "sourd",
+          "malentendant",
+          "sms urgence",
+          "aphasique"
+        ],
+        "en": [
+          "deaf",
+          "hard of hearing",
+          "text emergency"
+        ]
+      },
+      "when": "For people who are deaf, hard of hearing, deafblind or aphasic: by text message, the 'urgence 114' app, or a computer at info.urgence114.fr (text, video, French Sign Language).",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "url": "https://www.info.urgence114.fr",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "other",
+      "name": "Secours en mer (CROSS)",
+      "number": "196",
+      "how": [
+        "call"
+      ],
+      "works_from": [
+        "mobile",
+        "landline"
+      ],
+      "works_from_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "secours en mer",
+          "cross",
+          "naufrage",
+          "bateau",
+          "littoral"
+        ],
+        "en": [
+          "sea rescue",
+          "coastguard",
+          "boat"
+        ]
+      },
+      "when": "Rescue at sea or on the coast, by phone from the coast. At sea, the page advises VHF channel 16 instead.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "crisis",
+      "name": "Prévention du suicide",
+      "number": "3114",
+      "how": [
+        "call"
+      ],
+      "works_from": [],
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "suicide",
+          "3114",
+          "détresse",
+          "idées noires"
+        ],
+        "en": [
+          "suicide",
+          "crisis",
+          "distress"
+        ]
+      },
+      "when": "For a person in distress or thinking of suicide, or someone worried about them. Professionals answer 24 hours a day, 7 days a week.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "area_whole_country": true,
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "other",
+      "name": "Samu social",
+      "number": "115",
+      "how": [
+        "call"
+      ],
+      "works_from": [
+        "mobile",
+        "landline"
+      ],
+      "works_from_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "samu social",
+          "sans abri",
+          "hébergement d'urgence",
+          "sdf"
+        ],
+        "en": [
+          "homeless",
+          "emergency shelter"
+        ]
+      },
+      "when": "For people without a home who need shelter or help, 24 hours a day, 7 days a week, in metropolitan France and overseas.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "area_whole_country": true,
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "other",
+      "name": "Enfance en danger",
+      "number": "119",
+      "how": [
+        "call",
+        "chat"
+      ],
+      "works_from": [],
+      "free": true,
+      "free_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "keywords": {
+        "fr": [
+          "enfance en danger",
+          "maltraitance",
+          "enfant",
+          "119"
+        ],
+        "en": [
+          "child abuse",
+          "child in danger"
+        ]
+      },
+      "when": "A child who is a victim of violence or in danger. Free and confidential, 24 hours a day, 7 days a week. A chat is on allo119.gouv.fr.",
+      "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    },
+    {
+      "kind": "other",
+      "name": "Permanence des soins ambulatoires",
+      "number": "116 117",
+      "how": [
+        "call"
+      ],
+      "works_from": [],
+      "free": null,
+      "keywords": {
+        "fr": [
+          "médecin de garde",
+          "116 117",
+          "garde"
+        ],
+        "en": [
+          "out-of-hours doctor",
+          "on-call doctor"
+        ]
+      },
+      "when": "Listed by the government among France's emergency numbers as the out-of-hours care line (permanence des soins ambulatoires).",
+      "source": "https://www.entreprises.gouv.fr/secteurs-dactivite/numerique/communications-durgence",
+      "checked_on": "2026-12-13",
+      "verified": "official"
+    }
+  ]
+}
