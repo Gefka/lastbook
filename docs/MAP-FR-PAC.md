@@ -10,7 +10,10 @@ samples: `tools/build_region_fr_pac.py`. Unlike `FR-BN`, `FR-PAC` is one of the 
 
 The map set and its address index are named `FR-PAC`, and the index names its spelling rule in its `meta` table
 (`norm = fr-1`), as `FR-BN`'s does. The app searches it the French way with no change: `engine/address_search.py`
-picks the rule from `meta`.
+picks the rule from `meta`. Asked of this build through `address_search.find_addresses`, `22 rue Breteuil 13006
+Marseille`, `22 rue breteuil marseille`, `8 av docteur romieu 04000 Digne-les-Bains`, `147 bd du mercantour nice`,
+`390 avenue des lices toulon` and `52 avenue de saint-just 13004 marseille` each find their one house; a Marseille
+house is found with or without its arrondissement.
 
 ## Build it
 
@@ -106,7 +109,8 @@ the Étang de Berre are not.
 
 `demo` puts an empty library beside the data and prints the command above. The map draws the six départements offline
 with their layers. Screenshots of this build (not committed): Marseille's Vieux-Port at zoom 15 with the pharmacies,
-the Promenade des Anglais in Nice at zoom 14, Gap at zoom 13 with its contour lines and hospitals, the whole region at
+the Promenade des Anglais in Nice at zoom 14 (some tiles had not loaded when it was taken: the straight edges of the
+sea there are tile edges, not data), Gap at zoom 13 with its contour lines and hospitals, the whole region at
 zoom 8, and the two ends of the sea (Menton, the Camargue).
 
 | Go to | URL |
@@ -119,12 +123,13 @@ zoom 8, and the two ends of the sea (Menton, the Camargue).
 
 `check` runs the checks of `FR-BN` (see [MAP-FR-BN.md](MAP-FR-BN.md#checks)) with PACA's own samples and floors:
 
-- seven public buildings, at the address the Annuaire de l'administration gives for each, as the BAN writes it: the
+- seven public buildings, at their published address as the BAN writes it (looked up in the index, not checked against
+  service-public.fr in this build): the
   prefectures of Alpes-de-Haute-Provence (8 Avenue du Docteur Romieu, Digne-les-Bains), Hautes-Alpes (28 Rue Saint-Arey,
   Gap), Alpes-Maritimes (147 Boulevard du Mercantour, Nice) and Vaucluse (2 Avenue de la Folie, Avignon), the councils of
   the Bouches-du-Rhône (52 Avenue de Saint-Just, Marseille 4e) and the Var (390 Avenue des Lices, Toulon), and the
   administrative court of Marseille (22 Rue Breteuil, Marseille 6e). The prefectures of the Bouches-du-Rhône and the Var
-  are left out: their published addresses carry no house number;
+  are left out: no house of theirs was found in the index under the street names they are known by;
 - six postcodes through the place finder's statement (13001, 06000, 83000, 84000, 04000, 05000), three as on an
   envelope (`06000 Nice`, `83000 Toulon`, `05000 Gap`), and the places Marseille, Nice and Gap;
 - count floors at about 85 % of the figures above.
