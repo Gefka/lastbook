@@ -41,7 +41,8 @@ from gpkg_reader import (LINESTRING, POLYGON, DepartmentFilter, bdtopo_package, 
 from lambert93 import to_lonlat  # noqa: E402
 
 SOURCE = 'IGN BD TOPO'
-DEPT_NAME = {'14': 'Calvados', '50': 'Manche', '61': 'Orne'}
+DEPT_NAME = {'04': 'Alpes-de-Haute-Provence', '05': 'Hautes-Alpes', '06': 'Alpes-Maritimes', '13': 'Bouches-du-Rhône',
+             '14': 'Calvados', '50': 'Manche', '61': 'Orne', '83': 'Var', '84': 'Vaucluse'}
 HABITATION_KIND = {'Lieu-dit habité': 'hamlet', 'Quartier': 'neighbourhood', 'Château': 'château', 'Moulin': 'mill',
                    'Grange': 'farm building', 'Ruines': 'ruins', 'Habitat temporaire': 'temporary settlement'}
 UNINHABITED_KIND = {'Lieu-dit non habité': 'locality', 'Bois': 'wood', 'Arbre': 'notable tree', 'Pare-feu': 'firebreak'}
@@ -106,12 +107,15 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--departments', default='14,50,61')
     ap.add_argument('--postcodes', help='address index (addresses/XX.sqlite) whose postcodes become places')
+    ap.add_argument('--region-name', default='Normandy', help='region named in each department\'s detail')
     a = ap.parse_args()
     t0 = time.time()
     pkgs = [bdtopo_package(p) for p in a.packages]
     codes = a.departments.split(',')
     depts = DepartmentFilter(pkgs, codes)
     dbs = [open_gpkg(p) for p in pkgs]
+    # A department with no associated or delegated commune (Bouches-du-Rhône, Vaucluse) has no such table.
+    delegated = [g for g in dbs if g.execute("SELECT 1 FROM sqlite_master WHERE name='commune_associee_ou_deleguee'").fetchone()]
     rows = []  # (name, kind, detail, x, y, rank, source, dept or '' to test)
     stats = {}
 
@@ -125,9 +129,10 @@ def main():
             commune_name[code] = name
             if chl:
                 chef.setdefault(chl, []).insert(0, name)
+    for g in delegated:
         for code, name, chl in g.execute('SELECT code_insee, nom_officiel, lien_vers_chef_lieu FROM commune_associee_ou_deleguee'):
             commune_name.setdefault(code, name)
-    for g in dbs:  # a delegated commune often shares its chef-lieu with the new commune (Vire in Vire Normandie)
+    for g in delegated:  # a delegated commune often shares its chef-lieu with the new commune (Vire in Vire Normandie)
         for code, name, chl in g.execute('SELECT code_insee, nom_officiel, lien_vers_chef_lieu FROM commune_associee_ou_deleguee'):
             if chl:
                 chef.setdefault(chl, []).append(name)
@@ -142,7 +147,7 @@ def main():
             if code in codes and ('dep', code) not in seen:
                 seen.add(('dep', code))
                 x, y = poly_point(blob)
-                add(name, 'department', f'Département {code}, Normandy, France', x, y, 1, code)
+                add(name, 'department', f'Département {code}, {a.region_name}, France', x, y, 1, code)
         gc = geometry_column(g, 'commune')
         for code, name, dep, pop, year, cp, chl, blob in g.execute(
                 f'SELECT code_insee, nom_officiel, code_insee_du_departement, population, date_du_recensement, code_postal, lien_vers_chef_lieu, {gc} FROM commune'):
@@ -158,6 +163,8 @@ def main():
                 bits.append(f'postcode {cp}')
             bits.append(f'INSEE {code}')
             add(name, kind, ' · '.join(bits), x, y, rank, dep)
+        if g not in delegated:
+            continue
         gc = geometry_column(g, 'commune_associee_ou_deleguee')
         for code, name, parent, nature, pop, cp, chl, blob in g.execute(
                 f'SELECT code_insee, nom_officiel, code_insee_de_la_commune_de_rattach, nature, population, code_postal, lien_vers_chef_lieu, {gc} FROM commune_associee_ou_deleguee'):

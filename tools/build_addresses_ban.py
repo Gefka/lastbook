@@ -75,7 +75,7 @@ def normalize_fr(text):
 
 COLUMNS = ('numero', 'rep', 'nom_voie', 'code_postal', 'code_insee', 'nom_commune', 'nom_ancienne_commune',
            'lon', 'lat', 'nom_ld')
-BOX = (-2.2, 48.1, 1.1, 49.8)   # W, S, E, N around Calvados, Manche and Orne, with margin
+BOX = (-2.2, 48.1, 1.1, 49.8)   # W, S, E, N around Calvados, Manche and Orne, with margin: the default of --box
 MAX_TEXT = 200
 
 
@@ -85,7 +85,7 @@ def clean(text):
     return text if len(text) <= MAX_TEXT else ''
 
 
-def rows_of(path, departments, counts, rejected):
+def rows_of(path, departments, counts, rejected, box=BOX):
     with gzip.open(path, 'rt', encoding='utf-8', newline='') as file:
         reader = csv.reader(file, delimiter=';')
         header = next(reader)
@@ -113,7 +113,8 @@ def rows_of(path, departments, counts, rejected):
                 rejected['postcode or INSEE code'] += 1
                 continue
             department = insee[:2]
-            if department not in departments or not postcode.startswith(department):
+            # A commune may use a postcode of a neighbouring department: Curbans (04) has 05110, Riboux (83) 13780.
+            if department not in departments or postcode[:2] not in departments:
                 rejected['outside the region'] += 1
                 continue
             if not street or not commune or '(' in commune or '(' in delegated:
@@ -124,7 +125,7 @@ def rows_of(path, departments, counts, rejected):
             except ValueError:
                 rejected['position'] += 1
                 continue
-            if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]):
+            if not (box[0] <= lon <= box[2] and box[1] <= lat <= box[3]):
                 rejected['position'] += 1
                 continue
             city = commune
@@ -148,7 +149,7 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def build(sources, out, region, departments, title=''):
+def build(sources, out, region, departments, title='', box=BOX):
     """Write the index; return the counts by department, the extra lieu-dit rows and the rejected rows."""
     from collections import Counter
     started = time.monotonic()
@@ -161,7 +162,7 @@ def build(sources, out, region, departments, title=''):
                      'CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);')
     counts, rejected = Counter(), Counter()
     for source in sources:
-        rows = rows_of(source, departments, counts, rejected)
+        rows = rows_of(source, departments, counts, rejected, box)
         db.executemany('INSERT INTO addr VALUES (?,?,?,?,?,?,?,?)',
                        ((num, street, norm, city, region, postcode, lat, lon)
                         for num, street, norm, city, postcode, lat, lon in rows))
@@ -195,6 +196,8 @@ def main():
                     help='the region id and index file name: two capital letters, optionally a dash and a code (FR-BN)')
     ap.add_argument('--departments', required=True, help='comma-separated department codes kept (14,50,61)')
     ap.add_argument('--title', default='', help='region name stored in meta')
+    ap.add_argument('--box', default=','.join(map(str, BOX)),
+                    help='west,south,east,north: an address placed outside is rejected (default: around 14, 50 and 61)')
     ap.add_argument('--out', type=Path, help='default: derived/geo/addresses/<REGION>.sqlite')
     a = ap.parse_args()
     if not re.fullmatch(r'[A-Z]{2}(-[A-Za-z0-9_]{1,48})?', a.region):
@@ -203,7 +206,10 @@ def main():
         raise SystemExit(f'--region {a.region} is a US state code: its index file would replace that state\'s, or be replaced by it')
     departments = [code.strip() for code in a.departments.split(',') if code.strip()]
     out = a.out or HERE / 'derived/geo/addresses' / f'{a.region}.sqlite'
-    counts, rejected, seconds = build(a.sources, out, a.region, departments, a.title)
+    box = tuple(float(value) for value in a.box.split(','))
+    if len(box) != 4 or not (box[0] < box[2] and box[1] < box[3]):
+        raise SystemExit('--box must be west,south,east,north')
+    counts, rejected, seconds = build(a.sources, out, a.region, departments, a.title, box)
     for department in departments:
         print(f'{department}: {counts[department]:,} addresses')
     print(f'lieu-dit rows: {counts["lieu-dit rows"]:,}; rejected: {dict(rejected) or 0}')
