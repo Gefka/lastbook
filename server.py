@@ -107,12 +107,14 @@ def catalog():
 
 
 TRUST = [  # (pattern on publisher+collection, label shown to people, ranking weight)
+    (r'^Traduction IA', 'Machine translation (AI): check the original', 1.0),
     (r'World Health|WHO\b|ICRC|IFRC|Red Cross|Médecins|MSF|UNICEF|Sphere|St John Ambulance|CAWST', 'International health & humanitarian guidance', 1.5),
     (r'Hesperian|Where There Is No|Where Women|Book for Midwives|Community Guide to Environmental|Health Actions|Workers\' Guide', 'Hesperian community health guide', 1.45),
     (r'FEMA|Ready\.gov|CDC|Centers for Disease|EPA|Environmental Protection|NOAA|National Weather|USDA|Food Safety|National Park|USGS|Department|Agency|U\.S\.|US Army|Army|Navy|Census|NIOSH|OSHA|NASA|FAA|Cal OES|California|County of|City of', 'Government guidance', 1.4),
     # French-language publishers (tools/add_documents.py, content/library-fr.json).
     (r'Croix-Rouge|Organisation mondiale de la santé|\bOMS\b', 'International health & humanitarian guidance', 1.5),
-    (r'Ministère|Santé publique France|SGDSN|Sécurité civile|Gouvernement|Géorisques|MAPAQ|Québec', 'Government guidance', 1.4),
+    (r'Ministère|Santé publique France|SGDSN|Sécurité civile|Gouvernement|Géorisques|MAPAQ|Québec|Préfecture|Département|DREAL|ADEME|Wallonie|ARPE|Métropole', 'Government guidance', 1.4),
+    (r'Observatoire|INRAE|Université', 'University / extension service', 1.35),
     (r'National Center for Home Food Preservation|Extension|University|UC |College|Agricultural|Food Hero|UWyo', 'University / extension service', 1.35),
     (r'MIT|OpenStax|OpenCourseWare|NIST', 'Course or textbook', 1.1),
     (r'Kiwix|Wikipedia|Wikibooks|Appropedia|MDWiki', 'Community-written encyclopedia', 1.0),
@@ -280,6 +282,30 @@ def add_readings(t, extra):
     return t
 
 
+def hide_readings(t, hidden):
+    """Readings that only make sense where the guide was written (a county's planting chart, say) are left out in a
+    language edition made for another country. hidden: doc ids, or prefixes ending in *."""
+    if not hidden:
+        return t
+    exact = {h for h in hidden if not h.endswith('*')}
+    starts = tuple(h[:-1] for h in hidden if h.endswith('*'))
+
+    def keep(i):
+        d = i.get('doc') or ''
+        return not d or (d not in exact and not (starts and d.startswith(starts)))
+    for k in ('choices', 'route'):
+        out = []
+        for c in t.get(k, []):
+            read = [i for i in c.get('read', []) if keep(i)]
+            if read or c.get('goto') or not c.get('read'):   # a step whose every reading was left out goes too
+                out.append(dict(c, read=read) if c.get('read') else c)
+        t[k] = out
+    for k in ('learn', 'prepare'):
+        t[k] = [i for i in t.get(k, []) if keep(i)]
+    t['limits'] = [i if keep(i) else {'text': i.get('text')} for i in t.get('limits', [])]
+    return t
+
+
 def library_links(lang):
     """library-data/topic-links.json, written by tools/add_documents.py: readings in this language that were added to
     the library afterwards, each tied to the page of the document that matched its search words. Same shape as "add"."""
@@ -309,6 +335,7 @@ def topics_resolved(lang=None):
         if table:
             t = add_readings(dict(t), table.get('add', {}).get(t['id']))
             t = add_readings(t, linked.get(t['id']))
+            t = hide_readings(t, table.get('hide', []))
         else:
             t = dict(t)
         t['gaps'] = gaps.get(t['id'], {})

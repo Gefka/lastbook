@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "hurt",
+  "choice": "closing",
+  "doc": "med-443ae5cfaa6ecc68",
+  "page": 14,
+  "label": "Soigner une plaie et quand la refermer",
+  "note": "Garder les plaies propres et couvertes, changer les pansements, quelles plaies laisser ouvertes (dont celles de plus de 12 heures) et lesquelles guérissent mieux fermées."
+ },
+ {
+  "topic": "hurt",
+  "choice": "diarrhea",
+  "doc": "med-8bd4770a63b99cc6",
+  "page": 20,
+  "label": "Signes de déshydratation et quand elle s’aggrave",
+  "note": "Hesperian sur les premiers signes de déshydratation, les signes qu’elle devient dangereuse (dont le test du pli de peau) et pourquoi les jeunes enfants sont particulièrement à risque."
+ },
+ {
+  "topic": "hurt",
+  "choice": "nohelp",
+  "doc": "clinical-fe3d008bfe1dd1a2",
+  "page": 4,
+  "label": "Signes qu’une personne est trop malade pour être soignée à la maison",
+  "note": "Liste de Where There Is No Doctor (2025) des signes de maladie grave qui demandent une aide médicale qualifiée au plus vite."
+ },
+ {
+  "topic": "water",
+  "choice": "boil",
+  "doc": "med-953dfe1df69e0773",
+  "page": 23,
+  "label": "Combien de temps faire bouillir l’eau, et comment améliorer son goût",
+  "note": "Hesperian, New Where There Is No Doctor (2017) : durée d’ébullition à gros bouillons, plus longue en haute montagne, et secouer l’eau refroidie pour le goût. La même page parle de la javel."
+ },
+ {
+  "topic": "water",
+  "choice": "inhome",
+  "doc": "f7ff53bcaae9cc",
+  "page": 12,
+  "label": "Les réserves d’eau cachées de votre logement",
+  "note": "Brochure FEMA/Croix-Rouge (2004) : utiliser l’eau du ballon d’eau chaude, des canalisations et la glace. Ce qu’il ne faut pas boire (réservoir des toilettes, radiateurs, matelas à eau, piscines). Fermer la vanne principale."
+ },
+ {
+  "topic": "water",
+  "choice": "apartment",
+  "doc": "c6155c3ed58c35",
+  "page": 2,
+  "label": "Pourquoi une coupure de courant peut aussi arrêter l’eau et les égouts",
+  "note": "Guide de la protection civile norvégienne (2024) : une panne d’électricité peut empêcher l’eau et les égouts de fonctionner normalement. Conseille d’être prêt à tenir une semaine."
+ },
+ {
+  "topic": "water",
+  "choice": "outside",
+  "doc": "f7ff53bcaae9cc",
+  "page": 12,
+  "label": "Sources d’eau extérieures de secours",
+  "note": "La brochure FEMA/Croix-Rouge (2004) liste pluie, ruisseaux, étangs et sources, celles à éviter, l’eau de mer à distiller, et interdit de boire l’eau de crue."
+ },
+ {
+  "topic": "water",
+  "choice": "river",
+  "doc": "f7ff53bcaae9cc",
+  "page": 12,
+  "label": "Quelle eau extérieure éviter, et l’eau salée",
+  "note": "La brochure FEMA/Croix-Rouge (2004) liste les sources extérieures à traiter d’abord, l’eau à éviter (débris flottants, odeur, couleur sombre), l’eau salée seulement distillée, et jamais l’eau de crue."
+ },
+ {
+  "topic": "water",
+  "choice": "chemical",
+  "doc": "med-ea4055db35ff180d",
+  "page": 29,
+  "label": "Pourquoi filtrer et désinfecter n’enlève pas les produits toxiques",
+  "note": "Hesperian (2012) : décanter ou filtrer, puis désinfecter, ne vise que les germes. Une eau qui contient des produits toxiques n’est jamais sûre pour boire, se laver ou laver le linge."
+ },
+ {
+  "topic": "sanitation",
+  "choice": "diarrhea",
+  "doc": "med-8bd4770a63b99cc6",
+  "page": 20,
+  "label": "Signes de déshydratation et signes d’aggravation",
+  "note": "Hesperian, New Where There Is No Doctor (2017) : premiers signes, signes d’aggravation comme les yeux creux et le test du pli de peau, et la fontanelle chez le bébé."
+ },
+ {
+  "topic": "sanitation",
+  "choice": "floodmess",
+  "doc": "1f738924576334",
+  "page": 9,
+  "label": "Après une inondation : rester en sécurité et en bonne santé",
+  "note": "Guide ouragans de la FEMA (2020) : l’eau de crue peut contenir eaux usées et produits chimiques, équipement de protection, et nettoyer et désinfecter tout ce qui a été mouillé."
+ },
+ {
+  "topic": "shelter",
+  "choice": "cold",
+  "doc": "9681a68ebd07f5",
+  "page": 121,
+  "label": "Se chauffer sans danger pendant une tempête d’hiver",
+  "note": "Annexe CERT 2019 : fermer les pièces inutilisées, jamais de chauffage d’extérieur ou de groupe à l’intérieur, et aération et plein des poêles à pétrole."
+ },
+ {
+  "topic": "shelter",
+  "choice": "smoke",
+  "doc": "ed5bac0a81b009",
+  "page": 32,
+  "label": "Chercher un air propre et protéger sa respiration",
+  "note": "CERT 2019 sur décider de rester ou partir, se couvrir le nez et la bouche, et calfeutrer une pièce intérieure jusqu’à ce que l’air redevienne sain."
+ },
+ {
+  "topic": "shelter",
+  "choice": "damaged",
+  "doc": "cecc1671ae4d02",
+  "page": 31,
+  "label": "Avant de rentrer dans un logement endommagé",
+  "note": "Are You Ready? de la FEMA sur les signes de dégâts structurels, l’odeur de gaz, les appareils mouillés, le câblage et faire inspecter par un professionnel."
+ },
+ {
+  "topic": "shelter",
+  "choice": "inplace",
+  "doc": "ed5bac0a81b009",
+  "page": 33,
+  "label": "Les types de mise à l’abri",
+  "note": "CERT 2019 sur la mise à l’abri sur place, rester chez soi jusqu’à deux semaines, et les centres d’hébergement collectifs."
+ },
+ {
+  "topic": "shelter",
+  "choice": "outdoors",
+  "doc": "5b0efa0b70cb98",
+  "page": 137,
+  "label": "Choisir un lieu d’abri sûr",
+  "note": "Liste du manuel de survie de l’armée américaine (2018) : abri du vent et de la pluie, pas d’arbres morts au-dessus, loin des zones de crue soudaine et de glissement. Écrit pour les soldats."
+ },
+ {
+  "topic": "power",
+  "choice": "batteries-solar",
+  "doc": "cecc1671ae4d02",
+  "page": 14,
+  "label": "Recharge de secours et prudence avec la voiture",
+  "note": "Garder les appareils chargés, avoir une recharge de secours comme un chargeur de voiture, et ne pas laisser tourner une voiture dans un garage ou près de la maison."
+ },
+ {
+  "topic": "power",
+  "choice": "medical",
+  "doc": "e629b2983d95e4",
+  "page": 4,
+  "label": "Croix-Rouge : listez tout ce qui a besoin d’électricité",
+  "note": "Recenser les appareils comme PPC ou fauteuils électriques et les médicaments au frais, et prévoir batterie ou groupe de secours et un lieu où aller."
+ },
+ {
+  "topic": "power",
+  "choice": "apartment",
+  "doc": "9681a68ebd07f5",
+  "page": 58,
+  "label": "Qui reste bloqué en hauteur quand l’ascenseur s’arrête",
+  "note": "Annexes risques CERT (2019), partie ouragans : une personne en fauteuil dans une tour peut se retrouver enfermée quand le courant et l’ascenseur s’arrêtent, et aura besoin de nourriture, d’eau et peut-être de médicaments."
+ },
+ {
+  "topic": "power",
+  "choice": "long-outage",
+  "doc": "e629b2983d95e4",
+  "page": 5,
+  "label": "Prévoir de rester deux semaines chez soi ou de partir",
+  "note": "Préparation de la Croix-Rouge aux longues coupures : où aller si vos sources d’énergie ne tiennent pas, un réseau d’entraide, et des plans pour rester ou partir."
+ },
+ {
+  "topic": "food",
+  "choice": "throwout",
+  "doc": "e4bfed4b6afd6d",
+  "page": 1,
+  "label": "Règles de température et de durée pour les aliments périssables",
+  "note": "Fiche de la FDA (2007) : quels aliments jeter après un temps au-dessus de 4 °C (40 °F), et on ne peut pas se fier à l’aspect ni à l’odeur."
+ },
+ {
+  "topic": "food",
+  "choice": "flood",
+  "doc": "e4bfed4b6afd6d",
+  "page": 2,
+  "label": "Quoi jeter et comment sauver les boîtes fermées après une inondation",
+  "note": "Fiche de la FDA (2007) : quels contenants ne peuvent pas être sauvés, nettoyer et désinfecter boîtes et sachets intacts, et désinfecter la vaisselle."
+ },
+ {
+  "topic": "food",
+  "choice": "cook",
+  "doc": "18bf4604bf28c4",
+  "page": 2,
+  "label": "Évitez le monoxyde de carbone : où placer réchauds, barbecues et groupes",
+  "note": "Fiche coupure de courant FEMA (2023) : groupes, réchauds de camping et barbecues au charbon dehors, à distance des ouvertures, et ne jamais chauffer le logement avec une cuisinière ou un four."
+ },
+ {
+  "topic": "food",
+  "choice": "lowfood",
+  "doc": "f7ff53bcaae9cc",
+  "page": 8,
+  "label": "Quand les réserves baissent, et conseils de nutrition",
+  "note": "Brochure FEMA/Croix-Rouge (2004) : qui ne doit pas être rationné, éviter le salé quand l’eau manque, et conseils pour les boissons et repas de chaque jour."
+ },
+ {
+  "topic": "food",
+  "choice": "special",
+  "doc": "e4bfed4b6afd6d",
+  "page": 1,
+  "label": "Lait infantile quand l’eau n’est peut-être pas sûre",
+  "note": "Fiche de la FDA (2007) : préférer le lait infantile prêt à boire qui ne demande pas d’eau, et préparer la poudre ou le concentré avec de l’eau en bouteille si l’eau du robinet peut être contaminée."
+ },
+ {
+  "topic": "disaster",
+  "choice": "tsunami",
+  "doc": "68b98222512b05",
+  "page": 1,
+  "label": "NWS : sécurité tsunami, signes naturels et alertes officielles",
+  "note": "Gagner tout de suite les hauteurs ou l’intérieur des terres après un fort séisme sur la côte, prévoir d’évacuer à pied, et une alerte levée ne veut pas dire que le danger est passé."
+ },
+ {
+  "topic": "disaster",
+  "choice": "smoke",
+  "doc": "d0fbb2e051cd46",
+  "page": 33,
+  "label": "FEMA : masques N95 contre la fumée des feux de forêt",
+  "note": "Rassembler des masques N95 à l’avance et les porter pour filtrer les particules de l’air que vous respirez."
+ },
+ {
+  "topic": "disaster",
+  "choice": "home-fire",
+  "doc": "255b448d041a65",
+  "page": 9,
+  "label": "Croix-Rouge : sortez et ne rentrez plus",
+  "note": "Ramper bas, toucher les poignées avec le dos de la main, faire signe depuis une fenêtre si vous êtes piégé, ne jamais rentrer."
+ },
+ {
+  "topic": "disaster",
+  "choice": "highrise-fire",
+  "doc": "cae1149a714fc3",
+  "page": 1,
+  "label": "Croix-Rouge : si vous ne pouvez pas atteindre l’escalier de secours",
+  "note": "Fiche de la Croix-Rouge (2014) : si vous êtes piégé, appelez les secours, fermez les portes, suspendez un drap blanc à la fenêtre. Entraînez-vous à rejoindre l’escalier de secours ou un endroit sûr chez vous."
+ },
+ {
+  "topic": "disaster",
+  "choice": "hurricane",
+  "doc": "d0fbb2e051cd46",
+  "page": 15,
+  "label": "FEMA : se protéger quand un ouragan menace",
+  "note": "Fiche FEMA 2024 : évacuer quand on vous le dit, la pièce la plus sûre contre les vents violents, ne pas monter dans des combles fermés en cas de crue, groupes seulement dehors, et dangers après."
+ },
+ {
+  "topic": "disaster",
+  "choice": "tornado",
+  "doc": "d0fbb2e051cd46",
+  "page": 26,
+  "label": "FEMA : en alerte tornade, abritez-vous maintenant",
+  "note": "Fiche FEMA 2024 : pièce refuge ou sous-sol, sinon une petite pièce intérieure au rez-de-chaussée loin des fenêtres, pas sous un pont, et protéger la tête et le cou."
+ },
+ {
+  "topic": "disaster",
+  "choice": "thunderstorm",
+  "doc": "d0fbb2e051cd46",
+  "page": 25,
+  "label": "FEMA : se protéger quand un orage menace",
+  "note": "Fiche FEMA 2024 : rentrer dès que le tonnerre gronde, éviter l’eau courante et le téléphone fixe, s’abriter dans une voiture à toit et côtés en métal si besoin, et routes inondées."
+ },
+ {
+  "topic": "disaster",
+  "choice": "avalanche",
+  "doc": "d0fbb2e051cd46",
+  "page": 5,
+  "label": "FEMA : se protéger quand une avalanche menace",
+  "note": "Fiche FEMA 2024 : signes de danger accru comme des avalanches récentes et des fissures qui se propagent, pentes de plus de 30 degrés, appeler les secours puis chercher un partenaire enseveli, et traiter l’hypothermie."
+ },
+ {
+  "topic": "disaster",
+  "choice": "landslide",
+  "doc": "d0fbb2e051cd46",
+  "page": 16,
+  "label": "FEMA : en alerte glissement de terrain, abritez-vous tout de suite",
+  "note": "Fiche FEMA 2024 : ce que sont un glissement de terrain et une coulée de boue, qui arrivent avec peu ou pas de signes, et en alerte : évacuer tôt, écouter les alertes, guetter les signes et les crues."
+ },
+ {
+  "topic": "disaster",
+  "choice": "volcano",
+  "doc": "d0fbb2e051cd46",
+  "page": 30,
+  "label": "FEMA : en alerte volcan",
+  "note": "Fiche FEMA 2024 : suivre les consignes d’évacuation ou de mise à l’abri, évacuer tôt si on le conseille, éviter les zones en aval de l’éruption, se protéger des chutes de cendres, et ne pas rouler sous de fortes chutes de cendres."
+ },
+ {
+  "topic": "disaster",
+  "choice": "no-car",
+  "doc": "cecc1671ae4d02",
+  "page": 20,
+  "label": "Are You Ready : prévoir une évacuation sans voiture",
+  "note": "Guide Are You Ready? de la FEMA (2020) : organiser le transport avec famille, amis ou commune si vous n’avez pas de voiture, et prendre des nouvelles des voisins qui auraient besoin d’être emmenés."
+ },
+ {
+  "topic": "disaster",
+  "choice": "explosion",
+  "doc": "ed5bac0a81b009",
+  "page": 237,
+  "label": "CERT : blessures par explosion et deuxième attaque",
+  "note": "Manuel CERT 2019, écrit pour des bénévoles formés : les blessures causées par les explosions, et pourquoi s’éloigner du danger car une deuxième attaque peut viser ceux qui aident."
+ },
+ {
+  "topic": "disaster",
+  "choice": "nuclear-explosion",
+  "doc": "d0fbb2e051cd46",
+  "page": 20,
+  "label": "FEMA : rentrez, restez à l’intérieur, restez à l’écoute",
+  "note": "Fiche FEMA 2024 : éclair, souffle, chaleur et retombées d’une explosion nucléaire, pourquoi les retombées mettent souvent plus de 15 minutes à arriver, et rester à l’intérieur 24 heures."
+ },
+ {
+  "topic": "comms",
+  "choice": "phones-down",
+  "doc": "d0fbb2e051cd46",
+  "page": 29,
+  "label": "FEMA : gardez les appels pour les urgences, envoyez des SMS",
+  "note": "La fiche FEMA 2024 rappelle que les réseaux téléphoniques sont souvent coupés ou saturés après une catastrophe et conseille SMS ou réseaux sociaux pour joindre sa famille."
+ },
+ {
+  "topic": "comms",
+  "choice": "ham",
+  "doc": "a922465bee681e",
+  "page": 18,
+  "label": "ARRL : utiliser sa licence au service des secours",
+  "note": "Comment les radioamateurs licenciés rejoignent les groupes de communication d’urgence (ARES) et les formations d’urgence de l’ARRL."
+ },
+ {
+  "topic": "comms",
+  "choice": "frequencies",
+  "doc": "4bd70335aa10ef",
+  "page": 3,
+  "label": "Fréquences de la radio météo NOAA",
+  "note": "Les sept fréquences de la radio météo de 162,400 à 162,550 MHz et la portée de chacune."
+ },
+ {
+  "topic": "comms",
+  "choice": "local-radio",
+  "doc": "4f6b406c191181",
+  "page": 47,
+  "label": "Radios FRS et GMRS pour le quartier",
+  "note": "Manuel ARES (2015) : règles de licence, confusion des numéros de canaux selon les marques, piles alcalines de secours et test de couverture. La durée de licence GMRS indiquée peut être dépassée."
+ },
+ {
+  "topic": "comms",
+  "choice": "navigate",
+  "doc": "bf9e99715ecdde",
+  "page": 1,
+  "label": "USGS : s’orienter avec une carte et une boussole",
+  "note": "Échelle, symboles, azimuts, et pourquoi la boussole indique le nord magnétique et non le nord géographique."
+ },
+ {
+  "topic": "comms",
+  "choice": "signal",
+  "doc": "d0fbb2e051cd46",
+  "page": 9,
+  "label": "Coincé après un séisme : SMS, coups, sifflet",
+  "note": "FEMA : envoyer un SMS ou taper sur un tuyau ou un mur, se couvrir la bouche, et siffler plutôt que crier."
+ },
+ {
+  "topic": "preserve",
+  "choice": "method",
+  "doc": "31a7235cab119ccb",
+  "page": 8,
+  "label": "L’acidité de l’aliment décide : autoclave ou bain-marie",
+  "note": "USDA Complete Guide to Home Canning (2015), guide 1 : aliments peu acides ou acides, tomates et figues, et pourquoi les aliments peu acides demandent des températures plus élevées."
+ }
+]

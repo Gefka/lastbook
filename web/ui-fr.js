@@ -221,6 +221,7 @@ Object.assign(LB_UI_FR, {
   "Go to Videos": "Aller aux vidéos",
   "Go to my area": "Aller dans mon secteur",
   "Government guidance": "Consignes officielles",
+  "Machine translation (AI): check the original": "Traduction automatique (IA) : vérifiez l’original",
   "Hand pumps & water wells (untested water)": "Pompes à main et puits (eau non contrôlée)",
   "Hardware stores": "Quincailleries et bricolage",
   "Has a transcript": "Avec transcription",

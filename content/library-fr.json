@@ -486,5 +486,443 @@
   "category": "medical",
   "collection": "Documents en français",
   "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ecolotheque-calendrier-cultures-potageres.pdf",
+  "title": "Calendrier des cultures potagères",
+  "publisher": "Écolothèque, Montpellier Méditerranée Métropole",
+  "source_url": "https://www.ecolotheque.montpellier3m.fr/sites/default/files/documents/Calendrier%20des%20cultures%20potag%C3%A8res.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "semis plantation récolte mois",
+    "label": "Calendrier des semis et plantations en climat méditerranéen",
+    "choice": "when-to-plant",
+    "note": "Mois par mois, quand semer, planter et récolter chaque légume sur le littoral méditerranéen."
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "semis plantation récolte mois",
+    "label": "Calendrier du potager méditerranéen",
+    "step": 1
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ecolotheque-semer-legumes-printemps-ete.pdf",
+  "title": "Points clés : semer les légumes de printemps et d’été",
+  "publisher": "Écolothèque, Montpellier Méditerranée Métropole",
+  "source_url": "https://www.ecolotheque.montpellier3m.fr/sites/default/files/documents/Points%20cl%C3%A9s%20-%20Semer%20les%20l%C3%A9gumes%20de%20printemps%20et%20d%27%C3%A9t%C3%A9.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "semer printemps été",
+    "label": "Semer les légumes de printemps et d’été",
+    "choice": "when-to-plant"
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "semer printemps été",
+    "label": "Réussir les semis de printemps et d’été",
+    "step": 1
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ecolotheque-semis-et-rempotage.pdf",
+  "title": "Points clés : semis et rempotage",
+  "publisher": "Écolothèque, Montpellier Méditerranée Métropole",
+  "source_url": "https://ecolotheque.montpellier3m.fr/sites/ecolotheque/files/telechargement/fichier/Fiche%20points%20cl%C3%A9s-%20semis%20et%20rempotage.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "semis godets rempotage",
+    "label": "Semer en godets et rempoter",
+    "in": "prepare"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ecolotheque-petits-jardins-saugrenus.pdf",
+  "title": "Petits jardins saugrenus : cultiver dans de petits espaces",
+  "publisher": "Écolothèque, Montpellier Méditerranée Métropole",
+  "source_url": "https://old-ecolotheque.montpellier3m.fr/sites/ecolotheque/files/telechargement/fichier/Petits%20Jardins%20Saugrenus%20-%20Support%20de%20formation.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "pot bac balcon contenant",
+    "label": "Cultiver en pots et en bacs sur un balcon",
+    "choice": "small-space"
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "pot bac contenant",
+    "label": "Commencer par quelques pots ou un petit bac",
+    "step": 0
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/arpe-paca-jardiner-sans-pesticides.pdf",
+  "title": "Jardiner sans pesticides",
+  "publisher": "ARPE PACA (Agence régionale pour l’environnement)",
+  "source_url": "https://draaf.paca.agriculture.gouv.fr/IMG/pdf/20121129_livretARPEjardiner_cle097eb2.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "auxiliaires ravageurs pucerons limaces",
+    "label": "Reconnaître ravageurs et auxiliaires",
+    "choice": "bugs"
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "auxiliaires ravageurs prévention",
+    "label": "Protéger le potager sans pesticides",
+    "step": 5
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/arpe-paca-livret-jardin-mediterraneen.pdf",
+  "title": "Le jardin méditerranéen",
+  "publisher": "ARPE PACA (Agence régionale pour l’environnement)",
+  "source_url": "https://callian.fr/wp-content/uploads/2024/10/6C5_ARPE_livret-jardin-med.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "arrosage paillage eau sécheresse",
+    "label": "Arroser moins en climat méditerranéen : paillage et arrosage",
+    "step": 3
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ademe-reussir-son-compost.pdf",
+  "title": "Réussir son compost",
+  "publisher": "ADEME",
+  "source_url": "https://librairie.ademe.fr/ged/6991/guide-reussir-compost.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "compost composteur",
+    "label": "Faire son compost",
+    "step": 2
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "composteur installer",
+    "label": "Installer un composteur",
+    "in": "prepare"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ademe-jardiner-au-naturel.pdf",
+  "title": "Jardiner au naturel",
+  "publisher": "ADEME",
+  "source_url": "https://librairie.ademe.fr/ged/9058/guide-jardiner-naturel.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "jardiner naturel",
+    "label": "Le guide de l’ADEME pour jardiner au naturel",
+    "in": "learn"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/rsp-guide-semences-potageres-2022.pdf",
+  "title": "Guide de production de semences potagères",
+  "publisher": "Réseau Semences Paysannes",
+  "source_url": "https://ressources.semencespaysannes.org/docs/guide_semences_potageres-2022-vf.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "facilité production semences autogame allogame",
+    "label": "Quels légumes sont faciles à reproduire",
+    "choice": "save-seed"
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "récolte tri conservation semences",
+    "label": "Récolter, trier et conserver ses semences",
+    "step": 6
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/sanisol-potager-sol-pollue.pdf",
+  "title": "SANISOL : cultiver un potager sur un sol pollué",
+  "publisher": "Service public de Wallonie (Belgique)",
+  "source_url": "https://environnement.sante.wallonie.be/files/document%20pdf/Sanisol/Brochure%20SANISOL.pdf",
+  "category": "food",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "sol pollué potager recommandations",
+    "label": "Mon sol est-il pollué ? Les bons gestes au potager",
+    "choice": "soil-unknown"
+   },
+   {
+    "lang": "fr",
+    "topic": "grow",
+    "find": "pollution sol analyse",
+    "label": "Vérifier son sol avant de cultiver",
+    "step": 2
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/cd13-lutter-contre-les-feux-de-foret.pdf",
+  "title": "Lutter contre les feux de forêt",
+  "publisher": "Département des Bouches-du-Rhône",
+  "source_url": "https://departement13.fr/sites/default/files/media/downloads/lutter_contre_les_feux_de_foret-a5_2024_pap.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "feu forêt comportement face incendie",
+    "label": "Face à un feu de forêt : les bons réflexes",
+    "choice": "wildfire"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/var-debroussailler.pdf",
+  "title": "Débroussailler pour se protéger du feu de forêt",
+  "publisher": "Préfecture du Var",
+  "source_url": "https://www.var.gouv.fr/index.php/contenu/telechargement/5477/71846/file/debroussailler_var_feu_foret.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "débroussaillement obligation 50 mètres",
+    "label": "Le débroussaillement obligatoire autour de la maison",
+    "choice": "wildfire"
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "débroussaillement",
+    "label": "Débroussailler autour de chez soi",
+    "choice": "flood-fire"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/bdr-autodiagnostic-feu.pdf",
+  "title": "Autodiagnostic : ma maison face au feu de forêt",
+  "publisher": "Préfecture des Bouches-du-Rhône",
+  "source_url": "https://www.bouches-du-rhone.gouv.fr/contenu/telechargement/55047/396431/file/autodiagnostic_FINAL.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "maison feu diagnostic",
+    "label": "Tester la résistance de sa maison au feu",
+    "in": "prepare"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/paca-pluies-intenses-8-bons-comportements.pdf",
+  "title": "Pluies intenses : les 8 bons comportements",
+  "publisher": "DREAL PACA, Ministère de la Transition écologique",
+  "source_url": "https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/2-affiche_8_bons_comportements.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "pluie inondation comportements",
+    "label": "Pluies méditerranéennes intenses : les 8 bons comportements",
+    "choice": "flood"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/paca-arcmed-citoyens.pdf",
+  "title": "Pluies intenses sur l’arc méditerranéen : les bons réflexes",
+  "publisher": "DREAL PACA, Ministère de la Transition écologique",
+  "source_url": "https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/plaquette_arcmed_citoyens_-_2018-01-29.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "vigilance orange rouge inondation",
+    "label": "Vigilance pluie-inondation : que faire",
+    "choice": "flood"
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "inondation zone inondable",
+    "label": "Savoir si l’on habite en zone inondable",
+    "choice": "flood-fire"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/paca-inondation-voiture.pdf",
+  "title": "Inondation : ne prenez pas la voiture",
+  "publisher": "DREAL PACA, Ministère de la Transition écologique",
+  "source_url": "https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/flyer_inondation_voiture.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "voiture eau",
+    "label": "En voiture face à une route inondée",
+    "choice": "flood"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/ddrm06-risque-sismique.pdf",
+  "title": "Le risque sismique dans les Alpes-Maritimes (DDRM)",
+  "publisher": "Préfecture des Alpes-Maritimes",
+  "source_url": "https://www.alpes-maritimes.gouv.fr/index.php/contenu/telechargement/40394/302310/file/DDRM06%20Partie%207%20-%20Risque%20sismique.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "consignes pendant séisme abriter",
+    "label": "Pendant un séisme : les consignes",
+    "choice": "earthquake-now"
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "séisme sismicité zone",
+    "label": "Le risque sismique sur la Côte d’Azur",
+    "choice": "quake"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/sismoazur-risque-sismique-cote-azur.pdf",
+  "title": "Le risque sismique sur la Côte d’Azur",
+  "publisher": "Observatoire de la Côte d’Azur",
+  "source_url": "https://sismoazur.oca.eu/static/doc/risq-sismiq_coteAzur.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "faille séisme Ligure Nice",
+    "label": "Failles et séismes historiques de la Côte d’Azur",
+    "choice": "quake"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/bons-reflexes-seisme.pdf",
+  "title": "Séisme : les bons réflexes",
+  "publisher": "DREAL Normandie, Ministère de la Transition écologique",
+  "source_url": "https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/bons_reflexes_c_seisme_a4-hd.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "pendant séisme",
+    "label": "Séisme : les bons réflexes",
+    "choice": "earthquake-now"
+   },
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "après secousse gaz électricité",
+    "label": "Après la secousse",
+    "choice": "earthquake-after"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/paca/isere-psc1.pdf",
+  "title": "Prévention et secours civiques de niveau 1 (PSC1)",
+  "publisher": "Préfecture de l’Isère",
+  "source_url": "https://www.isere.gouv.fr/contenu/telechargement/4798/31966/file/PSC%201.pdf",
+  "category": "medical",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "find": "premiers secours",
+    "label": "Les gestes du PSC1, la formation française aux premiers secours",
+    "in": "learn"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
  }
 ]
