@@ -263,6 +263,12 @@ class Both:
         self.assertEqual(json.loads(file.read_bytes()), {'language': 'nl'})
         self.assertEqual(json.loads(call(b, 'GET', B.ui_language.ROUTE, key).body), {'language': 'nl'})
 
+    def test_french_can_be_saved(self):
+        file, b, key = self.language_bridge()
+        self.assertEqual(call(b, 'POST', B.ui_language.ROUTE, key, b'{"language":"fr"}').status, 200)
+        self.assertEqual(json.loads(file.read_bytes()), {'language': 'fr'})
+        self.assertEqual(json.loads(call(b, 'GET', B.ui_language.ROUTE, key).body), {'language': 'fr'})
+
     def test_vietnamese_can_be_saved(self):
         file, b, key = self.language_bridge()
         self.assertEqual(call(b, 'POST', B.ui_language.ROUTE, key, b'{"language":"vi"}').status, 200)

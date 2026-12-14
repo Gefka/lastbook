@@ -225,6 +225,43 @@ class DutchWording(unittest.TestCase):
         self.assertLessEqual(same, {'nav.chat', 'nav.video', 'search.filter'})
 
 
+class FrenchWording(unittest.TestCase):
+    """The fr catalogue keeps the conventions in docs/i18n.md#french-fr: formal "vous" throughout, "Configurer" for
+    Setup and "Paramètres" for Settings, "région" for a state or region, and French spacing before a colon."""
+
+    @classmethod
+    def setUpClass(cls):
+        load = lambda name: json.loads((ROOT / 'translations' / 'desktop' / name).read_text(encoding='utf-8'))
+        cls.en, cls.fr = load('en.json'), load('fr.json')
+        cls.texts = [x for v in cls.fr.values() for x in (v.values() if isinstance(v, dict) else [v])]
+
+    def test_formal_address_only(self):
+        import re
+        everything = ' '.join(self.texts)
+        informal = re.findall(r"\b(tu|toi|ton|ta|tes|t’)\b", everything, flags=re.IGNORECASE)
+        self.assertEqual(informal, [])
+        self.assertIn('vous', everything)
+
+    def test_setup_and_settings_are_different_words(self):
+        self.assertEqual(self.fr['setup.title'], 'Configurer Lastbook')
+        self.assertEqual(self.fr['nav.settings'], 'Paramètres')
+        self.assertIn('Configuration et Paramètres', self.fr['language.preview'])
+
+    def test_everyday_words_and_formatting(self):
+        self.assertIn('cet ordinateur', self.fr['setup.loading'])
+        self.assertIn('région', self.fr['setup.chooseIntro'])          # not "État": the prompt covers any region
+        self.assertIn('sans internet', self.fr['setup.chooseIntro'])
+        everything = ' '.join(self.texts)
+        self.assertNotIn(' …', everything)                               # no space before an ellipsis
+        self.assertNotIn("'", everything)                                # the typographic apostrophe, as English uses
+        self.assertNotIn(' :', everything)                               # a colon takes a no-break space, not a plain one
+        self.assertNotIn('\u00a0', everything.replace('\u00a0:', ''))   # and the no-break space only there
+
+    def test_no_message_is_left_in_english(self):
+        same = {key for key in self.fr if self.fr[key] == self.en[key]}
+        self.assertLessEqual(same, {'nav.guides', 'contribute.github'})
+
+
 class SpanishWording(unittest.TestCase):
     """The shipped es-419 catalogue keeps the terms docs/i18n.md#sample-locale-wording-es-419 asks for."""
 
