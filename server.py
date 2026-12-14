@@ -110,6 +110,9 @@ TRUST = [  # (pattern on publisher+collection, label shown to people, ranking we
     (r'World Health|WHO\b|ICRC|IFRC|Red Cross|Médecins|MSF|UNICEF|Sphere|St John Ambulance|CAWST', 'International health & humanitarian guidance', 1.5),
     (r'Hesperian|Where There Is No|Where Women|Book for Midwives|Community Guide to Environmental|Health Actions|Workers\' Guide', 'Hesperian community health guide', 1.45),
     (r'FEMA|Ready\.gov|CDC|Centers for Disease|EPA|Environmental Protection|NOAA|National Weather|USDA|Food Safety|National Park|USGS|Department|Agency|U\.S\.|US Army|Army|Navy|Census|NIOSH|OSHA|NASA|FAA|Cal OES|California|County of|City of', 'Government guidance', 1.4),
+    # French-language publishers (tools/add_documents.py, content/library-fr.json).
+    (r'Croix-Rouge|Organisation mondiale de la santé|\bOMS\b', 'International health & humanitarian guidance', 1.5),
+    (r'Ministère|Santé publique France|SGDSN|Sécurité civile|Gouvernement|Géorisques|MAPAQ|Québec', 'Government guidance', 1.4),
     (r'National Center for Home Food Preservation|Extension|University|UC |College|Agricultural|Food Hero|UWyo', 'University / extension service', 1.35),
     (r'MIT|OpenStax|OpenCourseWare|NIST', 'Course or textbook', 1.1),
     (r'Kiwix|Wikipedia|Wikibooks|Appropedia|MDWiki', 'Community-written encyclopedia', 1.0),
@@ -261,6 +264,22 @@ def translate_topic(t, table):
     return out
 
 
+def add_readings(t, extra):
+    """Readings in the guide's language go first: extra = {"choices": {choice id: [items]}, "route": {step index: [items]},
+    "learn": [items], "prepare": [items]}. An item whose document is not in this library is hidden like any other."""
+    if not extra:
+        return t
+    for k in ('choices', 'route'):
+        more = extra.get(k) or {}
+        if more:
+            t[k] = [dict(c, read=list(more.get(c.get('id') if k == 'choices' else str(n), [])) + list(c.get('read', [])))
+                    for n, c in enumerate(t.get(k, []))]
+    for k in ('learn', 'prepare'):
+        if extra.get(k):
+            t[k] = list(extra[k]) + list(t.get(k, []))
+    return t
+
+
 def topics_resolved(lang=None):
     res = []
     table = topic_strings(lang)
@@ -277,7 +296,7 @@ def topics_resolved(lang=None):
         return step.get('goto') or step['read'] or not step['had']
 
     for t in topics():
-        t = dict(t)
+        t = add_readings(dict(t), table.get('add', {}).get(t['id'])) if table else dict(t)
         t['gaps'] = gaps.get(t['id'], {})
         for k in ('prepare', 'learn'):
             t[k] = here(t.get(k, []))
