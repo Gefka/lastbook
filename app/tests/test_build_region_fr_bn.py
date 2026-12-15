@@ -388,6 +388,11 @@ class CheckTests(unittest.TestCase):
 
 
 class SourceTests(unittest.TestCase):
+    def test_geofabrik_geopackage_is_in_the_region_directory(self):
+        name = 'basse-normandie-latest-free.gpkg.zip'
+        urls = {s['file']: s['url'] for s in builder.sources()}
+        self.assertEqual(urls[name], f'https://download.geofabrik.de/europe/france/basse-normandie/{name}')
+
     def test_dated_archives_are_pinned(self):
         """The IGN editions are dated, so each has the checksum fetch and build require; the rest are recorded."""
         sources = builder.sources()

@@ -85,7 +85,8 @@ def ign(product, name, sha256):
 
 def sources():
     out = [
-        {'file': 'basse-normandie-latest-free.gpkg.zip', 'url': f'{GEOFABRIK}/france/basse-normandie-latest-free.gpkg.zip',
+        {'file': 'basse-normandie-latest-free.gpkg.zip',
+         'url': f'{GEOFABRIK}/france/basse-normandie/basse-normandie-latest-free.gpkg.zip',
          'licence': ODBL, 'attribution': '© OpenStreetMap contributors'},
         {'file': 'basse-normandie-latest.osm.pbf', 'url': f'{GEOFABRIK}/france/basse-normandie-latest.osm.pbf',
          'licence': ODBL, 'attribution': '© OpenStreetMap contributors'},
