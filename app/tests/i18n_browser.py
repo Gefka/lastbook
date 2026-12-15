@@ -594,11 +594,11 @@ class Browser(unittest.TestCase):
     def test_a_remembered_value_that_is_not_a_supported_language_is_ignored(self):
         self.configure_setup(current=DATA)
         with serve(server, self.language_file) as (origin, http), self.page(origin, http) as page:
-            page.add_init_script("localStorage.setItem('lastbook.ui-language', 'fr')")
+            page.add_init_script("localStorage.setItem('lastbook.ui-language', 'ja')")
             with delay_language_reply(http, 'GET') as (arrived, release):
                 page.goto(origin + '/#/guides', wait_until='commit')
                 self.assertTrue(arrived.wait(5))
-                expect(page.locator('.side').get_by_role('link', name='Guides')).to_be_visible()
+                expect(page.locator('.side').get_by_role('link', name='Map', exact=True)).to_be_visible()
                 release.set()
 
     def test_a_hung_read_or_save_times_out_and_the_selector_recovers(self):
