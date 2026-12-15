@@ -113,7 +113,7 @@ TRUST = [  # (pattern on publisher+collection, label shown to people, ranking we
     (r'FEMA|Ready\.gov|CDC|Centers for Disease|EPA|Environmental Protection|NOAA|National Weather|USDA|Food Safety|National Park|USGS|Department|Agency|U\.S\.|US Army|Army|Navy|Census|NIOSH|OSHA|NASA|FAA|Cal OES|California|County of|City of', 'Government guidance', 1.4),
     # French-language publishers (tools/add_documents.py, content/library-fr.json).
     (r'Croix-Rouge|Organisation mondiale de la santé|\bOMS\b', 'International health & humanitarian guidance', 1.5),
-    (r'Ministère|Santé publique France|SGDSN|Sécurité civile|Gouvernement|Géorisques|MAPAQ|Québec|Préfecture|Département|DREAL|ADEME|Wallonie|ARPE|Métropole', 'Government guidance', 1.4),
+    (r'Ministère|Santé publique France|SGDSN|Sécurité civile|Gouvernement|Géorisques|MAPAQ|Québec|Préfecture|Département|DREAL|ADEME|Wallonie|ARPE|Métropole|Ville de|IGN|swisstopo|Autorité de sûreté', 'Government guidance', 1.4),
     (r'Observatoire|INRAE|Université', 'University / extension service', 1.35),
     (r'National Center for Home Food Preservation|Extension|University|UC |College|Agricultural|Food Hero|UWyo', 'University / extension service', 1.35),
     (r'MIT|OpenStax|OpenCourseWare|NIST', 'Course or textbook', 1.1),
@@ -284,7 +284,7 @@ def add_readings(t, extra):
 
 def hide_readings(t, hidden):
     """Readings that only make sense where the guide was written (a county's planting chart, say) are left out in a
-    language edition made for another country. hidden: doc ids, prefixes ending in *, or "topic:choice" for a whole
+    language edition made for another country. hidden: doc or zim ids, "doc@page", prefixes ending in *, or "topic:choice" for a whole
     choice that does not happen there (volcanoes in mainland France, say)."""
     if not hidden:
         return t
@@ -294,9 +294,9 @@ def hide_readings(t, hidden):
     exact = {h for h in hidden if not h.endswith('*')}
     starts = tuple(h[:-1] for h in hidden if h.endswith('*'))
 
-    def keep(i):
-        d = i.get('doc') or ''
-        return not d or (d not in exact and not (starts and d.startswith(starts)))
+    def keep(i):   # "doc@page" leaves out one page of a document that is otherwise kept
+        d = i.get('doc') or i.get('zim') or ''
+        return not d or (d not in exact and f"{d}@{i.get('page')}" not in exact and not (starts and d.startswith(starts)))
     for k in ('choices', 'route'):
         out = []
         for c in t.get(k, []):
@@ -306,7 +306,7 @@ def hide_readings(t, hidden):
         t[k] = out
     for k in ('learn', 'prepare'):
         t[k] = [i for i in t.get(k, []) if keep(i)]
-    t['limits'] = [i if keep(i) else {'text': i.get('text')} for i in t.get('limits', [])]
+    t['limits'] = [i for i in t.get('limits', []) if keep(i)]   # a warning about a left-out source (a US licence) goes too
     return t
 
 

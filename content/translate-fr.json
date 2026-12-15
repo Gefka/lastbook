@@ -313,30 +313,6 @@
  },
  {
   "topic": "comms",
-  "choice": "ham",
-  "doc": "a922465bee681e",
-  "page": 18,
-  "label": "ARRL : utiliser sa licence au service des secours",
-  "note": "Comment les radioamateurs licenciés rejoignent les groupes de communication d’urgence (ARES) et les formations d’urgence de l’ARRL."
- },
- {
-  "topic": "comms",
-  "choice": "frequencies",
-  "doc": "4bd70335aa10ef",
-  "page": 3,
-  "label": "Fréquences de la radio météo NOAA",
-  "note": "Les sept fréquences de la radio météo de 162,400 à 162,550 MHz et la portée de chacune."
- },
- {
-  "topic": "comms",
-  "choice": "local-radio",
-  "doc": "4f6b406c191181",
-  "page": 47,
-  "label": "Radios FRS et GMRS pour le quartier",
-  "note": "Manuel ARES (2015) : règles de licence, confusion des numéros de canaux selon les marques, piles alcalines de secours et test de couverture. La durée de licence GMRS indiquée peut être dépassée."
- },
- {
-  "topic": "comms",
   "choice": "navigate",
   "doc": "bf9e99715ecdde",
   "page": 1,

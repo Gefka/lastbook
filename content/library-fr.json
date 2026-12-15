@@ -930,5 +930,270 @@
   ],
   "collection": "Documents en français",
   "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/oise-alerte-a-la-population.pdf",
+  "title": "L’alerte à la population : sirènes, FR-Alert et bons réflexes",
+  "publisher": "Préfecture de l’Oise",
+  "source_url": "https://oise.gouv.fr/contenu/telechargement/69153/419437/file/Plaquette%20alerte%20%C3%A0%20la%20population.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "sirène signal national FR-Alert radio",
+    "label": "Le signal d’alerte, FR-Alert et la radio : comment l’alerte arrive",
+    "choice": "alerts-radio"
+   },
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "mise à l’abri sirène",
+    "label": "Entendre la sirène : se mettre à l’abri",
+    "choice": "shelter-in-place"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ref-guide-radioamateur.pdf",
+  "title": "Guide du radioamateur",
+  "publisher": "REF (Réseau des émetteurs français)",
+  "source_url": "https://f8khr.r-e-f.org/images/Doc-REF_guide_radioamateur",
+  "category": "comms",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "certificat examen ANFR indicatif",
+    "label": "Devenir radioamateur en France : examen et indicatif",
+    "choice": "ham"
+   },
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "bandes fréquences",
+    "label": "Les bandes amateur en France",
+    "choice": "frequencies"
+   },
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "radioamateur",
+    "label": "Le guide du radioamateur du REF",
+    "in": "learn"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/adrasec49-presentation.pdf",
+  "title": "Les ADRASEC : radioamateurs au service de la sécurité civile",
+  "publisher": "ADRASEC 49, FNRASEC",
+  "source_url": "https://arml.r-e-f.org/pdf/adrasec49/PresentationADRASEC49.pdf",
+  "category": "comms",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "ADRASEC sécurité civile",
+    "label": "Les ADRASEC, l’équivalent français de l’ARES",
+    "choice": "ham"
+   },
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "ADRASEC",
+    "label": "Rejoindre l’ADRASEC de son département",
+    "in": "prepare"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ign-tuto-boussole.pdf",
+  "title": "Tutoriel : se servir d’une boussole avec précision",
+  "publisher": "IGN (Institut national de l’information géographique et forestière)",
+  "source_url": "https://www.ign.fr/publications-de-l-ign/institut/Ressources_pedagogiques/orientation/tuto_boussole_precision.pdf",
+  "category": "comms",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "boussole azimut",
+    "label": "Prendre et suivre un azimut à la boussole",
+    "choice": "navigate"
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "boussole carte",
+    "label": "Utiliser la boussole avec une carte IGN",
+    "choice": "maps"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/sportsdenature-savoir-s-orienter.pdf",
+  "title": "Savoir s’orienter",
+  "publisher": "Pôle ressources national sports de nature, Ministère des Sports",
+  "source_url": "https://www.sportsdenature.gouv.fr/data/userfiles/cms/multisport/Savoir%20s%20orienter-D%C3%A9velopper%20la%20pratique%20multisport%20de%20nature%20chez%20les%20jeunes-PRNSN.pdf",
+  "category": "comms",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "lire carte légende échelle courbes",
+    "label": "Lire une carte : échelle, légende, courbes de niveau",
+    "choice": "maps"
+   },
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "orienter carte",
+    "label": "S’orienter avec une carte et une boussole",
+    "in": "learn"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/swisstopo-lire-une-carte.pdf",
+  "title": "Lire une carte",
+  "publisher": "swisstopo, Office fédéral de topographie (Suisse)",
+  "source_url": "https://www.swisstopo.admin.ch/dam/fr/sd-web/LQOiovlrcX-c/Broschuere_Kartenlesen_Internet_2025_F.pdf",
+  "category": "comms",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "courbes de niveau relief",
+    "label": "Comprendre le relief et les courbes de niveau",
+    "choice": "maps"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ffme-fiche-alerte.pdf",
+  "title": "Fiche alerte : donner l’alerte en montagne",
+  "publisher": "FFME (Fédération française de la montagne et de l’escalade)",
+  "source_url": "https://www.ffme.fr/wp-content/uploads/2019/06/fiche-alerte.pdf",
+  "category": "comms",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "find": "signal hélicoptère alerte secours",
+    "label": "Donner l’alerte et se signaler aux secours",
+    "choice": "signal"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/cannes-livret-tsunami-2018.pdf",
+  "title": "Livret tsunami de Cannes",
+  "publisher": "Ville de Cannes et DREAL PACA",
+  "source_url": "https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/livret_tsunami_cannes-2018_vf.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "tsunami consignes évacuer",
+    "label": "Tsunami en Méditerranée : les consignes",
+    "choice": "tsunami"
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "find": "tsunami zone côte",
+    "label": "Le risque tsunami sur la Côte d’Azur",
+    "choice": "coast"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/po-affiche-consignes-tsunami.pdf",
+  "title": "Consignes en cas de tsunami",
+  "publisher": "Préfecture des Pyrénées-Orientales",
+  "source_url": "https://www.pyrenees-orientales.gouv.fr/index.php/contenu/telechargement/27364/199733/file/affiche%20consignes%20tsunami%20sans%20kit.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "tsunami",
+    "label": "Tsunami : les bons réflexes en une page",
+    "choice": "tsunami"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/edf-iode-depliant.pdf",
+  "title": "Comprimés d’iode : pourquoi et quand les prendre",
+  "publisher": "EDF et Autorité de sûreté nucléaire",
+  "source_url": "https://edf.fr/sites/groupe/files/2024-09/EDF_IODE_depliant_leaflet_4_volets%20HD.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "iode comprimé prise",
+    "label": "Les comprimés d’iode, seulement sur ordre du préfet",
+    "choice": "shelter-in-place"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ahp-6-reflexes.pdf",
+  "title": "6 réflexes pour bien réagir (accident nucléaire, Cadarache)",
+  "publisher": "Préfecture des Alpes-de-Haute-Provence",
+  "source_url": "https://www.alpes-de-haute-provence.gouv.fr/contenu/telechargement/32443/181713/file/6%20r%C3%A9flexes%20pour%20bien%20r%C3%A9agir_220925_071419.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "réflexes abri écouter radio",
+    "label": "Accident nucléaire : les 6 réflexes",
+    "choice": "shelter-in-place"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ddrm06-risque-industriel.pdf",
+  "title": "Le risque industriel dans les Alpes-Maritimes (DDRM)",
+  "publisher": "Préfecture des Alpes-Maritimes",
+  "source_url": "https://www.alpes-maritimes.gouv.fr/index.php/contenu/telechargement/40402/302342/file/DDRM06%20Partie%2014%20-%20Risque%20industriel.pdf",
+  "category": "disaster",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "find": "consignes accident industriel",
+    "label": "Accident industriel : les consignes",
+    "choice": "explosion"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
  }
 ]
