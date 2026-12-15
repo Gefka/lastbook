@@ -79,10 +79,30 @@ def excluded_videos():
     return _excl['ids']
 
 
+_vfr = {'mtime': None, 'data': {}}
+
+
+def videos_fr():
+    """library-data/videos-fr.json, written by tools/add_video_translations.py: French titles and machine-translated
+    transcripts for videos, by catalog id. Absent in most libraries."""
+    p = LIB / 'videos-fr.json'
+    try:
+        m = p.stat().st_mtime
+    except FileNotFoundError:
+        return {}
+    if m != _vfr['mtime']:
+        try:
+            _vfr.update(mtime=m, data=json.loads(p.read_text(encoding='utf-8')))
+        except (ValueError, OSError):
+            pass
+    return _vfr['data']
+
+
 def catalog():
     excluded_videos()
     p = LIB / 'catalog.json'
-    m = p.stat().st_mtime
+    vfr = videos_fr()
+    m = (p.stat().st_mtime, _vfr['mtime'])
     if m != _cat['mtime']:
         with _cat_lock:
             if m != _cat['mtime']:
@@ -95,6 +115,10 @@ def catalog():
                     bad_paths = {r['path'] for r in recs if r['id'] in excl}
                     recs = [r for r in recs if r['id'] not in excl and r.get('video_id') not in excl
                             and not (r.get('video_path') and r['video_path'] in bad_paths)]
+                for r in recs:  # French titles for translated videos; the original stays for search and citations
+                    t = (vfr.get(r['id']) or {}).get('title')
+                    if t:
+                        r['title_original'], r['title'] = r['title'], t
                 by_id = {r['id']: r for r in recs}
                 tx, thumbs = {}, {}
                 for r in recs:
@@ -792,11 +816,14 @@ def vtt_cues(path):
     return out
 
 
-def transcript(video_id):
+def transcript(video_id, translated=True):
     cat = catalog()
     v = cat['by_id'].get(video_id)
     if not v:
         return None
+    fr = videos_fr().get(video_id) or {}
+    if translated and fr.get('cues'):
+        return {'source': 'ai-translation', 'notes': fr.get('notes'), 'cues': fr['cues']}
     tx = cat['video_tx'].get(v['path'])
     vtts = []
     if tx and tx.get('vtt_path'):

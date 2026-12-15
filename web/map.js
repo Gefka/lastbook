@@ -59,6 +59,25 @@ const MapView = (() => {
     dam_type: 'Dam type', hazard: 'Downstream hazard if it failed', condition: 'Condition', status: 'Status', area_acres: 'Area (acres)', water_type: 'Water present',
     reservoir_type: 'Reservoir type', crop: 'Crop', crop_acres: 'Acres of it in this ~600 m block', perennial_acres: 'All tree, vine & berry acres in block', year: 'Satellite crop map year',
     FUEL_SALES: 'Fuel sales', NO_OF_RAMP_LANE_USE_ONE_TIME: 'Ramp lanes', FISH_CLEANING: 'Fish cleaning', Comments: 'Notes', Website: 'Website' };
+  // In French, areas, volumes and heights in metric units, and the French sources' own caveats (docs/MAP-FR-PAC.md).
+  const FIELD_FR = { normal_storage_af: 'Volume normal (m³)', max_storage_af: 'Volume maximal (m³)', surface_acres: 'Surface (ha)', height_ft: 'Hauteur (m)',
+    area_acres: 'Surface (ha)', crop_acres: 'Hectares de cette culture dans ce carré d’environ 600 m', perennial_acres: 'Hectares d’arbres, vignes et petits fruits dans le carré' };
+  const WATER_FR = { 'Year-round': 'Permanente', Seasonal: 'Saisonnière', Intermittent: 'Intermittente', Ephemeral: 'Temporaire', Fresh: 'Douce', Saline: 'Salée' };
+  const num = (x, d) => x.toLocaleString('fr-FR', { maximumFractionDigits: d });
+  function metricField(k, v) {
+    if (!METRIC) return [FIELD[k], v];
+    const n = parseFloat(String(v).replace(/,/g, ''));
+    if (/_acres$/.test(k) && isFinite(n)) return [FIELD_FR[k] || FIELD[k], num(n * 0.404686, n < 25 ? 1 : 0)];
+    if (/_af$/.test(k) && isFinite(n)) return [FIELD_FR[k] || FIELD[k], num(Math.round(n * 1233.48), 0)];
+    if (k === 'height_ft' && isFinite(n)) return [FIELD_FR[k], num(n * 0.3048, 1)];
+    if (k === 'water_type' && WATER_FR[v]) return [FIELD[k], WATER_FR[v]];
+    return [FIELD[k], v];
+  }
+  const CAVEAT_FR = {
+    orchard: 'Registre parcellaire graphique 2025 (IGN, ASP) : parcelles déclarées par les exploitants. Arbres et vignes produisent pendant des décennies mais demandent de l’eau en climat sec et une taille en hiver. Terres agricoles privées : demandez d’abord.',
+    dam: 'Référentiel des obstacles à l’écoulement (Sandre, OFB). Restez loin des déversoirs et des vannes : le courant et les lâchers d’eau soudains noient chaque année.',
+  };
+  ['vineyard', 'berries', 'perennial_veg'].forEach(k => CAVEAT_FR[k] = CAVEAT_FR.orchard);
   const CAVEAT = { mineral: 'USGS mineral record: an occurrence or past mine, not proof of recoverable ore, access or safety. Old workings can be deadly.',
     oil_gas_well: 'State well record. Most are plugged or idle; never approach an unsealed well head.', fish_stocking: 'A past stocking record — it does not confirm fish are present now.',
     boat_launch: 'Facility survey data; check current access.',
@@ -831,10 +850,10 @@ const MapView = (() => {
     const l = layerOf(p.cls), detail = p.detail || {};
     st.sel = { lat: p.lat, lon: p.lon, cls: p.cls }; draw();
     const rows = Object.entries(detail).filter(([k, v]) => FIELD[k] && v != null && String(v).trim() !== '' && !(k === 'commod2' && v === detail.commod1))
-      .map(([k, v]) => `<tr><th>${escH(FIELD[k])}</th><td>${escH(v)}</td></tr>`).join('');
+      .map(([k, v]) => { const [l, x] = metricField(k, v); return `<tr><th>${escH(l)}</th><td>${escH(x)}</td></tr>` }).join('');
     const el = openCard(`${back ? `<button class="back">← ${escH(back.title)}</button>` : ''}<div class="kind">${sym(l, 20)}${escH(l.label)}</div><h3>${escH(unnamed(p))}</h3>
       ${p.records > 1 ? `<p class="muted small">${p.records} source records at this spot</p>` : ''}
-      ${rows ? `<table>${rows}</table>` : p.summary ? `<p>${escH(p.summary)}</p>` : ''}${detail.not_drinking_water ? `<p class="caveat"><b>Not a water source:</b> this is a ${escH((detail.reservoir_type || 'waste pond').toLowerCase())}. It can hold sewage, mine waste or chemicals that treatment won’t make safe.</p>` : ''}${/tailings/i.test(detail.purposes || '') ? '<p class="caveat"><b>Mine-tailings dam:</b> it holds mine waste, not usable water. Do not drink, swim or fish here.</p>' : ''}${CAVEAT[p.cls] && !detail.not_drinking_water ? `<p class="caveat">${escH(CAVEAT[p.cls])}</p>` : ''}${coordsBlock(p)}
+      ${rows ? `<table>${rows}</table>` : p.summary ? `<p>${escH(p.summary)}</p>` : ''}${detail.not_drinking_water ? `<p class="caveat"><b>Not a water source:</b> this is a ${escH((detail.reservoir_type || 'waste pond').toLowerCase())}. It can hold sewage, mine waste or chemicals that treatment won’t make safe.</p>` : ''}${/tailings/i.test(detail.purposes || '') ? '<p class="caveat"><b>Mine-tailings dam:</b> it holds mine waste, not usable water. Do not drink, swim or fish here.</p>' : ''}${CAVEAT[p.cls] && !detail.not_drinking_water ? `<p class="caveat">${escH((METRIC && CAVEAT_FR[p.cls]) || CAVEAT[p.cls])}</p>` : ''}${coordsBlock(p)}
       <div class="acts"><button data-a="zoom">Zoom here</button><button data-a="copy">Copy coordinates</button></div>`);   // no web links: the words stay, the addresses go
     if (back) el.querySelector('.back').onclick = () => showMembers(back.p);
     wireCoords(p); reveal(p.lat, p.lon);

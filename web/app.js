@@ -823,7 +823,7 @@ async function watch(id, t, from) {
   try {
     const tx = await api('/api/transcript/' + encodeURIComponent(id)); cues = tx.cues || [];
     if (stale(me)) return;
-    $('#txnote').textContent = cues.length ? `${tx.source === 'authored' ? 'Captions written by the publisher' : /auto/.test(tx.source || '') ? 'Automatic captions' : 'Captions'} — may contain errors.` : '';
+    $('#txnote').textContent = cues.length ? `${tx.source === 'ai-translation' ? 'Machine translation (AI) of the original captions' : tx.source === 'authored' ? 'Captions written by the publisher' : /auto/.test(tx.source || '') ? 'Automatic captions' : 'Captions'} — may contain errors.` : '';
   } catch { }
   if (stale(me)) return;   // also when the request failed: the page open now has its own transcript
   const box = $('#cues');
