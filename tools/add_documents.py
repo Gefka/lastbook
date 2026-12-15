@@ -4,10 +4,11 @@
   python3 tools/add_documents.py --data ~/LastbookData content/library-fr.json
 
 The list names files already copied under library-data/ (path, title, publisher, source_url, ...). Each one is
-checked (it must exist and be a PDF, HTML or text file), its text is read the way engine/library.py reads it, its
+checked (it must exist and be a PDF, HTML, text or MP4/WebM video file), its text is read the way engine/library.py reads it, its
 record goes into catalog.json and its pages into search.sqlite. A document already there (same path) is replaced.
 Nothing else in the library changes, and catalog.json is copied to catalog.before-add.json first.
-Doc ids are the same as a full rebuild gives: the first 16 hex digits of the SHA-256 of the path.
+A video record names its subtitle files in "captions" (WebVTT, under library-data/) and may name a picture in
+"thumbnail"; its "duration" is in seconds. Doc ids are the same as a full rebuild gives: the first 16 hex digits of the SHA-256 of the path.
 
 A record may also carry "links": where the document belongs in the guides ("first": true puts it ahead of the others), for example
   {"lang": "fr", "topic": "hurt", "choice": "bleeding", "find": "saignement compression", "label": "...", "note": "..."}
@@ -18,7 +19,15 @@ import re
 import argparse, hashlib, json, os, shutil, sqlite3, sys
 from pathlib import Path
 
-KINDS = {'.pdf': 'pdf', '.html': 'html', '.htm': 'html', '.txt': 'txt'}
+KINDS = {'.pdf': 'pdf', '.html': 'html', '.htm': 'html', '.txt': 'txt', '.mp4': 'video', '.webm': 'video'}
+
+
+def sha256_file(f):
+    h = hashlib.sha256()
+    with open(f, 'rb') as fh:
+        for block in iter(lambda: fh.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
 
 
 def main():
@@ -45,13 +54,15 @@ def main():
         if not f.is_file() or not kind:
             skipped.append((w['path'], 'missing' if not f.is_file() else 'unsupported kind'))
             continue
-        data = f.read_bytes()
-        if kind == 'pdf' and not data.startswith(b'%PDF'):
+        if kind == 'pdf' and not f.read_bytes()[:4] == b'%PDF':
             skipped.append((w['path'], 'not a PDF'))
             continue
-        r = {k: v for k, v in w.items() if k != 'links'}
-        r.update(kind=kind, id=hashlib.sha256(w['path'].encode()).hexdigest()[:16], sha256=hashlib.sha256(data).hexdigest(),
-                 bytes=len(data))
+        missing = [c for c in w.get('captions', []) if not (lib / c).is_file()]
+        if missing:
+            skipped.append((w['path'], 'caption file missing: ' + ', '.join(missing)))
+            continue
+        r = {k: v for k, v in w.items() if k not in ('links', 'thumbnail')}
+        r.update(kind=kind, id=hashlib.sha256(w['path'].encode()).hexdigest()[:16], sha256=sha256_file(f), bytes=f.stat().st_size)
         r.setdefault('category', 'reference'); r.setdefault('collection', 'Documents en français')
         r.setdefault('publisher', 'See source'); r.setdefault('source_url', r.get('url', ''))
         r, pages, error = library.extract(r)
@@ -66,6 +77,15 @@ def main():
             catalog[by_path[r['path']]] = r
         else:
             by_path[r['path']] = len(catalog); catalog.append(r)
+        if kind == 'video' and w.get('thumbnail') and (lib / w['thumbnail']).is_file():
+            # the server finds a video's picture through a metadata record, as a full build makes it
+            m = {'id': 'metadata-' + r['id'], 'kind': 'metadata', 'path': w['thumbnail'], 'video_path': r['path'],
+                 'thumbnail_path': w['thumbnail'], 'title': r['title'], 'category': r['category'], 'collection': r['collection'],
+                 'publisher': r['publisher'], 'bytes': (lib / w['thumbnail']).stat().st_size}
+            if m['path'] in by_path:
+                catalog[by_path[m['path']]] = m
+            else:
+                by_path[m['path']] = len(catalog); catalog.append(m)
         added.append((r['id'], r['path'], r.get('pages')))
         for ln in w.get('links', []):
             links.append((r['id'], ln))
