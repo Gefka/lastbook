@@ -272,8 +272,7 @@
       "name": "Enfance en danger",
       "number": "119",
       "how": [
-        "call",
-        "chat"
+        "call"
       ],
       "works_from": [],
       "free": true,
@@ -290,7 +289,7 @@
           "child in danger"
         ]
       },
-      "when": "A child who is a victim of violence or in danger. Free and confidential, 24 hours a day, 7 days a week. A chat is on allo119.gouv.fr.",
+      "when": "A child who is a victim of violence or in danger. The phone line is free and confidential and answers 24 hours a day, 7 days a week.",
       "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
       "checked_on": "2026-12-13",
       "verified": "official"
