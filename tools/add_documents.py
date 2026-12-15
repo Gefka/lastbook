@@ -9,7 +9,7 @@ record goes into catalog.json and its pages into search.sqlite. A document alrea
 Nothing else in the library changes, and catalog.json is copied to catalog.before-add.json first.
 Doc ids are the same as a full rebuild gives: the first 16 hex digits of the SHA-256 of the path.
 
-A record may also carry "links": where the document belongs in the guides, for example
+A record may also carry "links": where the document belongs in the guides ("first": true puts it ahead of the others), for example
   {"lang": "fr", "topic": "hurt", "choice": "bleeding", "find": "saignement compression", "label": "...", "note": "..."}
 ("step": n for a route step, "in": "learn" or "prepare" for those lists). "find" picks the page: the page of this
 document that best matches those words. The links go to library-data/topic-links.json, which the server reads.
@@ -117,6 +117,8 @@ def write_links(lib, con, links, machine=()):
     for doc, ln in links:
         page = int(ln['page']) if ln.get('page') else best_page(con, doc, ln.get('find'))
         item = {'doc': doc, 'page': page}
+        if ln.get('first'):
+            item['first'] = True
         for k in ('label', 'note'):
             if ln.get(k):
                 item[k] = ln[k]
@@ -128,7 +130,7 @@ def write_links(lib, con, links, machine=()):
         else:
             extra.setdefault(ln.get('in', 'learn'), []).append(item)
         tied.append((doc, page, ln['topic'], ln.get('choice') or ln.get('step') or ln.get('in', 'learn')))
-    last = lambda i: i.get('doc') in machine   # sorted() keeps the order within each group
+    last = lambda i: (i.get('doc') in machine, not i.get('first'))   # "first": a link that must lead its list; sorted() keeps the rest in order
     for lang in out.values():
         for extra in lang.values():
             for k in ('choices', 'route'):

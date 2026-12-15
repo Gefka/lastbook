@@ -36,7 +36,7 @@ const LB_UI_FR = {
 
 // Pages written as English templates (the chat) get their French from this table: once drawn, a text or label that
 // matches an entry exactly is swapped. Only while the guides are shown in French.
-Object.assign(LB_UI_FR, {
+Object.assign(LB_UI_FR, {"Orchard & vineyard areas (coloured)": "Vergers et vignes (en couleur)", "Filter": "Filtrer", "U.S. Government": "Gouvernement des États-Unis", "1 pages": "1 page", "1 item": "1 élément",
   'Chat': 'Discussion', 'Chats': 'Discussions', 'New chat': 'Nouvelle discussion', 'New': 'Nouvelle', 'Show chats': 'Voir les discussions', 'Close chat list': 'Fermer la liste',
   'Keep chat history on this device': 'Garder l’historique sur cet appareil', 'Delete all chats': 'Supprimer toutes les discussions', 'No chats yet.': 'Aucune discussion pour l’instant.',
   'Chats stay on this device. Nothing is sent anywhere except this computer’s own assistant.': 'Les discussions restent sur cet appareil. Rien n’est envoyé ailleurs qu’à l’assistant de cet ordinateur.',
@@ -690,7 +690,7 @@ const LB_UI_FR_PATTERNS = [
   [/^See all (\d+)$/, 'Tout voir ($1)'], [/^(\d+) videos?$/, '$1 vidéo(s)'], [/^(\d+) steps?$/, '$1 étape(s)'],
   [/^Search: (.+)$/, 'Recherche : $1'], [/^Results for “(.+)”$/, 'Résultats pour « $1 »'], [/^No results for “(.+)”$/, 'Aucun résultat pour « $1 »'],
   [/^Videos: “(.+)”$/, 'Vidéos : « $1 »'], [/^Resume at (.+)$/, 'Reprendre à $1'], [/^Video at (.+)$/, 'Vidéo à $1'],
-  [/^From “(.+)” ·$/, 'Extrait de « $1 » ·'], [/^of (\d+)$/, 'sur $1'],
+  [/^From “(.+)” ·$/, 'Extrait de « $1 » ·'], [/^of (\d+)$/, 'sur $1'], [/^(\d+) items$/, '$1 éléments'], [/^(\d+) to read$/, '$1 à lire'],
   [/^([\d\s\u202f\u00a0,.]+) places? in view(.*)$/, '$1 lieu(x) visibles$2'], [/^(\d+) to read · (\d+) videos?$/, '$1 à lire · $2 vidéo(s)'],
   [/^(\d+) of (\d+) videos? (?:has|have) no captions or transcript(.*)$/, '$1 vidéo(s) sur $2 sans sous-titres ni transcription$3'],
   [/^Detailed map: (.+)$/, 'Carte détaillée : $1'], [/^free on (.+)$/, 'libres sur $1'],
@@ -708,7 +708,9 @@ function translateTree(root) {
     if (f !== undefined) return tab[v] !== undefined ? f : v.replace(k, f);
     for (const [re, to] of LB_UI_FR_PATTERNS) if (re.test(k)) return v.replace(k, k.replace(re, to));
     if (k.includes(' · ')) {   // "publisher · 2020 · Government guidance": each known part on its own
-      const parts = k.split(' · '), out = parts.map(p => tab[p.trim()] !== undefined ? p.replace(p.trim(), tab[p.trim()]) : p);
+      const one = p => { const t = p.trim(); if (tab[t] !== undefined) return p.replace(t, tab[t]);
+        for (const [re, to] of LB_UI_FR_PATTERNS) if (re.test(t)) return p.replace(t, t.replace(re, to)); return p };
+      const parts = k.split(' · '), out = parts.map(one);
       if (out.some((p, i) => p !== parts[i])) return v.replace(k, out.join(' · '));
     }
     if (/^· /.test(k) && tab[k.slice(2)] !== undefined) return v.replace(k, '· ' + tab[k.slice(2)]);

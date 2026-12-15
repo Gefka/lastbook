@@ -86,7 +86,8 @@ const MapView = (() => {
   const trF = t => (METRIC && typeof LB_UI_FR !== 'undefined' && LB_UI_FR[t]) || t;   // a label inside a longer line
   const DIR_FR = { north: 'au nord', 'north-east': 'au nord-est', east: 'à l’est', 'south-east': 'au sud-est', south: 'au sud', 'south-west': 'au sud-ouest', west: 'à l’ouest', 'north-west': 'au nord-ouest' };
   const dirW = d => (METRIC && DIR_FR[d]) || d;
-  const dist = km => km < 1.6 ? Math.round(km * 1000) + ' m' : METRIC ? km.toFixed(km < 16 ? 1 : 0) + ' km' : (km / 1.609).toFixed(km < 16 ? 1 : 0) + ' mi';
+  const dist = km => METRIC ? (km < 1 ? Math.round(km * 1000) + ' m' : km.toLocaleString('fr-FR', { maximumFractionDigits: km < 16 ? 1 : 0 }) + ' km')
+    : km < 1.6 ? Math.round(km * 1000) + ' m' : (km / 1.609).toFixed(km < 16 ? 1 : 0) + ' mi';
   const kmBetween = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)) };
   const sym = (l, size = 22) => `<i class="msym" style="background:${l.col};width:${size}px;height:${size}px">${escH(l.sym)}</i>`;
   const layerOf = cls => BY_CLS[cls] || { sym: '•', col: '#555', label: cls };

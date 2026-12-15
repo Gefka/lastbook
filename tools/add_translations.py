@@ -62,7 +62,7 @@ def main():
                         'collection': 'Traductions IA', 'category': src.get('category', 'reference'), 'language': 'fr',
                         'source_url': url, 'notes': f'Traduction automatique de la {orig}.',
                         'links': [{'lang': 'fr', 'topic': w['topic'], 'choice': w['choice'], 'page': 1,
-                                   'label': f"Traduction IA : {title}", 'note': w.get('note') or ''}]})
+                                   'label': f"Traduction IA : {title}", 'note': f'Traduction automatique de la {orig}.'}]})
     lst = out / 'records.json'
     lst.write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding='utf-8')
     subprocess.run([sys.executable, str(HERE / 'add_documents.py'), '--data', a.data, str(lst)], check=True)

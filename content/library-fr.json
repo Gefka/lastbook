@@ -1209,8 +1209,9 @@
     "lang": "fr",
     "topic": "water",
     "choice": "bleach",
-    "find": "eau de javel gouttes litre",
-    "label": "Désinfecter l’eau avec la javel vendue en France"
+    "label": "Désinfecter l’eau avec la javel vendue en France",
+    "page": 1,
+    "first": true
    }
   ],
   "collection": "Documents en français",
@@ -1227,15 +1228,16 @@
     "lang": "fr",
     "topic": "water",
     "choice": "unsafe",
-    "find": "eau javel bouillir consommation",
-    "label": "Quand l’eau du robinet n’est plus sûre : les consignes de l’ARS"
+    "label": "Quand l’eau du robinet n’est plus sûre : les consignes de l’ARS",
+    "page": 1
    },
    {
     "lang": "fr",
     "topic": "water",
     "choice": "bleach",
-    "find": "javel gouttes",
-    "label": "Les doses de javel de l’ARS"
+    "label": "Les doses de javel de l’ARS",
+    "page": 1,
+    "first": true
    }
   ],
   "collection": "Documents en français",
