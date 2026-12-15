@@ -784,6 +784,23 @@ Object.assign(LB_UI_FR, {
   "Amateur radio basics": "Bases du radioamateurisme",
   "Amateur radio emergency communications": "Communications d’urgence radioamateur",
 });
+Object.assign(LB_UI_FR, {
+  // Map cards: crops (tools/build_crops_rpg.py), basins (tools/build_water_bdtopo.py), warnings
+  "Grapes": "Vigne", "Other tree crops": "Autres vergers", "Pears": "Poiriers", "Prunes": "Pruniers d’Ente", "Cherries": "Cerisiers",
+  "Peaches": "Pêchers", "Citrus": "Agrumes", "Olives": "Oliviers", "Walnuts": "Noyers", "Hazelnuts": "Noisetiers", "Chestnuts": "Châtaigniers",
+  "Berries": "Petits fruits rouges", "Other perennial fruit & vegetables": "Autres fruits et légumes pérennes", "Apples": "Pommiers", "Almonds": "Amandiers",
+  "Dam reservoir": "Retenue de barrage", "Basin": "Bassin", "Storm-water basin": "Bassin d’orage", "Fish-farm basin": "Bassin piscicole",
+  "Gravel pit": "Gravière en eau", "Flooded mine": "Mine noyée", "Seasonal (may be dry)": "Saisonnière (peut être à sec)",
+  "Surface water: filter, then boil or disinfect before drinking. Skip water with green scum or discolouration (toxic algae; boiling won’t remove it).": "Eau de surface : filtrez, puis faites bouillir ou désinfectez avant de boire. Évitez une eau couverte d’écume verte ou décolorée (algues toxiques que l’ébullition n’élimine pas).",
+  "Mine-tailings dam:": "Digue de résidus miniers :",
+  "it holds mine waste, not usable water. Do not drink, swim or fish here.": "elle retient des déchets miniers, pas une eau utilisable. Ne buvez pas, ne vous baignez pas et ne pêchez pas ici.",
+  "NOT drinking water": "PAS de l’eau potable", "waste pond": "bassin de déchets",
+  "Elevation…": "Altitude…",
+  "Copy failed — select the numbers above": "Échec de la copie : sélectionnez les chiffres ci-dessus",
+  "UMN Extension Dept. of Family, Health & Wellbeing": "Université du Minnesota, service de vulgarisation (États-Unis)",
+  "University of California Agriculture and Natural Resources / UC Cooperative Extension": "Université de Californie, service de vulgarisation agricole (États-Unis)",
+  "University of Georgia / USDA": "Université de Géorgie et ministère de l’Agriculture des États-Unis",
+});
 const LB_UI_FR_PATTERNS = [
   [/^See all (\d+)$/, 'Tout voir ($1)'], [/^(\d+) videos?$/, (m, n) => n + (n === '1' ? ' vidéo' : ' vidéos')], [/^(\d+) steps?$/, (m, n) => n + (n === '1' ? ' étape' : ' étapes')],
   [/^Search: (.+)$/, 'Recherche : $1'], [/^Results for “(.+)”$/, 'Résultats pour « $1 »'], [/^No results for “(.+)”$/, 'Aucun résultat pour « $1 »'],
@@ -797,6 +814,8 @@ const LB_UI_FR_PATTERNS = [
   [/^([\d,]+(?:\.\d+)?) acres$/, (m, a) => (parseFloat(a.replace(/,/g, '')) * 0.404686).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' ha'],
   [/^about ([\d,]+) acres in this block$/, (m, a) => 'environ ' + (parseFloat(a.replace(/,/g, '')) * 0.404686).toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' ha dans ce carré'],
   [/^([\d,]+) acre-ft stored$/, (m, a) => Math.round(parseFloat(a.replace(/,/g, '')) * 1233.48).toLocaleString('fr-FR') + ' m³ stockés'],
+  [/^Elevation (.+)$/, 'Altitude $1'], [/^(.+) from your area$/, '$1 de votre zone'],
+  [/^this is a (.+)\. It can hold sewage, mine waste or chemicals that treatment won’t make safe\.$/, (m, t) => 'ce plan d’eau est un ' + (LB_UI_FR[t.charAt(0).toUpperCase() + t.slice(1)] || t).toLowerCase() + '. Il peut contenir des eaux usées, des déchets miniers ou des produits chimiques qu’aucun traitement ne rend sûrs.'],
   [/^Detailed map: (.+)$/, 'Carte détaillée : $1'], [/^free on (.+)$/, 'libres sur $1'],
   [/^The local AI needs about (.+) of memory\.$/, 'L’IA locale a besoin d’environ $1 de mémoire.'], [/^(.*)page (\d+) of (\d+)$/, '$1page $2 sur $3'],
   [/^Show all (\d+) warnings$/, 'Voir les $1 avertissements'], [/^Sources \((\d+)\)$/, 'Sources ($1)'],
