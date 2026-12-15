@@ -943,14 +943,16 @@
     "topic": "comms",
     "find": "sirène signal national FR-Alert radio",
     "label": "Le signal d’alerte, FR-Alert et la radio : comment l’alerte arrive",
-    "choice": "alerts-radio"
+    "choice": "alerts-radio",
+    "page": 2
    },
    {
     "lang": "fr",
     "topic": "disaster",
     "find": "mise à l’abri sirène",
     "label": "Entendre la sirène : se mettre à l’abri",
-    "choice": "shelter-in-place"
+    "choice": "shelter-in-place",
+    "page": 2
    }
   ],
   "collection": "Documents en français",
@@ -1022,17 +1024,10 @@
   "links": [
    {
     "lang": "fr",
-    "topic": "comms",
-    "find": "boussole azimut",
-    "label": "Prendre et suivre un azimut à la boussole",
-    "choice": "navigate"
-   },
-   {
-    "lang": "fr",
     "topic": "land",
-    "find": "boussole carte",
-    "label": "Utiliser la boussole avec une carte IGN",
-    "choice": "maps"
+    "choice": "maps",
+    "page": 1,
+    "label": "La déclinaison magnétique : nord de la carte et nord de la boussole"
    }
   ],
   "collection": "Documents en français",
@@ -1047,17 +1042,10 @@
   "links": [
    {
     "lang": "fr",
-    "topic": "land",
-    "find": "lire carte légende échelle courbes",
-    "label": "Lire une carte : échelle, légende, courbes de niveau",
-    "choice": "maps"
-   },
-   {
-    "lang": "fr",
     "topic": "comms",
-    "find": "orienter carte",
-    "label": "S’orienter avec une carte et une boussole",
-    "in": "learn"
+    "in": "learn",
+    "page": 4,
+    "label": "S’orienter avec une carte et une boussole"
    }
   ],
   "collection": "Documents en français",
@@ -1073,9 +1061,23 @@
    {
     "lang": "fr",
     "topic": "land",
-    "find": "courbes de niveau relief",
-    "label": "Comprendre le relief et les courbes de niveau",
-    "choice": "maps"
+    "choice": "maps",
+    "page": 8,
+    "label": "Lire une carte : l’échelle"
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "choice": "maps",
+    "page": 10,
+    "label": "Comprendre le relief et les courbes de niveau"
+   },
+   {
+    "lang": "fr",
+    "topic": "comms",
+    "choice": "navigate",
+    "page": 22,
+    "label": "Se servir d’une boussole : trouver le nord et suivre une direction"
    }
   ],
   "collection": "Documents en français",
@@ -1191,6 +1193,49 @@
     "find": "consignes accident industriel",
     "label": "Accident industriel : les consignes",
     "choice": "explosion"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ars-guadeloupe-desinfection-eau-hors-reseau.pdf",
+  "title": "Procédure de désinfection de l’eau hors réseau",
+  "publisher": "ARS Guadeloupe, Ministère de la Santé",
+  "source_url": "https://www.guadeloupe.ars.sante.fr/system/files/2017-09/proc%C3%A9dure%20d%C3%A9sinfection%20eau%20hors%20reseau.pdf",
+  "category": "water",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "water",
+    "choice": "bleach",
+    "find": "eau de javel gouttes litre",
+    "label": "Désinfecter l’eau avec la javel vendue en France"
+   }
+  ],
+  "collection": "Documents en français",
+  "language": "fr"
+ },
+ {
+  "path": "documents/fr/national/ars-guadeloupe-consignes-eau-apres-cyclone.pdf",
+  "title": "Consignes sur l’eau après le passage d’un cyclone",
+  "publisher": "ARS Guadeloupe, Ministère de la Santé",
+  "source_url": "https://www.guadeloupe.ars.sante.fr/system/files/2017-09/13%2009%2017%20%20Consignes%20eau%20IRMA%20%282%29.pdf",
+  "category": "water",
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "water",
+    "choice": "unsafe",
+    "find": "eau javel bouillir consommation",
+    "label": "Quand l’eau du robinet n’est plus sûre : les consignes de l’ARS"
+   },
+   {
+    "lang": "fr",
+    "topic": "water",
+    "choice": "bleach",
+    "find": "javel gouttes",
+    "label": "Les doses de javel de l’ARS"
    }
   ],
   "collection": "Documents en français",

@@ -70,7 +70,7 @@ def main():
         for ln in w.get('links', []):
             links.append((r['id'], ln))
     con.commit()
-    tied = write_links(lib, con, links)
+    tied = write_links(lib, con, links, {r['id'] for r in catalog if r.get('collection') == 'Traductions IA'})
     con.close()
     library.atomic_write(lib / 'catalog.json', json.dumps(catalog, indent=2))
     for x in added:
@@ -95,8 +95,9 @@ def best_page(con, doc, words):
     return 1
 
 
-def write_links(lib, con, links):
-    """Tie each link to its best page and merge it into topic-links.json, replacing earlier links to the same document."""
+def write_links(lib, con, links, machine=()):
+    """Tie each link to its best page and merge it into topic-links.json, replacing earlier links to the same document.
+    Documents written in the language come before machine translations, whatever order they were added in."""
     f = lib / 'topic-links.json'
     try:
         out = json.loads(f.read_text(encoding='utf-8'))
@@ -127,6 +128,13 @@ def write_links(lib, con, links):
         else:
             extra.setdefault(ln.get('in', 'learn'), []).append(item)
         tied.append((doc, page, ln['topic'], ln.get('choice') or ln.get('step') or ln.get('in', 'learn')))
+    last = lambda i: i.get('doc') in machine   # sorted() keeps the order within each group
+    for lang in out.values():
+        for extra in lang.values():
+            for k in ('choices', 'route'):
+                extra[k] = {c: sorted(v, key=last) for c, v in (extra.get(k) or {}).items()}
+            for k in ('learn', 'prepare'):
+                extra[k] = sorted(extra.get(k) or [], key=last)
     f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     return tied
 

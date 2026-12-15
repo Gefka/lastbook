@@ -18,8 +18,8 @@
   "Signal for help or rescue": "Appeler à l’aide ou signaler sa position aux secours",
   "Trapped, lost, need to be seen or heard": "Bloqué, perdu, besoin d’être vu ou entendu",
   "Stay safe in an earthquake, storm, fire, flood or tsunami": "Se protéger en cas de séisme, tempête, incendie, inondation ou tsunami",
-  "Earthquake, tsunami, hurricane, tornado, thunderstorm, avalanche, landslide, volcano, wildfire, home and high-rise fire, flood, nuclear explosion, bombing, shelter-in-place": "Séisme, tsunami, ouragan, tornade, orage, avalanche, glissement de terrain, volcan, feu de forêt, incendie domestique ou d’immeuble, inondation, explosion nucléaire, attentat à la bombe, mise à l’abri",
-  "What official guides say to do during and right after an earthquake, tsunami warning, hurricane, tornado or thunderstorm, avalanche, landslide, volcanic eruption, wildfire or wildfire smoke, home or high-rise fire, flood, nuclear explosion, bombing, or chemical or radiation emergency, and how to plan an evacuation without a car — and how to get a go-bag and family plan ready beforehand.": "Ce que disent les guides officiels pendant et juste après un séisme, une alerte tsunami, un ouragan, une tornade ou un orage, une avalanche, un glissement de terrain, une éruption volcanique, un feu de forêt ou sa fumée, un incendie de maison ou d’immeuble, une inondation, une explosion nucléaire, un attentat à la bombe, ou une urgence chimique ou radiologique, comment organiser une évacuation sans voiture, et comment préparer à l’avance un sac d’évacuation et un plan familial.",
+  "Earthquake, tsunami, hurricane, tornado, thunderstorm, avalanche, landslide, volcano, wildfire, home and high-rise fire, flood, nuclear explosion, bombing, shelter-in-place": "Séisme, tsunami, orage, avalanche, glissement de terrain, feu de forêt, incendie domestique ou d’immeuble, inondation, accident nucléaire ou industriel, attentat, mise à l’abri",
+  "What official guides say to do during and right after an earthquake, tsunami warning, hurricane, tornado or thunderstorm, avalanche, landslide, volcanic eruption, wildfire or wildfire smoke, home or high-rise fire, flood, nuclear explosion, bombing, or chemical or radiation emergency, and how to plan an evacuation without a car — and how to get a go-bag and family plan ready beforehand.": "Ce que disent les guides officiels pendant et juste après un séisme, une alerte tsunami, un orage, une avalanche, un glissement de terrain, un feu de forêt ou sa fumée, un incendie de maison ou d’immeuble, une inondation, un accident nucléaire ou industriel, une explosion ou un attentat, comment organiser une évacuation sans voiture, et comment préparer à l’avance un sac d’évacuation et un plan familial. En français, les consignes des préfectures et du gouvernement passent en premier.",
   "The ground is shaking right now": "La terre tremble en ce moment",
   "Earthquake — indoors, in bed, outside or driving": "Séisme : à l’intérieur, au lit, dehors ou en voiture",
   "The shaking stopped — what now?": "Les secousses se sont arrêtées : et maintenant ?",
@@ -35,7 +35,7 @@
   "Fire in an apartment or high-rise building": "Incendie dans un appartement ou un immeuble",
   "Alarm in the building, smoke in the hallway, stairs or elevator": "Alarme dans l’immeuble, fumée dans le couloir, l’escalier ou l’ascenseur",
   "Flooding or a flood warning": "Inondation ou alerte crue",
-  "Rising water, flooded roads, storm, cyclone or monsoon": "Eau qui monte, routes inondées, tempête, cyclone ou mousson",
+  "Rising water, flooded roads, storm, cyclone or monsoon": "Eau qui monte, routes inondées, pluies méditerranéennes intenses, tempête",
   "A hurricane is coming — evacuate or stay": "Un ouragan arrive : évacuer ou rester",
   "Hurricanes, typhoons, storm surge, evacuation order, high winds": "Ouragans, typhons, submersion marine, ordre d’évacuation, vents violents",
   "Tornado warning — where to go now": "Alerte tornade : où aller maintenant",
@@ -384,7 +384,7 @@
   "Never open a door that feels hot. If smoke, heat or flames block every exit, stay in the room with the door closed and call the fire department to say where you are.": "N’ouvrez jamais une porte chaude au toucher. Si la fumée, la chaleur ou les flammes bloquent toutes les sorties, restez dans la pièce porte fermée et appelez les pompiers pour dire où vous êtes.",
   "Electricity can kill at low voltages — deaths have occurred at about 42 volts; electrical work should be done by a qualified electrician or technician following local rules.": "L’électricité peut tuer à basse tension, des décès sont survenus vers 42 volts. Les travaux électriques doivent être faits par un électricien ou un technicien qualifié selon les règles locales.",
   "Do not short-circuit batteries, which can cause fire or explosion; battery charging can create explosive gases; use insulated tools.": "Ne court-circuitez pas les batteries, cela peut provoquer un incendie ou une explosion. La charge peut dégager des gaz explosifs. Utilisez des outils isolés.",
-  "Low-voltage circuits of 115 volts and below can kill; fatalities from voltages as low as 30 volts have been recorded.": "Les circuits basse tension de 115 volts et moins peuvent tuer, des décès ont été recensés dès 30 volts.",
+  "Low-voltage circuits of 115 volts and below can kill; fatalities from voltages as low as 30 volts have been recorded.": "Les circuits basse tension peuvent tuer (le document américain parle de 115 volts et moins, le courant domestique est de 230 volts en France). Des décès ont été recensés dès 30 volts.",
   "Never work alone on electrical equipment, and work on energized circuits only when absolutely necessary.": "Ne travaillez jamais seul sur un équipement électrique, et ne travaillez sous tension qu’en cas d’absolue nécessité.",
   "Never short battery terminals; keep smoking, sparks and open flames away from charging batteries; wear eye and hand protection. If electrolyte gets in the eyes or on skin, flush with water at least 15 minutes and get medical help.": "Ne court-circuitez jamais les bornes d’une batterie. Tenez cigarettes, étincelles et flammes loin des batteries en charge, et protégez yeux et mains. En cas d’électrolyte dans les yeux ou sur la peau, rincez à l’eau au moins 15 minutes et consultez.",
   "All storage batteries on charge give off an explosive hydrogen–oxygen mixture; never remove connections with current flowing or allow sparks near a battery.": "Toute batterie en charge dégage un mélange explosif d’hydrogène et d’oxygène. Ne débranchez jamais pendant que le courant passe et ne laissez aucune étincelle près d’une batterie.",
@@ -393,8 +393,8 @@
   "Connect the charge controller to the batteries first, then the panels; when removing, disconnect panels first. Reversed polarity can damage components; a skilled installer is advisable.": "Branchez d’abord le régulateur aux batteries, puis les panneaux. Pour démonter, débranchez d’abord les panneaux. Une inversion de polarité peut endommager les composants, l’aide d’un installateur qualifié est conseillée.",
   "Connecting a generator to house wiring requires an isolation (transfer) switch installed by a qualified electrician; improper connections can backfeed and electrocute utility workers.": "Raccorder un groupe électrogène à l’installation de la maison exige un inverseur de source posé par un électricien qualifié. Un mauvais branchement peut renvoyer du courant sur le réseau et électrocuter les techniciens.",
   "Make sure a generator's engine is off and cool before maintenance, and never use gasoline to clean parts.": "Assurez-vous que le moteur du groupe est arrêté et froid avant l’entretien, et ne nettoyez jamais les pièces à l’essence.",
-  "Throw away refrigerated food that has been at 40 °F or higher for more than 4 hours, or that has an unusual odor, color or texture.": "Jetez les aliments réfrigérés restés à 4 °C (40 °F) ou plus pendant plus de 4 heures, ou qui ont une odeur, une couleur ou une texture inhabituelle.",
-  "Discard perishable food that has been above 40 °F for 2 hours or more; you cannot rely on appearance or odor.": "Jetez les aliments périssables restés au-dessus de 4 °C (40 °F) pendant 2 heures ou plus. L’aspect et l’odeur ne sont pas fiables.",
+  "Throw away refrigerated food that has been at 40 °F or higher for more than 4 hours, or that has an unusual odor, color or texture.": "Jetez les aliments réfrigérés restés à 4 °C ou plus pendant plus de 4 heures, ou qui ont une odeur, une couleur ou une texture inhabituelle.",
+  "Discard perishable food that has been above 40 °F for 2 hours or more; you cannot rely on appearance or odor.": "Jetez les aliments périssables restés au-dessus de 4 °C pendant 2 heures ou plus. L’aspect et l’odeur ne sont pas fiables.",
   "Use generators, camp stoves and charcoal grills only outdoors, at least 20 feet from windows, doors or garages; never heat a home with a gas stove, oven, grill or dryer.": "N’utilisez groupes électrogènes, réchauds et barbecues au charbon qu’à l’extérieur, à au moins 6 m des fenêtres, portes ou garages. Ne chauffez jamais un logement avec une cuisinière à gaz, un four, un barbecue ou un sèche-linge.",
   "Replace refrigerated medicines if the power is out a day or more unless the label says otherwise; call a doctor or pharmacist if you depend on them.": "Remplacez les médicaments à conserver au frais si la coupure dure un jour ou plus, sauf mention contraire sur l’étiquette. Appelez un médecin ou un pharmacien si vous en dépendez.",
   "Do not eat any food that may have touched flood water unless it is in a waterproof container that can be cleaned.": "Ne mangez aucun aliment qui a pu toucher l’eau de crue, sauf s’il est dans un contenant étanche qui peut être nettoyé.",
@@ -516,7 +516,7 @@
   "When water utilities lose power, pressure loss can let contaminants into the drinking water pipes.": "Quand le service des eaux perd l’électricité, la baisse de pression peut laisser entrer des contaminants dans les canalisations d’eau potable.",
   "Do not use salt water unless you distill it first.": "N’utilisez pas d’eau de mer sans la distiller d’abord.",
   "Floodwaters may carry oil, gasoline, chemicals, bacteria and raw sewage, and can hide downed power lines.": "L’eau de crue peut charrier du pétrole, de l’essence, des produits chimiques, des bactéries et des eaux usées, et cacher des lignes électriques tombées.",
-  "No current CDC or EPA page on disinfecting drinking water. Every bleach dose here assumes 5–6% bleach, and today's stronger US bleach labels are not covered.": "Pas de page récente du CDC ou de l’EPA sur la désinfection de l’eau. Toutes les doses de javel ici supposent une javel à 5 à 6 %, les javels américaines plus concentrées d’aujourd’hui ne sont pas couvertes.",
+  "No current CDC or EPA page on disinfecting drinking water. Every bleach dose here assumes 5–6% bleach, and today's stronger US bleach labels are not covered.": "Les doses de javel de ces documents supposent une javel à 5 à 6 % de chlore actif. La javel ménagère vendue en France titre en général 2,6 % (9,6 % pour les berlingots concentrés) : lisez l’étiquette et suivez en priorité les fiches de l’ARS, écrites pour la javel française.",
   "No guidance on choosing certified filters or tablets, storing water in large barrels, or treating pool or spa water.": "Rien sur le choix de filtres ou pastilles certifiés, le stockage de l’eau en grands fûts ou le traitement de l’eau de piscine ou de spa.",
   "No local water utility's boil-water notice material.": "Pas de documents d’un service des eaux local sur les consignes de faire bouillir l’eau.",
   "No source on how tall buildings get their water (roof tanks, booster pumps), or how long taps keep running on upper floors in a blackout.": "Aucune source sur l’alimentation en eau des immeubles hauts (réservoirs en toiture, surpresseurs) ni sur la durée pendant laquelle l’eau coule encore aux étages pendant une panne.",
@@ -901,7 +901,7 @@
   "Keeping a freezer cold with dry ice": "Garder un congélateur froid avec de la glace carbonique",
   "Older FEMA Are You Ready? guide: finding other cold storage, dry ice amounts, and wearing heavy gloves to handle it.": "Ancien guide Are You Ready? de la FEMA : trouver un autre stockage au froid, les quantités de glace carbonique, et porter des gants épais pour la manipuler.",
   "Temperature and time rules for perishable food": "Règles de température et de durée pour les aliments périssables",
-  "FDA fact sheet (2007): which foods to discard after time above 40 °F, and that you cannot rely on appearance or odor.": "Fiche de la FDA (2007) : quels aliments jeter après un temps au-dessus de 4 °C (40 °F), et on ne peut pas se fier à l’aspect ni à l’odeur.",
+  "FDA fact sheet (2007): which foods to discard after time above 40 °F, and that you cannot rely on appearance or odor.": "Fiche de la FDA (2007) : quels aliments jeter après un temps au-dessus de 4 °C, et on ne peut pas se fier à l’aspect ni à l’odeur.",
   "Do's and don'ts for managing food supplies": "À faire et à éviter pour gérer les réserves de nourriture",
   "Older FEMA Are You Ready? guide: damaged cans, abnormal food, food left at room temperature, refreezing thawed food.": "Ancien guide Are You Ready? de la FEMA : boîtes abîmées, aliments anormaux, aliments laissés à température ambiante, recongélation d’aliments décongelés.",
   "Storage tips and throwing out swollen or dented cans": "Conseils de stockage et jeter les boîtes gonflées ou cabossées",
@@ -974,7 +974,7 @@
   "Why upper floors and city blocks are riskier in a heat wave": "Pourquoi les étages élevés et la ville sont plus risqués en canicule",
   "CERT 2019 annex: higher floors of multistory buildings and being confined to bed are linked to higher heat death risk; city asphalt and concrete keep nights hotter.": "Annexe CERT 2019 : les étages élevés et le fait d’être alité sont liés à plus de décès par la chaleur, et l’asphalte et le béton gardent les nuits plus chaudes.",
   "Finding cooler places and checking on neighbors": "Trouver des lieux plus frais et passer voir ses voisins",
-  "CERT 2019 annex: air-conditioned public places, its warning about fans alone when the heat index exceeds 99°F, and checking on neighbors without air conditioning.": "Annexe CERT 2019 : lieux publics climatisés, sa mise en garde sur le ventilateur seul quand l’indice de chaleur dépasse 37 °C (99 °F), et passer voir les voisins sans climatisation.",
+  "CERT 2019 annex: air-conditioned public places, its warning about fans alone when the heat index exceeds 99°F, and checking on neighbors without air conditioning.": "Annexe CERT 2019 : lieux publics climatisés, sa mise en garde sur le ventilateur seul quand l’indice de chaleur dépasse 37 °C, et passer voir les voisins sans climatisation.",
   "Who is most at risk from heat": "Les plus menacés par la chaleur",
   "National Weather Service page: infants, older adults living alone or with limited mobility, people with chronic illness and pregnant women; suggests checking on them, especially without air conditioning.": "Page du National Weather Service : nourrissons, personnes âgées seules ou à mobilité réduite, malades chroniques et femmes enceintes. Conseille de prendre de leurs nouvelles, surtout sans climatisation.",
   "Stay safe during winter weather": "Se protéger par temps d’hiver",
@@ -1502,7 +1502,7 @@
   "Choosing a food dehydrator": "Choisir un déshydrateur",
   "NCHFP: how dehydrators work and features to look for, such as an adjustable thermostat and enclosed heating element.": "NCHFP : comment fonctionnent les déshydrateurs et les points à vérifier, comme un thermostat réglable et une résistance protégée.",
   "Freezer management and keeping an inventory": "Gérer le congélateur et tenir un inventaire",
-  "NCHFP (So Easy to Preserve): filling and rotating the freezer, posting an inventory, and keeping it at 0 °F with a thermometer.": "NCHFP (So Easy to Preserve) : remplir et faire tourner le congélateur, afficher un inventaire, et le garder à -18 °C (0 °F) avec un thermomètre.",
+  "NCHFP (So Easy to Preserve): filling and rotating the freezer, posting an inventory, and keeping it at 0 °F with a thermometer.": "NCHFP (So Easy to Preserve) : remplir et faire tourner le congélateur, afficher un inventaire, et le garder à -18 °C avec un thermomètre.",
   "USDA Complete Guide to Home Canning, Guide 1: Principles": "USDA Complete Guide to Home Canning, guide 1 : principes",
   "40-page core guide (2015 revision): safety, acidity, altitude, jars, canners, cooling, storage, spoilage and a glossary.": "Guide de base de 40 pages (révision 2015) : sécurité, acidité, altitude, bocaux, stérilisateurs, refroidissement, stockage, altération et glossaire.",
   "USDA Complete Guide, Guide 6: Fermented Foods and Pickled Vegetables": "Guide complet de l’USDA, guide 6 : aliments fermentés et légumes au vinaigre",
@@ -1554,7 +1554,7 @@
   "Freezing: blanching vegetables": "Congélation : blanchir les légumes",
   "NCHFP: why blanching matters before freezing, and how to water-blanch with the right water-to-vegetable ratio.": "NCHFP : pourquoi blanchir avant de congeler, et comment blanchir à l’eau avec la bonne proportion d’eau et de légumes.",
   "How long frozen foods keep their quality": "Combien de temps les aliments congelés gardent leur qualité",
-  "NCHFP table of approximate freezer storage times at 0 °F by food type.": "Tableau du NCHFP des durées approximatives de conservation à -18 °C (0 °F) selon le type d’aliment.",
+  "NCHFP table of approximate freezer storage times at 0 °F by food type.": "Tableau du NCHFP des durées approximatives de conservation à -18 °C selon le type d’aliment.",
   "Drying: sun drying fruits": "Séchage : sécher les fruits au soleil",
   "NCHFP: conditions needed, which foods are suitable outdoors, and which should be dried indoors.": "NCHFP : les conditions nécessaires, quels aliments conviennent dehors, et lesquels sécher à l’intérieur.",
   "Pickling: general information and acidity cautions": "Conserves au vinaigre : informations générales et précautions d’acidité",
@@ -2114,9 +2114,34 @@
   "c91b2af6713df7",
   "coastal-growing-*",
   "disaster:hurricane",
+  "disaster:tornado",
   "disaster:volcano",
   "e0d32d475cba9e",
   "ham-reference-*",
   "zim/wikibooks_en_all_maxi_2026-04.zim/FCC_Technician_Class_Exam_Study_Guide_-_2014-2018/Subelement_T1_Group_A"
- ]
+ ],
+ "drop_text": [
+  "eye of a hurricane",
+  "tornado",
+  "lava crust",
+  "Sacramento",
+  "Ready New York",
+  "So Easy to Preserve",
+  "USDA FSIS",
+  "No CDC carbon monoxide",
+  "No EPA",
+  "No US \\(CDC",
+  "Nothing from FDA"
+ ],
+ "add": {
+  "water": {
+   "limits": [
+    {
+     "doc": "587b24a7262e35db",
+     "page": 1,
+     "text": "En France, l’eau de Javel ménagère titre en général 2,6 % de chlore actif, moins que la javel à 5 à 6 % des documents américains de ce guide. Lisez l’étiquette et suivez les doses de la fiche de l’ARS, écrite pour la javel française."
+    }
+   ]
+  }
+ }
 }

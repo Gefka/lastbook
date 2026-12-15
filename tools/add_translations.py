@@ -44,7 +44,8 @@ def main():
         src = catalog.get(w['doc'])
         if not f.is_file() or not src:
             print('skipped', key(w), 'no translation' if src else 'original not in this library'); continue
-        title, _, body = f.read_text(encoding='utf-8').strip().partition('\n')
+        heading, _, body = f.read_text(encoding='utf-8').strip().partition('\n')
+        title = w.get('label') or heading   # the guide's own words for this page: a page's first heading can belong to the page before
         rel = f"documents/fr/traductions/{key(w)}.html"
         (lib / rel).parent.mkdir(parents=True, exist_ok=True)
         orig = f"page {w['page']} de « {src.get('title', '')} », {src.get('publisher') or src.get('collection', '')}"
@@ -56,12 +57,12 @@ def main():
             f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(title)}</title></head><body>\n'
             f'<div class="notice"><p><strong>Traduction automatique par IA.</strong> Ce texte traduit la {html.escape(orig)}'
             f'{" (" + html.escape(url) + ")" if url else ""}. Elle n’a pas été relue par un professionnel. En cas de doute, '
-            f'l’original fait foi.</p></div>\n<h1>{html.escape(title)}</h1>\n{paras}</body></html>\n', encoding='utf-8')
+            f'l’original fait foi.</p></div>\n<h1>{html.escape(heading)}</h1>\n{paras}</body></html>\n', encoding='utf-8')
         records.append({'path': rel, 'title': title, 'publisher': f"Traduction IA de : {src.get('publisher') or src.get('collection', '')}",
                         'collection': 'Traductions IA', 'category': src.get('category', 'reference'), 'language': 'fr',
                         'source_url': url, 'notes': f'Traduction automatique de la {orig}.',
                         'links': [{'lang': 'fr', 'topic': w['topic'], 'choice': w['choice'], 'page': 1,
-                                   'label': f"Traduction IA : {w.get('label') or title}", 'note': w.get('note') or ''}]})
+                                   'label': f"Traduction IA : {title}", 'note': w.get('note') or ''}]})
     lst = out / 'records.json'
     lst.write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding='utf-8')
     subprocess.run([sys.executable, str(HERE / 'add_documents.py'), '--data', a.data, str(lst)], check=True)

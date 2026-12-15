@@ -276,7 +276,7 @@ def add_readings(t, extra):
         if more:
             t[k] = [dict(c, read=list(more.get(c.get('id') if k == 'choices' else str(n), [])) + list(c.get('read', [])))
                     for n, c in enumerate(t.get(k, []))]
-    for k in ('learn', 'prepare'):
+    for k in ('learn', 'prepare', 'limits'):
         if extra.get(k):
             t[k] = list(extra[k]) + list(t.get(k, []))
     return t
@@ -343,6 +343,10 @@ def topics_resolved(lang=None):
         else:
             t = dict(t)
         t['gaps'] = gaps.get(t['id'], {})
+        if table and table.get('drop_text'):   # warnings and gaps that only speak to the country the guide was written for
+            drop = re.compile('|'.join(table['drop_text']))
+            t['limits'] = [i for i in t.get('limits', []) if not drop.search(i.get('text') or '')]
+            t['gaps'] = {k: ([x for x in g if not drop.search(x)] if isinstance(g, list) else g) for k, g in t['gaps'].items()}
         for k in ('prepare', 'learn'):
             t[k] = here(t.get(k, []))
         # A warning stands without its source. It only loses the citation that would open nothing.

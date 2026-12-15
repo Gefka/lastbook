@@ -603,15 +603,102 @@ Object.assign(LB_UI_FR, {
   "— “Where There Is No Doctor” and related books.": " : « Là où il n’y a pas de docteur » et livres associés.",
 });
 // Texts with a number or a search in them.
+// Library shelves, video rows, map layers and settings (added for the French edition).
+Object.assign(LB_UI_FR, {
+ "Reference": "Référence",
+ "Manufacturer manual (model-specific)": "Notice du fabricant (pour ce modèle)",
+ "Course or textbook": "Cours ou manuel scolaire",
+ "Hobbyist demonstration video": "Vidéo d’amateur",
+ "transcript": "transcription",
+ "Chat": "Discussion",
+ "Search": "Recherche",
+ "Health & first aid": "Santé et premiers secours",
+ "Water & sanitation": "Eau et assainissement",
+ "Food: growing, keeping & cooking": "Alimentation : cultiver, conserver, cuisiner",
+ "Disasters, safety & outdoors": "Catastrophes, sécurité et plein air",
+ "Power & energy": "Électricité et énergie",
+ "Radio, communication & navigation": "Radio, communication et orientation",
+ "Tools, repair & equipment": "Outils, réparation et équipement",
+ "Making things & materials": "Fabriquer, matériaux",
+ "Building & infrastructure": "Bâtiment et infrastructures",
+ "Community, teaching & recovery": "Collectivité, enseignement et reconstruction",
+ "Science, maths & engineering courses": "Cours de sciences, maths et ingénierie",
+ "Bushcraft & primitive-skills videos": "Vidéos de bushcraft et techniques primitives",
+ "Other references": "Autres références",
+ "First aid & health": "Premiers secours et santé",
+ "Growing & preserving food": "Cultiver et conserver",
+ "Power, generators & solar": "Électricité, groupes électrogènes et solaire",
+ "Shelter, fire & outdoor skills": "Abri, feu et techniques de plein air",
+ "Tools, engines & repair": "Outils, moteurs et réparation",
+ "Making things by hand": "Fabriquer à la main",
+ "Courses, lectures & more": "Cours, conférences et plus",
+ "Hobbyist channel": "Chaîne d’amateur",
+ "Hobbyist channel — no narration": "Chaîne d’amateur, sans commentaire",
+ "University lectures (MIT and others)": "Cours universitaires (MIT et autres, en anglais)",
+ "Hospitals": "Hôpitaux",
+ "Clinics & doctors": "Cabinets médicaux et médecins",
+ "Dentists": "Dentistes",
+ "Pharmacies": "Pharmacies",
+ "Fire stations": "Casernes de pompiers",
+ "Police": "Police et gendarmerie",
+ "Shelters (structures)": "Abris (constructions)",
+ "Community centers, town halls & libraries": "Maisons de quartier, mairies et bibliothèques",
+ "Drinking-water taps": "Points d’eau potable",
+ "Reservoirs & named lakes": "Réservoirs et lacs",
+ "Unnamed ponds (1+ acre, year-round)": "Étangs sans nom (plus de 0,4 ha, permanents)",
+ "Dams (with storage & purpose)": "Barrages (capacité et usage)",
+ "Springs (untested water)": "Sources (eau non analysée)",
+ "Hand pumps & water wells (untested water)": "Pompes à main et puits (eau non analysée)",
+ "Supermarkets & food shops": "Supermarchés et épiceries",
+ "Hardware stores": "Quincailleries et magasins de bricolage",
+ "Fuel stations": "Stations-service",
+ "Campsites": "Campings",
+ "Orchards: nuts, fruit, citrus, olives": "Vergers : fruits à coque, fruits, agrumes, oliviers",
+ "Vineyards (grapes)": "Vignes",
+ "Berries & asparagus": "Petits fruits et asperges",
+ "Fish-stocking sites (California)": "Sites d’alevinage (Californie)",
+ "Boating facilities (California)": "Mises à l’eau (Californie)",
+ "Minerals & mines (US)": "Minéraux et mines (États-Unis)",
+ "Oil & gas wells (California)": "Puits de pétrole et de gaz (Californie)",
+ "Water": "Eau",
+ "Supplies & camping": "Ravitaillement et camping",
+ "Food that keeps growing (2025 crop maps)": "Cultures pérennes (cartes 2025)",
+ "Natural resources (historical records)": "Ressources naturelles (relevés historiques)",
+ "Emergency": "Urgence",
+ "Supplies": "Ravitaillement",
+ "Food trees": "Arbres nourriciers",
+ "Resources": "Ressources",
+ "Main roads, towns and water for the whole US (OpenStreetMap, USGS)": "Routes principales, villes et cours d’eau des États-Unis (OpenStreetMap, USGS)",
+ "Shown at every zoom level": "Affiché à tous les niveaux de zoom",
+ "Place names (USGS GNIS, Census 2025 ZIP codes and counties)": "Noms de lieux des États-Unis (USGS GNIS, codes ZIP et comtés du recensement 2025)",
+ "Used by \"Find a town, ZIP or place\"": "Utilisé par « Trouver une ville ou un lieu »",
+ "Elevation (USGS 3DEP)": "Altitude (USGS 3DEP, États-Unis)",
+ "Shaded relief. Contour lines only where this map has fine detail.": "Relief ombré. Courbes de niveau seulement là où la carte est détaillée.",
+ "Shaded relief at broad zoom levels": "Relief ombré aux zooms larges",
+ "Orchards, vineyards and berry fields (USDA Cropland Data Layer)": "Vergers, vignes et petits fruits (USDA Cropland Data Layer, États-Unis)",
+ "Map details unavailable.": "Détails de la carte indisponibles.",
+ "Looking at this computer…": "Examen de cet ordinateur…",
+ "Small library": "Bibliothèque Small",
+ "Get Medium": "Passer à Medium",
+ "Local AI": "IA locale",
+ "Local streets, buildings and terrain": "Rues, bâtiments et relief locaux",
+ "Add address search": "Ajouter la recherche d’adresses",
+ "memory, shared with graphics": "mémoire, partagée avec la carte graphique",
+ "memory": "mémoire"
+});
 const LB_UI_FR_PATTERNS = [
   [/^See all (\d+)$/, 'Tout voir ($1)'], [/^(\d+) videos?$/, '$1 vidéo(s)'], [/^(\d+) steps?$/, '$1 étape(s)'],
   [/^Search: (.+)$/, 'Recherche : $1'], [/^Results for “(.+)”$/, 'Résultats pour « $1 »'], [/^No results for “(.+)”$/, 'Aucun résultat pour « $1 »'],
   [/^Videos: “(.+)”$/, 'Vidéos : « $1 »'], [/^Resume at (.+)$/, 'Reprendre à $1'], [/^Video at (.+)$/, 'Vidéo à $1'],
-  [/^From “(.+)” ·$/, 'Extrait de « $1 » ·'], [/^(.*)page (\d+) of (\d+)$/, '$1page $2 sur $3'],
+  [/^From “(.+)” ·$/, 'Extrait de « $1 » ·'], [/^of (\d+)$/, 'sur $1'],
+  [/^([\d\s\u202f\u00a0,.]+) places? in view(.*)$/, '$1 lieu(x) visibles$2'], [/^(\d+) to read · (\d+) videos?$/, '$1 à lire · $2 vidéo(s)'],
+  [/^(\d+) of (\d+) videos? (?:has|have) no captions or transcript(.*)$/, '$1 vidéo(s) sur $2 sans sous-titres ni transcription$3'],
+  [/^Detailed map: (.+)$/, 'Carte détaillée : $1'], [/^free on (.+)$/, 'libres sur $1'],
+  [/^The local AI needs about (.+) of memory\.$/, 'L’IA locale a besoin d’environ $1 de mémoire.'], [/^(.*)page (\d+) of (\d+)$/, '$1page $2 sur $3'],
   [/^Show all (\d+) warnings$/, 'Voir les $1 avertissements'], [/^Sources \((\d+)\)$/, 'Sources ($1)'],
   [/^Also looked at \((\d+), not used\)$/, 'Aussi consultés ($1, non utilisés)'],
   [/^(\d+) saved items?$/, '$1 élément(s) enregistré(s)'], [/^(\d+) saved conversations?$/, '$1 discussion(s) enregistrée(s)'],
-  [/^([\d,]+) PDF manuals \(([\d,]+) pages\), ([\d,]+) saved web pages, ([\d,]+) downloaded videos and ([\d,]+) complete encyclopedias\.$/, '$1 manuels PDF ($2 pages), $3 pages web enregistrées, $4 vidéos téléchargées et $5 encyclopédies complètes.'],
+  [/^([\d,\s\u202f\u00a0]+) PDF manuals \(([\d,\s\u202f\u00a0]+) pages\), ([\d,\s\u202f\u00a0]+) saved web pages, ([\d,\s\u202f\u00a0]+) downloaded videos and ([\d,\s\u202f\u00a0]+) complete encyclopedias\.$/, '$1 manuels PDF ($2 pages), $3 pages web enregistrées, $4 vidéos téléchargées et $5 encyclopédies complètes.'],
 ];
 const TR_ATTRS = ['placeholder', 'aria-label', 'title'];
 function translateTree(root) {
@@ -620,6 +707,11 @@ function translateTree(root) {
     const k = v.trim(); const f = k && tab[k] !== undefined ? tab[k] : tab[v];
     if (f !== undefined) return tab[v] !== undefined ? f : v.replace(k, f);
     for (const [re, to] of LB_UI_FR_PATTERNS) if (re.test(k)) return v.replace(k, k.replace(re, to));
+    if (k.includes(' · ')) {   // "publisher · 2020 · Government guidance": each known part on its own
+      const parts = k.split(' · '), out = parts.map(p => tab[p.trim()] !== undefined ? p.replace(p.trim(), tab[p.trim()]) : p);
+      if (out.some((p, i) => p !== parts[i])) return v.replace(k, out.join(' · '));
+    }
+    if (/^· /.test(k) && tab[k.slice(2)] !== undefined) return v.replace(k, '· ' + tab[k.slice(2)]);
     return null;
   };
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
