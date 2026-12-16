@@ -1,0 +1,342 @@
+[
+ {
+  "path": "videos/fr/crf-arret-cardiaque.mp4",
+  "title": "Que faire en cas d’arrêt cardiaque ?",
+  "publisher": "Croix-Rouge française",
+  "source_url": "https://www.youtube.com/watch?v=3CAmp8yKYEg",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/crf-arret-cardiaque.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/crf-arret-cardiaque.jpg",
+  "duration": 145,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "breathing",
+    "label": "Vidéo : massage cardiaque et défibrillateur",
+    "note": "La Croix-Rouge française montre comment alerter, masser et utiliser un défibrillateur."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/crf-hemorragie.mp4",
+  "title": "Que faire en cas d’hémorragie ?",
+  "publisher": "Croix-Rouge française",
+  "source_url": "https://www.youtube.com/watch?v=BhnYiTgvXvQ",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/crf-hemorragie.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/crf-hemorragie.jpg",
+  "duration": 132,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "bleeding",
+    "label": "Vidéo : arrêter une hémorragie",
+    "note": "Comprimer la plaie, allonger la personne et alerter, montré par la Croix-Rouge française."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/crf-brulure.mp4",
+  "title": "Que faire en cas de brûlure ?",
+  "publisher": "Croix-Rouge française",
+  "source_url": "https://www.youtube.com/watch?v=H_QkQnklspw",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/crf-brulure.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/crf-brulure.jpg",
+  "duration": 234,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "burn",
+    "label": "Vidéo : refroidir une brûlure",
+    "note": "Les bons gestes face à une brûlure, et quand appeler les secours."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/bspp-pls.mp4",
+  "title": "Les gestes qui sauvent, épisode 3 : la PLS",
+  "publisher": "Pompiers de Paris",
+  "source_url": "https://www.youtube.com/watch?v=yfs-pDDcCc0",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/bspp-pls.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/bspp-pls.jpg",
+  "duration": 394,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "breathing",
+    "label": "Vidéo : mettre en position latérale de sécurité",
+    "note": "Pour une personne inconsciente qui respire, expliqué par les pompiers de Paris."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/bspp-protection-alerte.mp4",
+  "title": "Les gestes qui sauvent, épisode 1 : la protection et l’alerte",
+  "publisher": "Pompiers de Paris",
+  "source_url": "https://www.youtube.com/watch?v=5laU_564j2M",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/bspp-protection-alerte.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/bspp-protection-alerte.jpg",
+  "duration": 335,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "check",
+    "label": "Vidéo : protéger et alerter les secours",
+    "note": "Se protéger, protéger la victime, puis appeler le 15, le 18 ou le 112 et dire l’essentiel."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/bspp-obstruction-voies-aeriennes.mp4",
+  "title": "Les gestes qui sauvent, épisode 7 : l’obstruction des voies aériennes",
+  "publisher": "Pompiers de Paris",
+  "source_url": "https://www.youtube.com/watch?v=NPmQVRCoaag",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/bspp-obstruction-voies-aeriennes.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/bspp-obstruction-voies-aeriennes.jpg",
+  "duration": 397,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "breathing",
+    "label": "Vidéo : une personne s’étouffe",
+    "note": "Claques dans le dos et compressions abdominales, montrées par les pompiers de Paris."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/gouvernement-premiers-secours.mp4",
+  "title": "Premiers secours : comment réagir en cas d’accident ?",
+  "publisher": "Gouvernement",
+  "source_url": "https://www.youtube.com/watch?v=yXsLB1hOpIM",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/gouvernement-premiers-secours.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/gouvernement-premiers-secours.jpg",
+  "duration": 387,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "in": "learn",
+    "label": "Vidéo : réagir en cas d’accident",
+    "note": "Le tutoriel du Gouvernement sur les gestes de premiers secours, à regarder au calme."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/protection-civile-arret-cardiaque-enfant.mp4",
+  "title": "L’arrêt cardiaque : enfant et nourrisson",
+  "publisher": "Protection Civile",
+  "source_url": "https://www.youtube.com/watch?v=M4HHa_fsJzo",
+  "category": "first-aid",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/protection-civile-arret-cardiaque-enfant.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/protection-civile-arret-cardiaque-enfant.jpg",
+  "duration": 253,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "breathing",
+    "label": "Vidéo : arrêt cardiaque d’un enfant ou d’un nourrisson",
+    "note": "Les gestes adaptés aux enfants et aux bébés, par la Protection Civile."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/ecologie-pluie-inondation.mp4",
+  "title": "Pluie-inondation : adoptez les 8 bons comportements",
+  "publisher": "Ministères Écologie Territoires",
+  "source_url": "https://www.youtube.com/watch?v=zE9bUtS3u3E",
+  "category": "disaster",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/ecologie-pluie-inondation.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/ecologie-pluie-inondation.jpg",
+  "duration": 62,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "choice": "flood",
+    "label": "Vidéo : les 8 bons comportements en cas de pluie-inondation",
+    "note": "Ne prenez pas la voiture, ne descendez pas au sous-sol, montez à l’étage : la campagne officielle en une minute."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/ecologie-kit-urgence-72h.mp4",
+  "title": "Pluie-inondation : que mettre dans son kit d’urgence 72 h ?",
+  "publisher": "Ministères Écologie Territoires",
+  "source_url": "https://www.youtube.com/watch?v=yD3a3ZHScHA",
+  "category": "disaster",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/ecologie-kit-urgence-72h.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/ecologie-kit-urgence-72h.jpg",
+  "duration": 78,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "choice": "pack",
+    "label": "Vidéo : préparer votre kit d’urgence 72 h",
+    "note": "Ce que le ministère conseille de garder prêt chez vous."
+   },
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "in": "prepare",
+    "label": "Vidéo : le kit d’urgence 72 h"
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/ecologie-feux-de-foret.mp4",
+  "title": "Ayons les bons réflexes contre les feux de forêt",
+  "publisher": "Ministères Écologie Territoires",
+  "source_url": "https://www.youtube.com/watch?v=s4CYO8vZVW4",
+  "category": "disaster",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/ecologie-feux-de-foret.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/ecologie-feux-de-foret.jpg",
+  "duration": 81,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "choice": "wildfire",
+    "label": "Vidéo : les bons réflexes face aux feux de forêt",
+    "note": "Les réflexes officiels face à un feu de forêt, en moins d’une minute et demie."
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/bouches-du-rhone-debroussaillement.mp4",
+  "title": "Obligations légales de débroussaillement : qui fait quoi ?",
+  "publisher": "Département des Bouches-du-Rhône",
+  "source_url": "https://www.youtube.com/watch?v=5okRDNK_ZiU",
+  "category": "disaster",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/bouches-du-rhone-debroussaillement.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/bouches-du-rhone-debroussaillement.jpg",
+  "duration": 188,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "choice": "wildfire",
+    "label": "Vidéo : débroussailler autour de chez vous",
+    "note": "Les obligations légales de débroussaillement expliquées par le Département des Bouches-du-Rhône."
+   },
+   {
+    "lang": "fr",
+    "topic": "land",
+    "choice": "flood-fire",
+    "label": "Vidéo : les obligations de débroussaillement"
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/spf-canicule.mp4",
+  "title": "Alerte canicule : les bons gestes",
+  "publisher": "Santé publique France",
+  "source_url": "https://www.youtube.com/watch?v=487mpBSaONY",
+  "category": "disaster",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/spf-canicule.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/spf-canicule.jpg",
+  "duration": 76,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "shelter",
+    "choice": "heat",
+    "label": "Vidéo : se protéger pendant une canicule",
+    "note": "Boire, se rafraîchir, fermer les volets, prendre des nouvelles des proches."
+   },
+   {
+    "lang": "fr",
+    "topic": "hurt",
+    "choice": "heatcold",
+    "label": "Vidéo : les bons gestes en cas de canicule"
+   }
+  ]
+ },
+ {
+  "path": "videos/fr/asn-comprimes-iode.mp4",
+  "title": "Les comprimés d’iode",
+  "publisher": "Autorité de sûreté nucléaire (ASN)",
+  "source_url": "https://www.youtube.com/watch?v=sEg9APAj-o8",
+  "category": "disaster",
+  "collection": "Vidéos en français",
+  "language": "fr",
+  "captions": [
+   "videos/fr/asn-comprimes-iode.fr.vtt"
+  ],
+  "thumbnail": "metadata/videos/fr/asn-comprimes-iode.jpg",
+  "duration": 243,
+  "links": [
+   {
+    "lang": "fr",
+    "topic": "disaster",
+    "choice": "shelter-in-place",
+    "label": "Vidéo : les comprimés d’iode, quand et pourquoi",
+    "note": "À prendre uniquement sur instruction du préfet, expliqué par l’Autorité de sûreté nucléaire."
+   }
+  ]
+ }
+]
