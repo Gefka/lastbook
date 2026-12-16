@@ -61,7 +61,7 @@ const MapView = (() => {
     FUEL_SALES: 'Fuel sales', NO_OF_RAMP_LANE_USE_ONE_TIME: 'Ramp lanes', FISH_CLEANING: 'Fish cleaning', Comments: 'Notes', Website: 'Website' };
   // In French, areas, volumes and heights in metric units, and the French sources' own caveats (docs/MAP-FR-PAC.md).
   const FIELD_FR = { normal_storage_af: 'Volume normal (m³)', max_storage_af: 'Volume maximal (m³)', surface_acres: 'Surface (ha)', height_ft: 'Hauteur (m)',
-    area_acres: 'Surface (ha)', crop_acres: 'Hectares de cette culture dans ce carré d’environ 600 m', perennial_acres: 'Hectares d’arbres, vignes et petits fruits dans le carré' };
+    area_acres: 'Surface (ha)', state: 'Département', crop: 'Culture', year: 'Année du registre parcellaire', water_type: 'Présence d’eau', reservoir_type: 'Type de bassin', crop_acres: 'Hectares de cette culture dans ce carré d’environ 600 m', perennial_acres: 'Hectares d’arbres, vignes et petits fruits dans le carré' };
   const WATER_FR = { 'Year-round': 'Permanente', Seasonal: 'Saisonnière', Intermittent: 'Intermittente', Ephemeral: 'Temporaire', Fresh: 'Douce', Saline: 'Salée' };
   const num = (x, d) => x.toLocaleString('fr-FR', { maximumFractionDigits: d });
   function metricField(k, v) {
@@ -70,8 +70,10 @@ const MapView = (() => {
     if (/_acres$/.test(k) && isFinite(n)) return [FIELD_FR[k] || FIELD[k], num(n * 0.404686, n < 25 ? 1 : 0)];
     if (/_af$/.test(k) && isFinite(n)) return [FIELD_FR[k] || FIELD[k], num(Math.round(n * 1233.48), 0)];
     if (k === 'height_ft' && isFinite(n)) return [FIELD_FR[k], num(n * 0.3048, 1)];
-    if (k === 'water_type' && WATER_FR[v]) return [FIELD[k], WATER_FR[v]];
-    return [FIELD[k], v];
+    const l = FIELD_FR[k] || FIELD[k];
+    if (k === 'water_type' && WATER_FR[v]) return [l, WATER_FR[v]];
+    if ((k === 'crop' || k === 'reservoir_type') && typeof LB_UI_FR !== 'undefined' && LB_UI_FR[v]) return [l, LB_UI_FR[v]];
+    return [l, v];
   }
   const CAVEAT_FR = {
     orchard: 'Registre parcellaire graphique 2025 (IGN, ASP) : parcelles déclarées par les exploitants. Arbres et vignes produisent pendant des décennies mais demandent de l’eau en climat sec et une taille en hiver. Terres agricoles privées : demandez d’abord.',
