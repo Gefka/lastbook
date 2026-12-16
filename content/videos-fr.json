@@ -172,7 +172,7 @@
    "videos/fr/protection-civile-arret-cardiaque-enfant.fr.vtt"
   ],
   "thumbnail": "metadata/videos/fr/protection-civile-arret-cardiaque-enfant.jpg",
-  "duration": 253,
+  "duration": 252,
   "links": [
    {
     "lang": "fr",
@@ -195,7 +195,7 @@
    "videos/fr/ecologie-pluie-inondation.fr.vtt"
   ],
   "thumbnail": "metadata/videos/fr/ecologie-pluie-inondation.jpg",
-  "duration": 62,
+  "duration": 61,
   "links": [
    {
     "lang": "fr",
@@ -253,14 +253,14 @@
     "lang": "fr",
     "topic": "disaster",
     "choice": "wildfire",
-    "label": "Vidéo : les bons réflexes face aux feux de forêt",
-    "note": "Les réflexes officiels face à un feu de forêt, en moins d’une minute et demie."
+    "label": "Vidéo : éviter de déclencher un feu de forêt",
+    "note": "La plupart des feux ont une origine humaine : pas de cigarette ni de travaux en forêt hors des horaires permis."
    }
   ]
  },
  {
   "path": "videos/fr/bouches-du-rhone-debroussaillement.mp4",
-  "title": "Obligations légales de débroussaillement : qui fait quoi ?",
+  "title": "C’est qui, c’est quoi ? Les obligations légales de débroussaillement",
   "publisher": "Département des Bouches-du-Rhône",
   "source_url": "https://www.youtube.com/watch?v=5okRDNK_ZiU",
   "category": "disaster",
@@ -289,7 +289,7 @@
  },
  {
   "path": "videos/fr/spf-canicule.mp4",
-  "title": "Alerte canicule : les bons gestes",
+  "title": "Attention canicule : les bons gestes",
   "publisher": "Santé publique France",
   "source_url": "https://www.youtube.com/watch?v=487mpBSaONY",
   "category": "disaster",
@@ -299,7 +299,7 @@
    "videos/fr/spf-canicule.fr.vtt"
   ],
   "thumbnail": "metadata/videos/fr/spf-canicule.jpg",
-  "duration": 76,
+  "duration": 75,
   "links": [
    {
     "lang": "fr",

@@ -624,6 +624,7 @@ def collection_items(name, offset=0, limit=60):
 # ------------------------------------------------------------------ videos ----
 VROWS = [  # (id, title, exact catalog categories) — practical first, hobby channels and courses after
     ('health', 'First aid & health', 'first-aid medical care-continuity'),
+    ('disaster', 'Disasters & warnings', 'disaster disaster-response'),
     ('water', 'Water & sanitation', 'water-safety-planning water-treatment rainwater water-sanitation water-sampling sanitary-inspection pumps'),
     ('food', 'Growing & preserving food', 'food-preservation agriculture food-growing seed-saving grain-mill-assembly grain-mill-maintenance grain-mill-operation'),
     ('power', 'Power, generators & solar', 'generator generators offgrid-power'),

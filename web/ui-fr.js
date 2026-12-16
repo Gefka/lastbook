@@ -626,6 +626,7 @@ Object.assign(LB_UI_FR, {
  "Bushcraft & primitive-skills videos": "Vidéos de bushcraft et techniques primitives",
  "Other references": "Autres références",
  "First aid & health": "Premiers secours et santé",
+ "Disasters & warnings": "Catastrophes et alertes",
  "Growing & preserving food": "Cultiver et conserver",
  "Power, generators & solar": "Électricité, groupes électrogènes et solaire",
  "Shelter, fire & outdoor skills": "Abri, feu et techniques de plein air",
